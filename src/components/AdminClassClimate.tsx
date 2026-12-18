@@ -206,6 +206,11 @@ export default function AdminClassClimate() {
       return;
     }
 
+    if (data?.error === "sender_not_validated") {
+      toast.error("Nenhum e-mail foi enviado: o endereço noreply@app.formandolideres.org ainda não está validado no Brevo.");
+      return;
+    }
+
     const sent = typeof data?.sent === "number" ? data.sent : 0;
     const skipped = typeof data?.skipped === "number" ? data.skipped : 0;
     const accepted = typeof data?.accepted === "number" ? data.accepted : sent;

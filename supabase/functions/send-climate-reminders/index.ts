@@ -6,6 +6,7 @@ import { ClimateReminderEmail, type ClimateReminderType } from '../_shared/trans
 
 const GATEWAY_URL = 'https://connector-gateway.lovable.dev/brevo'
 const APP_URL = 'https://app.formandolideres.org'
+const SENDER_EMAIL = 'noreply@app.formandolideres.org'
 const SUBJECTS: Record<ClimateReminderType, string> = {
   monday: 'Clima de Turma disponível! | Formando Líderes',
   friday: 'Clima de Turma disponível! | Formando Líderes',
@@ -60,6 +61,22 @@ Deno.serve(async (req) => {
     const leaderIds = (leaders ?? []).map((row) => row.user_id).filter((id) => !responded.has(id) && (forcedMonday || !alreadySent.has(id)))
     if (leaderIds.length === 0) return json({ sent: 0, skipped: 0 }, 200)
 
+    const gatewayHeaders = { Authorization: `Bearer ${apiKey}`, 'X-Connection-Api-Key': brevoKey }
+    const [sendersRes, domainsRes] = await Promise.all([
+      fetch(`${GATEWAY_URL}/senders`, { headers: gatewayHeaders }),
+      fetch(`${GATEWAY_URL}/senders/domains`, { headers: gatewayHeaders }),
+    ])
+    if (sendersRes.ok && domainsRes.ok) {
+      const senders = (await sendersRes.json().catch(() => null))?.senders ?? []
+      const domains = (await domainsRes.json().catch(() => null))?.domains ?? []
+      const senderOk = senders.some((s: { email?: string; active?: boolean }) => s.active && s.email?.toLowerCase() === SENDER_EMAIL)
+      const domainOk = domains.some((d: { domain_name?: string; authenticated?: boolean }) => d.authenticated && d.domain_name?.toLowerCase() === SENDER_EMAIL.split('@')[1])
+      if (!senderOk && !domainOk) {
+        console.error(`Brevo sender ${SENDER_EMAIL} is not validated; no reminders sent`)
+        return json({ sent: 0, skipped: leaderIds.length, error: 'sender_not_validated' }, 200)
+      }
+    }
+
     const { data: profiles } = await admin.from('profiles').select('user_id, full_name').in('user_id', leaderIds)
     const profileMap = new Map((profiles ?? []).map((profile) => [profile.user_id, profile.full_name]))
     let sent = 0
@@ -81,7 +98,7 @@ Deno.serve(async (req) => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}`, 'X-Connection-Api-Key': brevoKey },
         body: JSON.stringify({
-          sender: { name: 'Formando Líderes', email: 'noreply@app.formandolideres.org' },
+          sender: { name: 'Formando Líderes', email: SENDER_EMAIL },
           to: [{ email, name: profileMap.get(userId) ?? 'Líder' }],
           subject: SUBJECTS[reminderType],
           htmlContent,
