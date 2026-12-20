@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Formando Líderes",
+    "slug": "pbeae6aeeb98b4430b735ac6f3144871e",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "pbeae6aeeb98b4430b735ac6f3144871e",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.formandolideres.x9t5qb"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/lovable-android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font"
+    ],
+    "android": {
+      "package": "app.formandolideres.x9t5qb"
+    }
+  }
+}
