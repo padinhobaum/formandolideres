@@ -38,7 +38,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const { data: { user: authUser } } = await supabase.auth.getUser();
       if (authUser) {
         setProfile({
-          full_name: authUser.user_metadata?.full_name || authUser.email || "Usuário",
+          full_name: authUser.user_metadata?.["full_name"] || authUser.email || "Usuário",
           class_name: null,
           avatar_url: null,
         });

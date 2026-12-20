@@ -110,7 +110,7 @@ export default function ClassClimateCard() {
 
   // Já respondeu esta semana
   if (existing) {
-    const mood = MOODS.find(m => m.score === existing.mood_score) || MOODS[2];
+    const mood = MOODS.find(m => m.score === existing.mood_score) || MOODS[2]!; // MOODS is a fixed 5-item list
     return (
       <div className={cn(
         "relative overflow-hidden rounded-2xl border bg-gradient-to-br p-6 mb-8",
@@ -118,7 +118,7 @@ export default function ClassClimateCard() {
       )}>
         <div className="absolute -top-8 -right-8 w-32 h-32 rounded-full bg-foreground/5 blur-2xl" />
         <div className="relative flex items-center gap-4">
-          <div className="text-6xl drop-shadow-sm" aria-hidden>{mood.emoji}</div>
+          <div className="text-6xl drop-shadow-xs" aria-hidden>{mood.emoji}</div>
           <div className="flex-1 min-w-0">
             <p className="text-xs uppercase font-bold tracking-wider text-muted-foreground mb-1">
               Clima desta semana ({getWeekRangeLabel()})
@@ -131,7 +131,7 @@ export default function ClassClimateCard() {
               Você já participou! Volte na próxima semana 🌟
             </p>
             {existing.comment && (
-              <p className="text-sm italic mt-2 bg-card/60 backdrop-blur-sm rounded-lg p-2 border">
+              <p className="text-sm italic mt-2 bg-card/60 backdrop-blur-xs rounded-lg p-2 border">
                 "{existing.comment}"
               </p>
             )}
@@ -201,7 +201,7 @@ export default function ClassClimateCard() {
               onChange={(e) => setComment(e.target.value.slice(0, 500))}
               maxLength={500}
               placeholder="Quer comentar algo? (opcional)"
-              className="rounded-xl resize-none bg-card/80 backdrop-blur-sm"
+              className="rounded-xl resize-none bg-card/80 backdrop-blur-xs"
               rows={2}
             />
             <div className="flex items-center justify-between gap-3">

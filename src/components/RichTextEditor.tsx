@@ -110,7 +110,7 @@ export default function RichTextEditor({
         <button
           type="button"
           onClick={() => wrapSelection("**", "**")}
-          className="p-1 rounded hover:bg-muted transition-colors"
+          className="p-1 rounded-sm hover:bg-muted transition-colors"
           title="Negrito"
         >
           <Bold className="w-4 h-4" strokeWidth={2} />
@@ -118,7 +118,7 @@ export default function RichTextEditor({
         <button
           type="button"
           onClick={() => wrapSelection("*", "*")}
-          className="p-1 rounded hover:bg-muted transition-colors"
+          className="p-1 rounded-sm hover:bg-muted transition-colors"
           title="Itálico"
         >
           <Italic className="w-4 h-4" strokeWidth={2} />
@@ -128,7 +128,7 @@ export default function RichTextEditor({
           type="button"
           onClick={() => fileInputRef.current?.click()}
           disabled={uploading}
-          className="p-1 rounded hover:bg-muted transition-colors disabled:opacity-50 flex items-center gap-1 text-xs"
+          className="p-1 rounded-sm hover:bg-muted transition-colors disabled:opacity-50 flex items-center gap-1 text-xs"
           title="Inserir imagem entre o texto"
         >
           {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ImageIcon className="w-4 h-4" strokeWidth={2} />}
@@ -147,7 +147,7 @@ export default function RichTextEditor({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className={`w-full px-3 py-2 text-sm font-body resize-y bg-background outline-none ${className}`}
+        className={`w-full px-3 py-2 text-sm font-body resize-y bg-background outline-hidden ${className}`}
         style={{ minHeight }}
       />
     </div>
@@ -171,7 +171,7 @@ export function RichText({ content, className = "" }: { content: string; classNa
     if (match.index > lastIndex) {
       blocks.push({ type: "text", value: content.slice(lastIndex, match.index) });
     }
-    blocks.push({ type: "image", value: match[2], alt: match[1] });
+    blocks.push({ type: "image", value: match[2] ?? "", alt: match[1] ?? "" });
     lastIndex = match.index + match[0].length;
   }
   if (lastIndex < content.length) {

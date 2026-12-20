@@ -26,7 +26,7 @@ export function usePresence() {
 
     // Go offline on tab close
     const handleBeforeUnload = () => {
-      navigator.sendBeacon && upsertPresence(false);
+      if (typeof navigator.sendBeacon === "function") void upsertPresence(false);
     };
 
     const handleVisibilityChange = () => {

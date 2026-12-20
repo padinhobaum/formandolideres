@@ -40,7 +40,7 @@ export default function AdminVideoLessons() {
     ((l.data || []) as Lesson[]).forEach((ls) => {
       if (!ls.playlist_id) return;
       if (!map[ls.playlist_id]) map[ls.playlist_id] = [];
-      map[ls.playlist_id].push(ls);
+      map[ls.playlist_id]!.push(ls);
     });
     setLessonsByPl(map);
   };
@@ -185,7 +185,7 @@ export default function AdminVideoLessons() {
         </div>
         <div className="flex flex-wrap gap-2">
           <Input placeholder="Nome" value={newCat.name} onChange={(e) => setNewCat({ ...newCat, name: e.target.value })} className="flex-1 min-w-[140px] h-9 text-sm" />
-          <input type="color" value={newCat.color} onChange={(e) => setNewCat({ ...newCat, color: e.target.value })} className="w-9 h-9 rounded border cursor-pointer" />
+          <input type="color" value={newCat.color} onChange={(e) => setNewCat({ ...newCat, color: e.target.value })} className="w-9 h-9 rounded-sm border cursor-pointer" />
           <Button size="sm" onClick={addCategory} className="gap-1"><Plus className="w-3.5 h-3.5" /> Adicionar</Button>
         </div>
       </div>
@@ -200,7 +200,7 @@ export default function AdminVideoLessons() {
           <div><Label className="text-xs">Título</Label><Input value={newPlaylist.title} onChange={(e) => setNewPlaylist({ ...newPlaylist, title: e.target.value })} className="mt-1 h-9 text-sm" /></div>
           <div>
             <Label className="text-xs">Categoria</Label>
-            <select value={newPlaylist.category_id} onChange={(e) => setNewPlaylist({ ...newPlaylist, category_id: e.target.value })} className="mt-1 w-full border bg-background rounded h-9 px-2 text-sm">
+            <select value={newPlaylist.category_id} onChange={(e) => setNewPlaylist({ ...newPlaylist, category_id: e.target.value })} className="mt-1 w-full border bg-background rounded-sm h-9 px-2 text-sm">
               <option value="">Sem categoria</option>
               {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
@@ -222,7 +222,7 @@ export default function AdminVideoLessons() {
               <div className="flex items-center gap-3 p-4">
                 <button onClick={() => setExpanded(open ? null : p.id)} className="flex-1 flex items-center gap-3 text-left">
                   {open ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
-                  <div className="w-12 h-12 rounded-lg overflow-hidden bg-muted flex-shrink-0">
+                  <div className="w-12 h-12 rounded-lg overflow-hidden bg-muted shrink-0">
                     {p.cover_url ? <img src={p.cover_url} alt="" className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center"><GraduationCap className="w-5 h-5 text-muted-foreground" /></div>}
                   </div>
                   <div className="flex-1 min-w-0">
@@ -239,8 +239,8 @@ export default function AdminVideoLessons() {
                 <div className="border-t p-4 space-y-2 bg-secondary/30">
                   {lessons.map((l, i) => (
                     <div key={l.id} className="flex items-center gap-2 p-2 bg-card rounded-lg border">
-                      <span className="w-6 h-6 rounded bg-secondary text-xs font-bold flex items-center justify-center flex-shrink-0">{i + 1}</span>
-                      <PlayCircle className="w-4 h-4 text-primary flex-shrink-0" />
+                      <span className="w-6 h-6 rounded-sm bg-secondary text-xs font-bold flex items-center justify-center shrink-0">{i + 1}</span>
+                      <PlayCircle className="w-4 h-4 text-primary shrink-0" />
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-medium truncate">{l.title}</p>
                         <p className="text-[10px] text-muted-foreground">+{l.xp_reward} XP · {l.difficulty}</p>
@@ -270,7 +270,7 @@ export default function AdminVideoLessons() {
               <div><Label className="text-xs">URL da capa</Label><Input value={editingPlaylist.cover_url || ""} onChange={(e) => setEditingPlaylist({ ...editingPlaylist, cover_url: e.target.value })} className="mt-1" placeholder="https://..." /></div>
               <div>
                 <Label className="text-xs">Categoria</Label>
-                <select value={editingPlaylist.category_id || ""} onChange={(e) => setEditingPlaylist({ ...editingPlaylist, category_id: e.target.value || null })} className="mt-1 w-full border bg-background rounded h-9 px-2 text-sm">
+                <select value={editingPlaylist.category_id || ""} onChange={(e) => setEditingPlaylist({ ...editingPlaylist, category_id: e.target.value || null })} className="mt-1 w-full border bg-background rounded-sm h-9 px-2 text-sm">
                   <option value="">Sem categoria</option>
                   {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                 </select>
@@ -298,7 +298,7 @@ export default function AdminVideoLessons() {
               <div><Label className="text-xs">XP</Label><Input type="number" value={lessonForm.xp_reward} onChange={(e) => setLessonForm({ ...lessonForm, xp_reward: e.target.value })} className="mt-1" /></div>
               <div>
                 <Label className="text-xs">Dificuldade</Label>
-                <select value={lessonForm.difficulty} onChange={(e) => setLessonForm({ ...lessonForm, difficulty: e.target.value })} className="mt-1 w-full border bg-background rounded h-9 px-2 text-sm">
+                <select value={lessonForm.difficulty} onChange={(e) => setLessonForm({ ...lessonForm, difficulty: e.target.value })} className="mt-1 w-full border bg-background rounded-sm h-9 px-2 text-sm">
                   <option value="simples">Iniciante (10 XP)</option>
                   <option value="intermediario">Intermediário (20 XP)</option>
                   <option value="avancado">Avançado (30 XP)</option>

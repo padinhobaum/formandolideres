@@ -136,7 +136,7 @@ export default function NoticeComments({ noticeId }: { noticeId: string }) {
           userId={c.author_id}
           name={c.author_name}
           avatarUrl={c.author_avatar_url}
-          className="w-9 h-9 flex-shrink-0"
+          className="w-9 h-9 shrink-0"
           fallbackClassName="bg-primary/10 text-primary text-xs font-semibold"
         />
         <div className="flex-1 min-w-0">
@@ -151,13 +151,13 @@ export default function NoticeComments({ noticeId }: { noticeId: string }) {
               <div className="flex items-center gap-1.5 min-w-0">
                 <p className="text-sm font-semibold text-foreground truncate">{c.author_name}</p>
                 {isAdminAuthor && (
-                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-wide flex-shrink-0">
+                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-wide shrink-0">
                     <ShieldCheck className="w-2.5 h-2.5" strokeWidth={2.5} />
                     Coordenação
                   </span>
                 )}
               </div>
-              <span className="text-[11px] text-muted-foreground flex-shrink-0">{formatDate(c.created_at)}</span>
+              <span className="text-[11px] text-muted-foreground shrink-0">{formatDate(c.created_at)}</span>
             </div>
             <p className="text-sm text-foreground/90 whitespace-pre-wrap break-words">{c.content}</p>
           </div>
@@ -188,7 +188,7 @@ export default function NoticeComments({ noticeId }: { noticeId: string }) {
           {/* Reply composer */}
           {!isReply && replyingTo === c.id && isAdmin && (
             <div className="flex gap-3 mt-3">
-              <Avatar className="w-8 h-8 flex-shrink-0">
+              <Avatar className="w-8 h-8 shrink-0">
                 <AvatarImage src={myAvatar} />
                 <AvatarFallback className="bg-primary/10 text-primary text-[10px] font-semibold">
                   {myInitials}
@@ -230,9 +230,9 @@ export default function NoticeComments({ noticeId }: { noticeId: string }) {
           )}
 
           {/* Replies (admin responses) */}
-          {!isReply && repliesByParent[c.id]?.length > 0 && (
+          {!isReply && (repliesByParent[c.id]?.length ?? 0) > 0 && (
             <ul className="mt-3 space-y-3 pl-4 border-l-2 border-primary/20">
-              {repliesByParent[c.id].map((r) => renderComment(r, true))}
+              {(repliesByParent[c.id] ?? []).map((r) => renderComment(r, true))}
             </ul>
           )}
         </div>
@@ -252,7 +252,7 @@ export default function NoticeComments({ noticeId }: { noticeId: string }) {
       {/* Composer */}
       {user && (
         <div className="flex gap-3 mb-6">
-          <Avatar className="w-9 h-9 flex-shrink-0">
+          <Avatar className="w-9 h-9 shrink-0">
             <AvatarImage src={myAvatar} />
             <AvatarFallback className="bg-primary/10 text-primary text-xs font-semibold">{myInitials}</AvatarFallback>
           </Avatar>

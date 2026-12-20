@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { Bell, CheckCheck } from "lucide-react";
@@ -216,7 +216,7 @@ export default function NotificationPopover({ variant = "sidebar" }: { variant?:
   return (
     <Popover open={open} onOpenChange={handleOpenChange}>
       <PopoverTrigger asChild>
-        <button className="w-full flex items-center gap-3 px-3 py-2.5 mb-1 text-sm font-body rounded transition-colors text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground">
+        <button className="w-full flex items-center gap-3 px-3 py-2.5 mb-1 text-sm font-body rounded-sm transition-colors text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground">
           <Bell className="w-[20px] h-[20px]" strokeWidth={1.5} />
           <span className="text-lg">Notificações</span>
           {unreadCount > 0 && (
@@ -257,7 +257,7 @@ function NotificationList({ items, typeLabel, typeColor, formatDate, isUnread, o
           className={`w-full text-left p-3 text-sm hover:bg-muted/50 transition-colors cursor-pointer ${isUnread(item.created_at) ? "bg-secondary/50" : ""}`}
         >
           <div className="flex items-start gap-2.5">
-            <Avatar className="w-7 h-7 flex-shrink-0 mt-0.5">
+            <Avatar className="w-7 h-7 shrink-0 mt-0.5">
               <AvatarImage src={item.author_avatar_url || undefined} />
               <AvatarFallback className="text-[9px] font-bold bg-secondary text-secondary-foreground">
                 {getInitials(item.author_name)}
@@ -265,7 +265,7 @@ function NotificationList({ items, typeLabel, typeColor, formatDate, isUnread, o
             </Avatar>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-0.5">
-                <span className={`text-[10px] text-primary-foreground px-1.5 py-0.5 rounded font-body ${typeColor[item.type]}`}>
+                <span className={`text-[10px] text-primary-foreground px-1.5 py-0.5 rounded-sm font-body ${typeColor[item.type]}`}>
                   {typeLabel[item.type]}
                 </span>
                 <span className="text-[10px] text-muted-foreground">{formatDate(item.created_at)}</span>

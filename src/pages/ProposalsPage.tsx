@@ -262,7 +262,7 @@ function ProposalsFeed({ config }: { config: any }) {
             onClick={() => setSortBy(s.key)}
             className={`flex-1 flex items-center justify-center gap-1.5 text-xs font-medium py-2 rounded-lg transition-all ${
               sortBy === s.key
-                ? "bg-card text-foreground shadow-sm"
+                ? "bg-card text-foreground shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -290,11 +290,11 @@ function ProposalsFeed({ config }: { config: any }) {
         <div className="space-y-4">
           {safeProposals.map((p, i) => (
             <ProposalCard
-              key={p.id ?? `${p.title ?? "proposal"}-${i}`}
+              key={p["id"] ?? `${p["title"] ?? "proposal"}-${i}`}
               proposal={p}
-              myVoteType={p.id ? (myVotes.get(p.id) ?? null) : null}
-              onVote={(type) => p.id && handleVote(p.id, type)}
-              onClick={() => p.id && setSelectedProposal(p.id)}
+              myVoteType={p["id"] ? (myVotes.get(p["id"]) ?? null) : null}
+              onVote={(type) => p["id"] && handleVote(p["id"], type)}
+              onClick={() => p["id"] && setSelectedProposal(p["id"])}
               canVote={config.current_phase === "voting" || config.current_phase === "discussion"}
               rank={sortBy === "votes" ? i : undefined}
             />

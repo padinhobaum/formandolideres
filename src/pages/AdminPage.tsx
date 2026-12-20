@@ -1,3 +1,4 @@
+import { createUser } from "@/lib/createUser.functions";
 import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -86,7 +87,7 @@ export default function AdminPage() {
 
         <div className="flex flex-col lg:flex-row gap-6">
           {/* Sidebar nav */}
-          <aside className="lg:w-56 flex-shrink-0">
+          <aside className="lg:w-56 shrink-0">
             <nav className="lg:sticky lg:top-8 space-y-4">
               {tabGroups.map((group) => (
                 <div key={group.label}>
@@ -100,11 +101,11 @@ export default function AdminPage() {
                           onClick={() => setTab(t.key)}
                           className={`w-full flex items-center gap-2.5 px-3 py-2 text-sm rounded-lg transition-all duration-150 ${
                             active
-                              ? "bg-primary text-primary-foreground font-medium shadow-sm"
+                              ? "bg-primary text-primary-foreground font-medium shadow-xs"
                               : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                           }`}
                         >
-                          <t.icon className="w-4 h-4 flex-shrink-0" strokeWidth={1.5} />
+                          <t.icon className="w-4 h-4 shrink-0" strokeWidth={1.5} />
                           <span className="truncate">{t.label}</span>
                         </button>
                       );
@@ -355,7 +356,7 @@ function AdminNotices() {
                 key={opt.key}
                 type="button"
                 onClick={() => setCategory(opt.key)}
-                className={`px-4 h-10 rounded-lg text-sm font-medium transition-all ${category === opt.key ? opt.color + " shadow-sm" : opt.inactive}`}
+                className={`px-4 h-10 rounded-lg text-sm font-medium transition-all ${category === opt.key ? opt.color + " shadow-xs" : opt.inactive}`}
               >
                 {opt.label}
               </button>
@@ -382,12 +383,12 @@ function AdminNotices() {
           <p className="text-xs text-muted-foreground mt-1">Formatos: JPG, PNG, WEBP, GIF · Máx: 10MB</p>
         </div>
         <label className="flex items-center gap-2 text-sm cursor-pointer group">
-          <input type="checkbox" checked={pinned} onChange={(e) => setPinned(e.target.checked)} className="rounded" />
+          <input type="checkbox" checked={pinned} onChange={(e) => setPinned(e.target.checked)} className="rounded-sm" />
           <Pin className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors" strokeWidth={1.5} />
           Fixar aviso no topo
         </label>
         <label className="flex items-center gap-2 text-sm cursor-pointer group">
-          <input type="checkbox" checked={requiresRelay} onChange={(e) => setRequiresRelay(e.target.checked)} className="rounded" />
+          <input type="checkbox" checked={requiresRelay} onChange={(e) => setRequiresRelay(e.target.checked)} className="rounded-sm" />
           <CheckCircle className="w-3.5 h-3.5 text-muted-foreground group-hover:text-accent transition-colors" strokeWidth={1.5} />
           Este aviso deve ser repassado pelos líderes
         </label>
@@ -444,7 +445,7 @@ function AdminNotices() {
                           else setSelectedUserIds(selectedUserIds.filter((id) => id !== u.user_id));
                         }}
                       />
-                      <Avatar className="w-6 h-6 flex-shrink-0">
+                      <Avatar className="w-6 h-6 shrink-0">
                         <AvatarImage src={u.avatar_url || undefined} />
                         <AvatarFallback className="text-[8px] font-bold bg-secondary text-secondary-foreground">
                           {u.full_name?.split(" ").map((n: string) => n[0]).slice(0, 2).join("").toUpperCase() || "U"}
@@ -468,7 +469,7 @@ function AdminNotices() {
           <select
             value={selectedEventId}
             onChange={(e) => setSelectedEventId(e.target.value)}
-            className="mt-1 w-full border bg-background px-3 py-2 text-sm font-body rounded h-10"
+            className="mt-1 w-full border bg-background px-3 py-2 text-sm font-body rounded-sm h-10"
           >
             <option value="">Nenhum evento</option>
             {events.map((ev: any) => (
@@ -513,7 +514,7 @@ function AdminNotices() {
             key={f.key}
             onClick={() => setFilter(f.key)}
             className={`px-3 h-8 rounded-lg text-xs font-medium transition-all ${
-              filter === f.key ? "bg-primary text-primary-foreground shadow-sm" : "bg-secondary text-foreground hover:bg-secondary/70"
+              filter === f.key ? "bg-primary text-primary-foreground shadow-xs" : "bg-secondary text-foreground hover:bg-secondary/70"
             }`}
           >
             {f.label}
@@ -529,7 +530,7 @@ function AdminNotices() {
           <ItemCard key={n.id}>
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-start gap-3 min-w-0">
-                {n.image_url && <img src={n.image_url} alt="" className="w-12 h-12 object-cover rounded-lg flex-shrink-0" />}
+                {n.image_url && <img src={n.image_url} alt="" className="w-12 h-12 object-cover rounded-lg shrink-0" />}
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <p className="text-sm font-heading font-semibold">{n.title}</p>
@@ -546,7 +547,7 @@ function AdminNotices() {
                   <p className="text-xs text-muted-foreground mt-0.5">{new Date(n.created_at).toLocaleDateString("pt-BR")}</p>
                 </div>
               </div>
-              <div className="flex items-center gap-0.5 flex-shrink-0">
+              <div className="flex items-center gap-0.5 shrink-0">
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <button
@@ -589,7 +590,7 @@ function AdminNotices() {
                   <div className="space-y-1.5">
                     {noticeReads.map((r: any) => (
                       <div key={r.id} className="flex items-center gap-2">
-                        <Avatar className="w-6 h-6 flex-shrink-0">
+                        <Avatar className="w-6 h-6 shrink-0">
                           <AvatarImage src={r.avatar_url || undefined} />
                           <AvatarFallback className="text-[8px] font-bold bg-secondary text-secondary-foreground">
                             {r.full_name?.split(" ").map((n: string) => n[0]).slice(0, 2).join("").toUpperCase() || "U"}
@@ -805,11 +806,11 @@ function AdminBanners() {
           <ItemCard key={b.id}>
             <div className="flex items-center gap-3">
               {b.media_type === "video" ? (
-                <div className="w-16 h-10 bg-muted rounded-lg flex items-center justify-center flex-shrink-0">
+                <div className="w-16 h-10 bg-muted rounded-lg flex items-center justify-center shrink-0">
                   <Video className="w-5 h-5 text-muted-foreground" />
                 </div>
               ) : (
-                <img src={b.media_url} alt="" className="w-16 h-10 object-cover rounded-lg flex-shrink-0" />
+                <img src={b.media_url} alt="" className="w-16 h-10 object-cover rounded-lg shrink-0" />
               )}
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
@@ -820,8 +821,8 @@ function AdminBanners() {
                   {formatDate(b.starts_at)}{b.ends_at ? ` → ${formatDate(b.ends_at)}` : " → Sem prazo"}
                 </p>
               </div>
-              <div className="flex items-center gap-1 flex-shrink-0">
-                <div className="w-4 h-4 rounded-full border flex-shrink-0" style={{ backgroundColor: b.highlight_color || "#006ab5" }} />
+              <div className="flex items-center gap-1 shrink-0">
+                <div className="w-4 h-4 rounded-full border shrink-0" style={{ backgroundColor: b.highlight_color || "#006ab5" }} />
                 <button onClick={() => handleDelete(b.id)} className="text-destructive hover:text-destructive/80 p-1.5 rounded-lg hover:bg-destructive/10 transition-colors">
                   <Trash2 className="w-4 h-4" strokeWidth={1.5} />
                 </button>
@@ -915,7 +916,7 @@ function AdminLinks() {
                 <button onClick={() => moveLink(l.id, "up")} disabled={idx === 0} className="text-muted-foreground hover:text-foreground disabled:opacity-20 text-xs transition-colors p-0.5">▲</button>
                 <button onClick={() => moveLink(l.id, "down")} disabled={idx === links.length - 1} className="text-muted-foreground hover:text-foreground disabled:opacity-20 text-xs transition-colors p-0.5">▼</button>
               </div>
-              {l.icon_url ? <img src={l.icon_url} alt="" className="w-5 h-5 object-contain flex-shrink-0" /> : <ExternalLink className="w-5 h-5 text-muted-foreground flex-shrink-0" strokeWidth={1.5} />}
+              {l.icon_url ? <img src={l.icon_url} alt="" className="w-5 h-5 object-contain shrink-0" /> : <ExternalLink className="w-5 h-5 text-muted-foreground shrink-0" strokeWidth={1.5} />}
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-heading font-semibold truncate">{l.label}</p>
                 <p className="text-xs text-muted-foreground truncate">{l.url}</p>
@@ -1004,7 +1005,7 @@ function AdminMaterials() {
                 <p className="text-sm font-heading font-semibold">{m.title}</p>
                 <p className="text-xs text-muted-foreground">{m.category}</p>
               </div>
-              <div className="flex items-center gap-2 flex-shrink-0">
+              <div className="flex items-center gap-2 shrink-0">
                 <a href={m.file_url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline text-xs flex items-center gap-1"><ExternalLink className="w-3.5 h-3.5" />Abrir</a>
                 <button onClick={() => handleDelete(m.id)} className="text-destructive hover:text-destructive/80 p-1.5 rounded-lg hover:bg-destructive/10 transition-colors">
                   <Trash2 className="w-4 h-4" strokeWidth={1.5} />
@@ -1042,7 +1043,7 @@ function AdminUsers() {
     const rolesMap: Record<string, string[]> = {};
     rolesData?.forEach((r: any) => {
       if (!rolesMap[r.user_id]) rolesMap[r.user_id] = [];
-      rolesMap[r.user_id].push(r.role);
+      rolesMap[r.user_id]!.push(r.role);
     });
     setUsers(profilesData.map((p: any) => ({ ...p, roles: rolesMap[p.user_id] || [] })));
   };
@@ -1063,15 +1064,17 @@ function AdminUsers() {
       }
     }
 
-    const { data, error } = await supabase.functions.invoke("create-user", {
-      body: { email: email.trim(), password: password.trim(), full_name: fullName.trim(), role, class_name: className.trim(), avatar_url: avatarUrl },
-    });
-
-    setCreating(false);
-    if (error || data?.error) {
-      toast.error("Erro ao criar usuário: " + (data?.error || error?.message || ""));
+    try {
+      await createUser({
+        data: { email: email.trim(), password: password.trim(), full_name: fullName.trim(), role, class_name: className.trim(), avatar_url: avatarUrl },
+      });
+    } catch (err) {
+      setCreating(false);
+      toast.error("Erro ao criar usuário: " + (err instanceof Error ? err.message : ""));
       return;
     }
+
+    setCreating(false);
     toast.success("Usuário criado com sucesso.");
     setEmail(""); setPassword(""); setFullName(""); setClassName(""); setAvatarFile(null);
     if (avatarInputRef.current) avatarInputRef.current.value = "";
@@ -1129,7 +1132,7 @@ function AdminUsers() {
         {filteredUsers.map((u) => (
           <ItemCard key={u.id}>
             <div className="flex items-center gap-3">
-              <Avatar className="w-9 h-9 flex-shrink-0">
+              <Avatar className="w-9 h-9 shrink-0">
                 <AvatarImage src={u.avatar_url || undefined} />
                 <AvatarFallback className="text-[10px] font-bold bg-secondary text-secondary-foreground">
                   {u.full_name?.split(" ").map((n: string) => n[0]).slice(0, 2).join("").toUpperCase() || "U"}
@@ -1235,7 +1238,7 @@ function AdminForumCategories() {
             ) : (
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-5 h-5 rounded-full border-2 flex-shrink-0 shadow-sm" style={{ backgroundColor: cat.color || "#3b82f6" }} />
+                  <div className="w-5 h-5 rounded-full border-2 shrink-0 shadow-xs" style={{ backgroundColor: cat.color || "#3b82f6" }} />
                   <div>
                     <p className="text-sm font-heading font-semibold">{cat.name}</p>
                     {cat.description && <p className="text-xs text-muted-foreground">{cat.description}</p>}
@@ -1408,7 +1411,7 @@ function AdminLives() {
         {streams.map((s) => (
           <ItemCard key={s.id}>
             <div className="flex items-center gap-3">
-              <div className={`w-3 h-3 rounded-full flex-shrink-0 ${s.is_active ? "bg-destructive animate-pulse" : "bg-muted-foreground/20"}`} />
+              <div className={`w-3 h-3 rounded-full shrink-0 ${s.is_active ? "bg-destructive animate-pulse" : "bg-muted-foreground/20"}`} />
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
                   <p className="text-sm font-heading font-semibold truncate">{s.title}</p>
@@ -1418,7 +1421,7 @@ function AdminLives() {
                 </div>
                 <p className="text-xs text-muted-foreground">{s.platform === "youtube" ? "YouTube" : "Twitch"}</p>
               </div>
-              <div className="flex items-center gap-1.5 flex-shrink-0">
+              <div className="flex items-center gap-1.5 shrink-0">
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Button
@@ -1516,7 +1519,7 @@ function AdminEvents() {
           <ItemCard key={ev.id}>
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-start gap-3 min-w-0">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex flex-col items-center justify-center flex-shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex flex-col items-center justify-center shrink-0">
                   <span className="text-sm font-heading font-bold text-primary leading-none">
                     {new Date(ev.event_date + "T12:00:00").toLocaleDateString("pt-BR", { day: "2-digit" })}
                   </span>

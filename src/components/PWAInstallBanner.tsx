@@ -45,7 +45,7 @@ export default function PWAInstallBanner() {
 
   return (
     <div className="lg:hidden">
-      <div className="relative rounded-xl border border-primary/20 bg-gradient-to-r from-primary/10 to-accent/10 p-3 shadow-sm animate-fade-in">
+      <div className="relative rounded-xl border border-primary/20 bg-gradient-to-r from-primary/10 to-accent/10 p-3 shadow-xs animate-fade-in">
         <button
           onClick={dismiss}
           aria-label="Fechar"
@@ -58,7 +58,7 @@ export default function PWAInstallBanner() {
           <img
             src="/icons/icon-192.png"
             alt="Formando Líderes"
-            className="shrink-0 w-9 h-9 rounded-lg shadow-sm"
+            className="shrink-0 w-9 h-9 rounded-lg shadow-xs"
           />
 
           <div className="flex-1 min-w-0 pr-6">

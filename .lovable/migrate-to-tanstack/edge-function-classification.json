@@ -1,0 +1,52 @@
+{
+  "functions": [
+    {
+      "name": "auth-email-hook",
+      "classification": "webhook receiver",
+      "signal": "fixed managed authentication-email entrypoint (verify_jwt=false, called by the auth service)",
+      "outcome": "left"
+    },
+    {
+      "name": "climate-summary",
+      "classification": "internal-only",
+      "signal": "called from src/components/ClassClimatePdfReport.tsx",
+      "outcome": "migrated"
+    },
+    {
+      "name": "create-user",
+      "classification": "internal-only",
+      "signal": "called from src/pages/AdminPage.tsx",
+      "outcome": "migrated"
+    },
+    {
+      "name": "lider-ai-chat",
+      "classification": "internal-only",
+      "signal": "raw fetch from src/pages/LiderAIPage.tsx; streaming response, moved to server route src/routes/api/lider-ai-chat.ts",
+      "outcome": "migrated"
+    },
+    {
+      "name": "preview-transactional-email",
+      "classification": "unknown",
+      "signal": "no internal call sites; used by the email preview tooling",
+      "outcome": "left"
+    },
+    {
+      "name": "send-climate-confirmation",
+      "classification": "Deno-only dependency",
+      "signal": "imports the shared Deno email templates (npm: specifiers under supabase/functions/_shared) that the functions staying on Supabase also use",
+      "outcome": "left"
+    },
+    {
+      "name": "send-climate-reminders",
+      "classification": "cron target",
+      "signal": "pg_cron job send-class-climate-reminders-mon-fri-sun-noon posts to its URL (schedule created by SQL outside supabase/migrations)",
+      "outcome": "left"
+    },
+    {
+      "name": "send-push",
+      "classification": "internal-only",
+      "signal": "called from src/lib/sendPushNotification.ts",
+      "outcome": "migrated"
+    }
+  ]
+}

@@ -120,9 +120,9 @@ export default function AdminClassClimate() {
     const byClass: Record<string, { count: number; sum: number; avg: number; comments: { author: string; text: string }[] }> = {};
     current.forEach(r => {
       if (!byClass[r.class_name]) byClass[r.class_name] = { count: 0, sum: 0, avg: 0, comments: [] };
-      byClass[r.class_name].count += 1;
-      byClass[r.class_name].sum += r.mood_score;
-      if (r.comment?.trim()) byClass[r.class_name].comments.push({ author: leaderNames[r.user_id] || "Líder", text: r.comment.trim() });
+      byClass[r.class_name]!.count += 1;
+      byClass[r.class_name]!.sum += r.mood_score;
+      if (r.comment?.trim()) byClass[r.class_name]!.comments.push({ author: leaderNames[r.user_id] || "Líder", text: r.comment.trim() });
     });
     Object.values(byClass).forEach(v => { v.avg = v.count > 0 ? v.sum / v.count : 0; });
 
@@ -130,8 +130,8 @@ export default function AdminClassClimate() {
     const prevSum: Record<string, { sum: number; count: number }> = {};
     previous.forEach(r => {
       if (!prevSum[r.class_name]) prevSum[r.class_name] = { sum: 0, count: 0 };
-      prevSum[r.class_name].sum += r.mood_score;
-      prevSum[r.class_name].count += 1;
+      prevSum[r.class_name]!.sum += r.mood_score;
+      prevSum[r.class_name]!.count += 1;
     });
     Object.entries(prevSum).forEach(([k, v]) => { prevByClass[k] = v.count > 0 ? v.sum / v.count : 0; });
 
@@ -344,8 +344,8 @@ export default function AdminClassClimate() {
                     const h = (v / max) * 100;
                     return (
                       <div key={s} className="flex-1 flex flex-col items-center gap-0.5">
-                        <div className={cn("w-full rounded-t transition-all", MOOD_META[s].color)} style={{ height: `${h}%`, minHeight: v > 0 ? "4px" : "0" }} />
-                        <span className="text-[10px]">{MOOD_META[s].emoji}</span>
+                        <div className={cn("w-full rounded-t transition-all", MOOD_META[s]?.color)} style={{ height: `${h}%`, minHeight: v > 0 ? "4px" : "0" }} />
+                        <span className="text-[10px]">{MOOD_META[s]?.emoji}</span>
                       </div>
                     );
                   })}
@@ -382,7 +382,7 @@ export default function AdminClassClimate() {
                 return (
                   <Card
                     key={c.name}
-                    className="cursor-pointer transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    className="cursor-pointer transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 active:scale-[0.99] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
                     onClick={() => setSelectedClassName(c.name)}
                     role="button"
                     tabIndex={0}
@@ -401,7 +401,7 @@ export default function AdminClassClimate() {
                         </div>
                         <div className="text-right">
                           <div className="flex items-center gap-1.5">
-                            <span className="text-2xl">{meta.emoji}</span>
+                            <span className="text-2xl">{meta?.emoji}</span>
                             <span className="font-heading font-bold text-xl">{c.avg.toFixed(1)}</span>
                           </div>
                           {c.delta !== null && (
@@ -458,7 +458,7 @@ export default function AdminClassClimate() {
                             <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-bold mb-1">Média</p>
                             <p className="font-heading font-bold text-2xl flex items-center gap-1.5">
                               {selectedClass.avg.toFixed(1)}
-                              <span className="text-xl">{(MOOD_META[Math.round(selectedClass.avg)] || MOOD_META[3]).emoji}</span>
+                              <span className="text-xl">{(MOOD_META[Math.round(selectedClass.avg)] || MOOD_META[3])?.emoji}</span>
                             </p>
                             {selectedClass.delta !== null && (
                               <p className="text-[10px] text-muted-foreground flex items-center gap-0.5 mt-0.5">
@@ -478,8 +478,8 @@ export default function AdminClassClimate() {
                                 const h = (v / max) * 100;
                                 return (
                                   <div key={s} className="flex-1 flex flex-col items-center gap-0.5">
-                                    <div className={cn("w-full rounded-t transition-all", MOOD_META[s].color)} style={{ height: `${h}%`, minHeight: v > 0 ? "3px" : "0" }} />
-                                    <span className="text-[9px]">{MOOD_META[s].emoji}</span>
+                                    <div className={cn("w-full rounded-t transition-all", MOOD_META[s]?.color)} style={{ height: `${h}%`, minHeight: v > 0 ? "3px" : "0" }} />
+                                    <span className="text-[9px]">{MOOD_META[s]?.emoji}</span>
                                   </div>
                                 );
                               })}
@@ -510,7 +510,7 @@ export default function AdminClassClimate() {
                                   <CardContent className="p-3">
                                     <div className="flex items-center justify-between mb-1.5">
                                       <div className="flex items-center gap-2">
-                                        <span className="text-xl">{mood.emoji}</span>
+                                        <span className="text-xl">{mood?.emoji}</span>
                                         <div>
                                           <p className="font-heading font-bold text-sm">{author}</p>
                                           <p className="text-[10px] text-muted-foreground">{date}</p>

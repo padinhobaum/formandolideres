@@ -47,7 +47,7 @@ export default function MaterialsPage() {
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="border bg-card px-3 py-2 text-sm font-body rounded">
+            className="border bg-card px-3 py-2 text-sm font-body rounded-sm">
             
             <option value="">Todas as categorias</option>
             {categories.map((c) =>
@@ -62,7 +62,7 @@ export default function MaterialsPage() {
         <div className="space-y-2">
             {filtered.map((m) =>
           <div key={m.id} className="border bg-card p-4 flex items-center gap-4 rounded-xl">
-                <FileText className="text-muted-foreground flex-shrink-0 w-[30px] h-[30px]" strokeWidth={1.5} />
+                <FileText className="text-muted-foreground shrink-0 w-[30px] h-[30px]" strokeWidth={1.5} />
                 <div className="flex-1 min-w-0">
                   <p className="font-body font-medium truncate text-lg text-primary">{m.title}</p>
                   <p className="text-xs text-muted-foreground">
@@ -74,7 +74,7 @@ export default function MaterialsPage() {
               href={m.file_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-sm bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2 rounded-lg font-medium flex-shrink-0 transition-colors">
+              className="flex items-center gap-1.5 text-sm bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2 rounded-lg font-medium shrink-0 transition-colors">
               
                   <Download className="w-4 h-4" strokeWidth={1.5} />
                   <span className="hidden sm:inline">Acessar</span>

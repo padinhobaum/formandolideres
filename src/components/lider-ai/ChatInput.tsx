@@ -37,7 +37,7 @@ export function ChatInput({ value, onChange, onSubmit, loading }: ChatInputProps
       }}
       className="relative"
     >
-      <div className="relative flex items-end gap-2 p-2 rounded-2xl border border-border/60 bg-card shadow-sm focus-within:border-primary/50 focus-within:shadow-md focus-within:ring-2 focus-within:ring-primary/10 transition-all">
+      <div className="relative flex items-end gap-2 p-2 rounded-2xl border border-border/60 bg-card shadow-xs focus-within:border-primary/50 focus-within:shadow-md focus-within:ring-2 focus-within:ring-primary/10 transition-all">
         <textarea
           ref={textareaRef}
           value={value}
@@ -46,13 +46,13 @@ export function ChatInput({ value, onChange, onSubmit, loading }: ChatInputProps
           placeholder="Faça sua pergunta sobre liderança..."
           disabled={loading}
           rows={1}
-          className="flex-1 resize-none bg-transparent border-0 outline-none text-sm md:text-[15px] text-foreground placeholder:text-muted-foreground/70 px-3 py-2 max-h-40 leading-relaxed disabled:opacity-60"
+          className="flex-1 resize-none bg-transparent border-0 outline-hidden text-sm md:text-[15px] text-foreground placeholder:text-muted-foreground/70 px-3 py-2 max-h-40 leading-relaxed disabled:opacity-60"
         />
         <Button
           type="submit"
           size="icon"
           disabled={!canSend}
-          className="rounded-xl h-10 w-10 flex-shrink-0 bg-gradient-to-br from-primary to-accent hover:opacity-90 disabled:opacity-40 shadow-sm transition-all"
+          className="rounded-xl h-10 w-10 shrink-0 bg-gradient-to-br from-primary to-accent hover:opacity-90 disabled:opacity-40 shadow-xs transition-all"
           aria-label="Enviar mensagem"
         >
           {loading ? (
@@ -64,7 +64,7 @@ export function ChatInput({ value, onChange, onSubmit, loading }: ChatInputProps
       </div>
       <p className="text-[10px] md:text-[11px] text-muted-foreground/60 text-center mt-1.5 md:mt-2 px-2 leading-tight">
         <span className="hidden md:inline">
-          Pressione <kbd className="px-1.5 py-0.5 rounded bg-muted text-foreground/70 text-[10px] font-mono">Enter</kbd> para enviar ·{" "}
+          Pressione <kbd className="px-1.5 py-0.5 rounded-sm bg-muted text-foreground/70 text-[10px] font-mono">Enter</kbd> para enviar ·{" "}
         </span>
         As respostas podem ser imprecisas. Verifique informações críticas.
       </p>

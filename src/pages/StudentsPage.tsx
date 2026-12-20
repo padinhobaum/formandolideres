@@ -57,7 +57,7 @@ export default function StudentsPage() {
           <select
             value={classFilter}
             onChange={(e) => setClassFilter(e.target.value)}
-            className="border bg-card px-3 py-2 text-sm font-body rounded">
+            className="border bg-card px-3 py-2 text-sm font-body rounded-sm">
             
             <option value="">Todas as turmas</option>
             {classes.map((c) =>

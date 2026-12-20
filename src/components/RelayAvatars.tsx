@@ -77,7 +77,7 @@ export default function RelayAvatars({
       onClick={(e) => e.stopPropagation()}
     >
       {!compact && (
-        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" strokeWidth={2.2} />
+        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" strokeWidth={2.2} />
       )}
       <div className="flex -space-x-1.5">
         {visible.map((u) => (

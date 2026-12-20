@@ -34,7 +34,7 @@ export function useUserXp() {
     const totalXp = (row as any)?.total_xp ?? 0;
     const level = (row as any)?.level ?? 1;
     const currentLevelXp = LEVEL_THRESHOLDS[level - 1] ?? 0;
-    const nextLevelXp = LEVEL_THRESHOLDS[level] ?? LEVEL_THRESHOLDS[LEVEL_THRESHOLDS.length - 1];
+    const nextLevelXp = LEVEL_THRESHOLDS[level] ?? LEVEL_THRESHOLDS[LEVEL_THRESHOLDS.length - 1] ?? currentLevelXp;
     const range = nextLevelXp - currentLevelXp;
     const progress = range > 0 ? Math.min(((totalXp - currentLevelXp) / range) * 100, 100) : 100;
 

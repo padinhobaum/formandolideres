@@ -61,7 +61,7 @@ export default function EventCalendar() {
               key={ev.id}
               className="border bg-card rounded-xl p-4 flex gap-4 items-start hover:shadow-md transition-shadow"
             >
-              <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-primary/10 flex flex-col items-center justify-center">
+              <div className="shrink-0 w-14 h-14 rounded-xl bg-primary/10 flex flex-col items-center justify-center">
                 <span className="text-lg font-heading font-bold text-primary leading-none">{day}</span>
                 <span className="text-[10px] font-bold text-primary/70 uppercase">{month}</span>
               </div>

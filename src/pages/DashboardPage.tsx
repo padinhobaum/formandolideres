@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import AppLayout from "@/components/AppLayout";
@@ -193,7 +193,7 @@ export default function DashboardPage() {
     const { data: urlData } = supabase.storage.from("avatars").getPublicUrl(path);
     await supabase.from("profiles").upsert({
       user_id: user.id,
-      full_name: profile?.full_name || user.user_metadata?.full_name || user.email || "Usuário",
+      full_name: profile?.full_name || user.user_metadata?.["full_name"] || user.email || "Usuário",
       avatar_url: urlData.publicUrl
     } as any, { onConflict: "user_id" });
     await refreshProfile();
@@ -273,7 +273,7 @@ export default function DashboardPage() {
               </p>
               {/* Badge da sala para ambos Admin e Líder */}
               {profile?.class_name && (
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-body font-semibold bg-secondary text-secondary-foreground border border-primary/20 shadow-sm">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-body font-semibold bg-secondary text-secondary-foreground border border-primary/20 shadow-xs">
                   {profile.class_name}
                 </span>
               )}
@@ -381,14 +381,14 @@ export default function DashboardPage() {
             onClick={() => navigate("/meus-resultados")}
             className="w-full mb-6 border-2 border-primary/30 bg-primary/5 hover:bg-primary/10 rounded-xl p-4 flex items-center gap-3 transition-colors group"
           >
-            <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center shrink-0">
               <ClipboardList className="w-5 h-5 text-primary-foreground" />
             </div>
             <div className="text-left flex-1 min-w-0">
               <p className="font-heading font-bold text-sm text-primary">📊 Seus resultados já estão disponíveis!</p>
               <p className="text-sm text-muted-foreground">Confira a avaliação dos alunos sobre sua liderança.</p>
             </div>
-            <span className="text-xs text-primary font-medium group-hover:underline flex-shrink-0">Ver resultados →</span>
+            <span className="text-xs text-primary font-medium group-hover:underline shrink-0">Ver resultados →</span>
           </button>
         )}
 
@@ -397,14 +397,14 @@ export default function DashboardPage() {
             onClick={() => navigate("/ao-vivo")}
             className="w-full mb-6 border-2 border-red-500/30 bg-red-500/5 hover:bg-red-500/10 rounded-xl p-4 flex items-center gap-3 transition-colors group"
           >
-            <div className="w-10 h-10 rounded-full bg-red-500 flex items-center justify-center animate-pulse flex-shrink-0">
+            <div className="w-10 h-10 rounded-full bg-red-500 flex items-center justify-center animate-pulse shrink-0">
               <Radio className="w-5 h-5 text-white" />
             </div>
             <div className="text-left flex-1 min-w-0">
               <p className="font-heading font-bold text-sm text-red-600">🔴 TRANSMISSÃO AO VIVO</p>
               <p className="text-sm text-muted-foreground truncate">{activeLiveTitle}</p>
             </div>
-            <span className="text-xs text-red-500 font-medium group-hover:underline flex-shrink-0">Assistir →</span>
+            <span className="text-xs text-red-500 font-medium group-hover:underline shrink-0">Assistir →</span>
           </button>
         )}
 
@@ -521,7 +521,7 @@ export default function DashboardPage() {
                 onClick={() => navigate(`/forum?topic=${t.id}`)}
                 className="w-full border bg-card p-4 text-left hover:shadow-md transition-all rounded-xl">
                 <div className="flex items-center gap-3">
-                  <Avatar className="w-8 h-8 flex-shrink-0">
+                  <Avatar className="w-8 h-8 shrink-0">
                     <AvatarImage src={t.author_avatar_url || undefined} />
                     <AvatarFallback className="text-[10px] font-bold bg-secondary text-secondary-foreground">
                       {t.author_name?.split(" ").map((n) => n[0]).slice(0, 2).join("").toUpperCase() || "U"}

@@ -137,7 +137,7 @@ export default function ProposalDetail({ proposalId, onBack, config, onVote, myV
     );
   }
 
-  const statusInfo = STATUS_LABELS[proposal.status] || STATUS_LABELS.submitted;
+  const statusInfo = STATUS_LABELS[proposal.status] ?? STATUS_LABELS["submitted"] ?? { label: String(proposal.status ?? ""), className: "" };
   const canVote = config.current_phase === "voting" || config.current_phase === "discussion";
   const score = (proposal.positive_vote_count ?? 0) - (proposal.negative_vote_count ?? 0);
 
@@ -148,7 +148,7 @@ export default function ProposalDetail({ proposalId, onBack, config, onVote, myV
       </Button>
 
       {proposal.image_url && (
-        <div className="w-full h-56 sm:h-72 rounded-2xl overflow-hidden mb-5 shadow-sm">
+        <div className="w-full h-56 sm:h-72 rounded-2xl overflow-hidden mb-5 shadow-xs">
           <img src={proposal.image_url} alt="" className="w-full h-full object-cover" />
         </div>
       )}
@@ -210,7 +210,7 @@ export default function ProposalDetail({ proposalId, onBack, config, onVote, myV
       </div>
 
       {/* Vote bar */}
-      <div className="flex items-center gap-3 p-4 rounded-2xl bg-secondary/60 mb-6 backdrop-blur-sm flex-wrap">
+      <div className="flex items-center gap-3 p-4 rounded-2xl bg-secondary/60 mb-6 backdrop-blur-xs flex-wrap">
         <div className="flex items-center gap-1">
           <Button
             variant={myVoteType === 1 ? "default" : "outline"}
@@ -273,7 +273,7 @@ export default function ProposalDetail({ proposalId, onBack, config, onVote, myV
       {/* Pending invite */}
       {collaborators.filter(c => c.user_id === user?.id && c.status === "pending").map(c => (
         <div key={c.id} className="mb-4 p-4 rounded-2xl border-2 border-primary/20 bg-primary/5 flex items-center gap-3 animate-fade-in">
-          <Sparkles className="w-5 h-5 text-primary flex-shrink-0" />
+          <Sparkles className="w-5 h-5 text-primary shrink-0" />
           <span className="text-sm flex-1">Você foi convidado para colaborar nesta proposta!</span>
           <div className="flex gap-2">
             <Button size="sm" onClick={() => respondInvite(c.id, "accepted")} className="rounded-xl">Aceitar</Button>
@@ -410,7 +410,7 @@ export default function ProposalDetail({ proposalId, onBack, config, onVote, myV
 function CommentItem({ comment: c }: { comment: any }) {
   return (
     <div className="flex gap-3 p-3 rounded-xl bg-secondary/30">
-      <Avatar className="w-7 h-7 flex-shrink-0">
+      <Avatar className="w-7 h-7 shrink-0">
         <AvatarImage src={c.author_avatar_url || undefined} />
         <AvatarFallback className="text-[9px] bg-primary/10 text-primary font-bold">
           {(c.author_name || "?")[0]}

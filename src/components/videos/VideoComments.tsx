@@ -86,7 +86,7 @@ export default function VideoComments({ lessonId }: { lessonId: string }) {
   const repliesByParent: Record<string, Comment[]> = {};
   comments.filter((c) => c.parent_id).forEach((c) => {
     if (!repliesByParent[c.parent_id!]) repliesByParent[c.parent_id!] = [];
-    repliesByParent[c.parent_id!].push(c);
+    repliesByParent[c.parent_id!]!.push(c);
   });
 
   return (
@@ -99,7 +99,7 @@ export default function VideoComments({ lessonId }: { lessonId: string }) {
       {/* Composer */}
       {user && (
         <div className="flex gap-3 mb-5">
-          <Avatar className="w-9 h-9 flex-shrink-0">
+          <Avatar className="w-9 h-9 shrink-0">
             <AvatarImage src={profile?.avatar_url || undefined} />
             <AvatarFallback className="text-xs bg-secondary text-secondary-foreground font-bold">
               {initials(profile?.full_name || "U")}
@@ -144,9 +144,9 @@ export default function VideoComments({ lessonId }: { lessonId: string }) {
               />
 
               {/* Replies */}
-              {repliesByParent[c.id]?.length > 0 && (
+              {(repliesByParent[c.id]?.length ?? 0) > 0 && (
                 <div className="ml-12 mt-3 space-y-3 border-l-2 border-primary/15 pl-4">
-                  {repliesByParent[c.id].map((r) => (
+                  {(repliesByParent[c.id] ?? []).map((r) => (
                     <CommentBubble
                       key={r.id}
                       c={r}
@@ -161,7 +161,7 @@ export default function VideoComments({ lessonId }: { lessonId: string }) {
               {/* Reply composer */}
               {replyingTo === c.id && user && (
                 <div className="ml-12 mt-3 flex gap-2 border-l-2 border-primary/15 pl-4">
-                  <Avatar className="w-7 h-7 flex-shrink-0">
+                  <Avatar className="w-7 h-7 shrink-0">
                     <AvatarImage src={profile?.avatar_url || undefined} />
                     <AvatarFallback className="text-[10px] bg-secondary text-secondary-foreground font-bold">
                       {initials(profile?.full_name || "U")}
@@ -216,11 +216,11 @@ function CommentBubble({
         userId={c.author_id}
         name={c.author_name}
         avatarUrl={c.author_avatar_url}
-        className="w-8 h-8 flex-shrink-0"
+        className="w-8 h-8 shrink-0"
         fallbackClassName="text-[10px] bg-secondary text-secondary-foreground font-bold"
       />
       <div className="flex-1 min-w-0">
-        <div className="bg-secondary/50 rounded-2xl rounded-tl-sm px-3 py-2">
+        <div className="bg-secondary/50 rounded-2xl rounded-tl-xs px-3 py-2">
           <div className="flex items-center justify-between gap-2 mb-0.5">
             <p className="font-bold text-xs text-foreground">{c.author_name}</p>
             <span className="text-[10px] text-muted-foreground">{formatDate(c.created_at)}</span>

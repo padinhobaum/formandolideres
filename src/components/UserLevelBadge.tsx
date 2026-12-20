@@ -2,7 +2,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { UserXpData } from "@/hooks/useUserXp";
 
 interface UserLevelBadgeProps {
-  avatarUrl?: string | null;
+  avatarUrl?: string | null | undefined;
   fullName: string;
   xpData: UserXpData;
   size?: number;
@@ -35,7 +35,7 @@ export default function UserLevelBadge({ avatarUrl, fullName, xpData, size = 64,
             cy={svgSize / 2}
             r={radius}
             fill="none"
-            stroke="hsl(var(--muted))"
+            stroke="var(--muted)"
             strokeWidth={strokeWidth}
           />
           {/* Progress circle */}
@@ -44,7 +44,7 @@ export default function UserLevelBadge({ avatarUrl, fullName, xpData, size = 64,
             cy={svgSize / 2}
             r={radius}
             fill="none"
-            stroke="hsl(var(--accent))"
+            stroke="var(--accent)"
             strokeWidth={strokeWidth}
             strokeLinecap="round"
             strokeDasharray={circumference}

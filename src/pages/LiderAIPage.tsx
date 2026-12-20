@@ -3,6 +3,7 @@ import AppLayout from "@/components/AppLayout";
 import { Button } from "@/components/ui/button";
 import { Sparkles, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
 import { ChatMessage } from "@/components/lider-ai/ChatMessage";
 import { ChatEmptyState } from "@/components/lider-ai/ChatEmptyState";
 import { ChatInput } from "@/components/lider-ai/ChatInput";
@@ -10,7 +11,7 @@ import { TypingIndicator } from "@/components/lider-ai/TypingIndicator";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
-const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/lider-ai-chat`;
+const CHAT_URL = "/api/lider-ai-chat";
 
 async function streamChat({
   messages,
@@ -23,11 +24,18 @@ async function streamChat({
   onDone: () => void;
   onError: (msg: string) => void;
 }) {
+  const { data: sessionData } = await supabase.auth.getSession();
+  const accessToken = sessionData.session?.access_token;
+  if (!accessToken) {
+    onError("Sua sessão expirou. Entre novamente.");
+    return;
+  }
+
   const resp = await fetch(CHAT_URL, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+      Authorization: `Bearer ${accessToken}`,
     },
     body: JSON.stringify({ messages }),
   });
@@ -146,9 +154,9 @@ export default function LiderAIPage() {
         <div className="md:h-[calc(100vh-7rem)] md:max-w-3xl md:mx-auto w-full flex flex-col flex-1 min-h-0">
           {/* Header — only when conversation has started */}
           {!isEmpty && (
-            <header className="flex items-center justify-between gap-3 px-4 md:px-2 py-3 border-b md:border-b-0 bg-background/95 backdrop-blur md:bg-transparent md:backdrop-blur-none animate-in fade-in slide-in-from-top-2 duration-300 flex-shrink-0">
+            <header className="flex items-center justify-between gap-3 px-4 md:px-2 py-3 border-b md:border-b-0 bg-background/95 backdrop-blur md:bg-transparent md:backdrop-blur-none animate-in fade-in slide-in-from-top-2 duration-300 shrink-0">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-md flex-shrink-0">
+                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-md shrink-0">
                   <Sparkles className="w-4 h-4 text-primary-foreground" />
                 </div>
                 <div className="min-w-0">
@@ -164,7 +172,7 @@ export default function LiderAIPage() {
                 variant="ghost"
                 size="sm"
                 onClick={handleReset}
-                className="text-muted-foreground hover:text-foreground gap-1.5 flex-shrink-0"
+                className="text-muted-foreground hover:text-foreground gap-1.5 shrink-0"
                 aria-label="Nova conversa"
               >
                 <RotateCcw className="w-4 h-4" />
@@ -196,7 +204,7 @@ export default function LiderAIPage() {
           </div>
 
           {/* Input — sticky at bottom of chat container (not page-fixed) */}
-          <div className="flex-shrink-0 border-t md:border-t-0 bg-background/95 backdrop-blur md:bg-transparent md:backdrop-blur-none px-3 md:px-2 pt-2 pb-2 md:pt-4 md:pb-0">
+          <div className="shrink-0 border-t md:border-t-0 bg-background/95 backdrop-blur md:bg-transparent md:backdrop-blur-none px-3 md:px-2 pt-2 pb-2 md:pt-4 md:pb-0">
             <ChatInput
               value={input}
               onChange={setInput}

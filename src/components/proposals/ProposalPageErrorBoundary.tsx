@@ -15,7 +15,7 @@ export default class ProposalPageErrorBoundary extends React.Component<
   ProposalPageErrorBoundaryProps,
   ProposalPageErrorBoundaryState
 > {
-  state: ProposalPageErrorBoundaryState = {
+  override state: ProposalPageErrorBoundaryState = {
     hasError: false,
     retryKey: 0,
   };
@@ -24,7 +24,7 @@ export default class ProposalPageErrorBoundary extends React.Component<
     return { hasError: true };
   }
 
-  componentDidCatch(error: Error) {
+  override componentDidCatch(error: Error) {
     console.error("Erro ao renderizar a página de propostas:", error);
   }
 
@@ -35,11 +35,11 @@ export default class ProposalPageErrorBoundary extends React.Component<
     }));
   };
 
-  render() {
+  override render() {
     if (this.state.hasError) {
       return (
         <div className="min-h-[60vh] flex items-center justify-center px-4">
-          <div className="w-full max-w-md rounded-3xl border bg-card p-8 text-center shadow-sm">
+          <div className="w-full max-w-md rounded-3xl border bg-card p-8 text-center shadow-xs">
             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-destructive/10">
               <TriangleAlert className="h-7 w-7 text-destructive" />
             </div>

@@ -78,7 +78,7 @@ export function useVideoOverview() {
     (lessonsData || []).forEach((l: any) => {
       if (!l.playlist_id) return;
       if (!lessonsByPl[l.playlist_id]) lessonsByPl[l.playlist_id] = [];
-      lessonsByPl[l.playlist_id].push(l.id);
+      lessonsByPl[l.playlist_id]!.push(l.id);
     });
 
     // Conclusões do usuário

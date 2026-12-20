@@ -70,7 +70,7 @@ export default function NoticeViewer({ notice, onClose }: Props) {
     const time = notice.event.event_time ? notice.event.event_time.slice(0, 5) : null;
     return (
       <div className="mt-6 border border-primary/20 bg-primary/5 rounded-2xl p-4 flex items-center gap-4">
-        <div className="w-14 h-14 rounded-xl bg-primary/10 flex flex-col items-center justify-center flex-shrink-0">
+        <div className="w-14 h-14 rounded-xl bg-primary/10 flex flex-col items-center justify-center shrink-0">
           <span className="text-lg font-heading font-bold text-primary leading-none">{day}</span>
           <span className="text-[10px] font-bold text-primary/70 mt-0.5">{month}</span>
         </div>

@@ -47,7 +47,7 @@ export default function AdminSurveys() {
       const map: Record<string, string[]> = {};
       (slData || []).forEach((sl: any) => {
         if (!map[sl.survey_id]) map[sl.survey_id] = [];
-        map[sl.survey_id].push(sl.leader_user_id);
+        map[sl.survey_id]!.push(sl.leader_user_id);
       });
       setSurveyLeaders(map);
     }
@@ -206,7 +206,7 @@ export default function AdminSurveys() {
                   </p>
                 </div>
 
-                <div className="flex items-center gap-1 flex-shrink-0">
+                <div className="flex items-center gap-1 shrink-0">
                   {/* Copy link */}
                   <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => copyLink(s.short_code, s.id)}>
                     {copiedId === s.id ? <Check className="w-4 h-4 text-green-600" /> : <Link2 className="w-4 h-4" />}
@@ -285,7 +285,7 @@ export default function AdminSurveys() {
                             {filtered.map((l: any) => {
                               const isAssociated = (surveyLeaders[s.id] || []).includes(l.user_id);
                               return (
-                                <label key={l.user_id} className="flex items-center gap-2 text-sm cursor-pointer p-1.5 rounded hover:bg-secondary/50">
+                                <label key={l.user_id} className="flex items-center gap-2 text-sm cursor-pointer p-1.5 rounded-sm hover:bg-secondary/50">
                                   <input type="checkbox" checked={isAssociated} onChange={() => toggleLeader(s.id, l.user_id)} />
                                   <span className="flex-1">{l.full_name}</span>
                                   {l.class_name && <span className="text-xs text-muted-foreground">{l.class_name}</span>}

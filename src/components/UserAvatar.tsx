@@ -9,7 +9,7 @@ interface UserAvatarProps {
   userId?: string | null;
   name?: string | null;
   avatarUrl?: string | null;
-  sala?: string | null;
+  sala?: string | null | undefined;
   className?: string;
   fallbackClassName?: string;
   style?: React.CSSProperties;
@@ -84,7 +84,7 @@ export default function UserAvatar({
     <button
       type="button"
       onClick={(e) => e.stopPropagation()}
-      className="rounded-full focus:outline-none focus:ring-2 focus:ring-primary/40 transition-transform hover:scale-105 active:scale-95"
+      className="rounded-full focus:outline-hidden focus:ring-2 focus:ring-primary/40 transition-transform hover:scale-105 active:scale-95"
       aria-label={name ? `Ver perfil de ${name}` : "Ver perfil"}
     >
       <Avatar className={className} style={style}>

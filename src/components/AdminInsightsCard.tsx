@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { TrendingUp, Users, Activity, Heart, AlertTriangle, ArrowUpRight, Sparkles, BarChart3, MessageSquare } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -108,8 +108,8 @@ export default function AdminInsightsCard() {
       climateWeek.forEach((c) => {
         if (!c.class_name) return;
         if (!byClass[c.class_name]) byClass[c.class_name] = { sum: 0, count: 0 };
-        byClass[c.class_name].sum += c.mood_score;
-        byClass[c.class_name].count += 1;
+        byClass[c.class_name]!.sum += c.mood_score;
+        byClass[c.class_name]!.count += 1;
       });
       const classAverages = Object.entries(byClass).map(([name, v]) => ({
         name,
@@ -152,8 +152,8 @@ export default function AdminInsightsCard() {
           weeklyClimateAvg: weeklyAvg,
           weeklyClimateCount: climateWeek.length,
           prevClimateAvg: prevAvg,
-          worstClass,
-          bestClass,
+          worstClass: worstClass ?? null,
+          bestClass: bestClass ?? null,
           lowMoodCount: lowMood,
           forumActivity7d: forumRes.count || 0,
           noticesPublished7d: noticesRes.count || 0,
@@ -239,7 +239,7 @@ export default function AdminInsightsCard() {
       : "bg-primary/10 text-primary border-primary/20";
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-primary/15 bg-gradient-to-br from-primary/8 via-card to-accent/8 mb-8 shadow-sm hover:shadow-md transition-shadow">
+    <div className="relative overflow-hidden rounded-3xl border border-primary/15 bg-gradient-to-br from-primary/8 via-card to-accent/8 mb-8 shadow-xs hover:shadow-md transition-shadow">
       {/* Decorative gradient blobs */}
       <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
       <div className="absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-accent/10 blur-3xl pointer-events-none" />
@@ -248,7 +248,7 @@ export default function AdminInsightsCard() {
         {/* Header */}
         <div className="flex items-start justify-between gap-4 mb-5">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg shadow-primary/20 flex-shrink-0 bg-primary">
+            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg shadow-primary/20 shrink-0 bg-primary">
               <BarChart3 className="w-5 h-5 text-primary-foreground" strokeWidth={2.2} />
             </div>
             <div className="min-w-0">
@@ -360,7 +360,7 @@ interface TileProps {
   icon: React.ReactNode;
   label: string;
   value: string;
-  sub?: string;
+  sub?: string | undefined;
   delta?: number | null;
   accent?: string;
   footer?: React.ReactNode;
@@ -368,7 +368,7 @@ interface TileProps {
 
 function StatTile({ icon, label, value, sub, delta, accent = "from-primary/10 to-primary/5", footer }: TileProps) {
   return (
-    <div className={cn("relative overflow-hidden rounded-2xl border bg-gradient-to-br p-3.5 backdrop-blur-sm", accent)}>
+    <div className={cn("relative overflow-hidden rounded-2xl border bg-gradient-to-br p-3.5 backdrop-blur-xs", accent)}>
       <div className="flex items-center justify-between mb-2">
         <div className="w-7 h-7 rounded-lg bg-card/80 flex items-center justify-center text-foreground/80">
           {icon}

@@ -91,7 +91,7 @@ export default function LivePage() {
           const presences = state[key];
           if (presences && presences.length > 0) {
             const p = presences[0];
-            if (!seen.has(p.user_id)) {
+            if (p && !seen.has(p.user_id)) {
               seen.add(p.user_id);
               list.push({ user_id: p.user_id, full_name: p.full_name, avatar_url: p.avatar_url });
             }
@@ -204,9 +204,9 @@ export default function LivePage() {
 
               {/* Chat */}
               {chatUrl && (
-                <div className="lg:w-[360px] w-full flex-shrink-0">
+                <div className="lg:w-[360px] w-full shrink-0">
                 <div className="rounded-2xl overflow-hidden border-2 border-accent/10 shadow-xl bg-card h-[400px] lg:h-full lg:min-h-[480px] flex flex-col transition-shadow duration-300 hover:shadow-2xl hover:border-accent/20">
-                    <div className="bg-accent/10 px-4 py-2 border-b flex items-center gap-2 flex-shrink-0">
+                    <div className="bg-accent/10 px-4 py-2 border-b flex items-center gap-2 shrink-0">
                       <div className="w-2 h-2 bg-accent rounded-full animate-pulse" />
                       <span className="text-xs font-heading font-semibold text-accent">Chat ao Vivo</span>
                     </div>
@@ -222,7 +222,7 @@ export default function LivePage() {
             </div>
 
             {/* Viewers section */}
-            <div className="border-2 border-primary/5 bg-card rounded-2xl p-5 shadow-sm animate-fade-in transition-all duration-300 hover:shadow-md hover:border-primary/10" style={{ animationDelay: "0.3s", animationFillMode: "both" }}>
+            <div className="border-2 border-primary/5 bg-card rounded-2xl p-5 shadow-xs animate-fade-in transition-all duration-300 hover:shadow-md hover:border-primary/10" style={{ animationDelay: "0.3s", animationFillMode: "both" }}>
               <div className="flex items-center gap-2 mb-4">
                 <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
                   <Users className="w-4 h-4 text-primary" />

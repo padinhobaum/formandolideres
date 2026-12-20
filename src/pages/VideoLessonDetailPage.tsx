@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "@/lib/router-compat";
 import AppLayout from "@/components/AppLayout";
 import { usePlaylistDetail, type VideoLesson } from "@/hooks/useVideoLessons";
 import { ArrowLeft, PlayCircle, CheckCircle2, Clock, GraduationCap } from "lucide-react";
@@ -35,7 +35,7 @@ export default function VideoLessonDetailPage() {
   const totalCompleted = playlist.lessons.filter((l) => completedIds.has(l.id)).length;
   const progress = playlist.lessons.length > 0 ? Math.round((totalCompleted / playlist.lessons.length) * 100) : 0;
   const totalSeconds = playlist.lessons.reduce((acc, l) => acc + (l.duration_seconds || 0), 0);
-  const accent = playlist.category?.color || "hsl(var(--primary))";
+  const accent = playlist.category?.color || "var(--primary)";
 
   const handleCompleted = (_r: CompletionResult) => {
     refetch();
@@ -53,7 +53,7 @@ export default function VideoLessonDetailPage() {
         </button>
 
         <div
-          className="relative overflow-hidden rounded-2xl p-6 sm:p-8 mb-6 text-primary-foreground shadow-sm"
+          className="relative overflow-hidden rounded-2xl p-6 sm:p-8 mb-6 text-primary-foreground shadow-xs"
           style={{ background: `linear-gradient(135deg, ${accent}, ${accent}dd)` }}
         >
           <div className="relative">
@@ -114,7 +114,7 @@ export default function VideoLessonDetailPage() {
                   completed ? "border-primary/40" : ""
                 }`}
               >
-                <div className="relative w-full sm:w-56 aspect-video sm:aspect-auto sm:h-32 flex-shrink-0 bg-muted overflow-hidden">
+                <div className="relative w-full sm:w-56 aspect-video sm:aspect-auto sm:h-32 shrink-0 bg-muted overflow-hidden">
                   {thumb ? (
                     <img src={thumb} alt={lesson.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                   ) : (
@@ -128,7 +128,7 @@ export default function VideoLessonDetailPage() {
                     </div>
                   </div>
                   {lesson.duration_seconds && (
-                    <span className="absolute bottom-1.5 right-1.5 bg-foreground/80 text-background text-[10px] font-bold px-1.5 py-0.5 rounded">
+                    <span className="absolute bottom-1.5 right-1.5 bg-foreground/80 text-background text-[10px] font-bold px-1.5 py-0.5 rounded-sm">
                       {formatDuration(lesson.duration_seconds)}
                     </span>
                   )}
@@ -140,7 +140,7 @@ export default function VideoLessonDetailPage() {
                 </div>
 
                 <div className="flex-1 p-4 flex items-start gap-3">
-                  <span className="flex-shrink-0 w-7 h-7 rounded-lg bg-secondary text-secondary-foreground flex items-center justify-center text-xs font-bold mt-0.5">
+                  <span className="shrink-0 w-7 h-7 rounded-lg bg-secondary text-secondary-foreground flex items-center justify-center text-xs font-bold mt-0.5">
                     {idx + 1}
                   </span>
                   <div className="flex-1 min-w-0">

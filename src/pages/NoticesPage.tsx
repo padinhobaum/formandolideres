@@ -83,6 +83,7 @@ export default function NoticesPage() {
       document.addEventListener("keydown", handleKeyDown);
       return () => document.removeEventListener("keydown", handleKeyDown);
     }
+    return undefined;
   }, [focusedId, handleKeyDown]);
 
   const formatDate = (d: string) =>

@@ -1,3 +1,4 @@
+import { climateSummary } from "@/lib/climateSummary.functions";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -54,16 +55,15 @@ export default function ClassClimatePdfReport({ week, weekLabel, current, previo
       .map((r) => ({ class_name: r.class_name, mood_score: r.mood_score, comment: `[${nameOf(r.user_id)}] ${r.comment!.trim()}` }));
     if (comments.length === 0) return null;
     try {
-      const { data, error } = await supabase.functions.invoke("climate-summary", {
-        body: {
+      const data = await climateSummary({
+        data: {
           weekLabel,
           total: current.length,
           average: current.reduce((s, r) => s + r.mood_score, 0) / current.length,
           comments,
         },
       });
-      if (error) throw error;
-      return (data?.summary as AiSummary) ?? null;
+      return (data.summary as AiSummary | null) ?? null;
     } catch (err) {
       console.error("climate-summary", err);
       toast.warning("Não foi possível gerar o resumo com IA. O relatório será gerado sem ele.");
@@ -89,9 +89,9 @@ export default function ClassClimatePdfReport({ week, weekLabel, current, previo
         const m: Record<string, { count: number; sum: number; comments: { author: string; text: string }[] }> = {};
         rows.forEach((r) => {
           if (!m[r.class_name]) m[r.class_name] = { count: 0, sum: 0, comments: [] };
-          m[r.class_name].count += 1;
-          m[r.class_name].sum += r.mood_score;
-          if (r.comment?.trim()) m[r.class_name].comments.push({ author: nameOf(r.user_id), text: r.comment.trim() });
+          m[r.class_name]!.count += 1;
+          m[r.class_name]!.sum += r.mood_score;
+          if (r.comment?.trim()) m[r.class_name]!.comments.push({ author: nameOf(r.user_id), text: r.comment.trim() });
         });
         return m;
       };

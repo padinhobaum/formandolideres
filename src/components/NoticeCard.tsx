@@ -30,7 +30,7 @@ interface Props {
   variant?: "default" | "featured" | "compact";
 }
 
-function CategoryTag({ category, dark = false }: { category?: "notice" | "article" | null; dark?: boolean }) {
+function CategoryTag({ category, dark = false }: { category?: "notice" | "article" | null | undefined; dark?: boolean }) {
   const isArticle = category === "article";
   const label = isArticle ? "Artigo" : "Aviso";
   const baseLight = isArticle
@@ -65,7 +65,7 @@ export default function NoticeCard({ notice, onOpen, variant = "default" }: Prop
     return (
       <button
         onClick={handleClick}
-        className="group relative w-full h-full text-left rounded-3xl overflow-hidden border-2 border-primary/20 bg-card hover:border-primary/40 hover:-translate-y-0.5 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col"
+        className="group relative w-full h-full text-left rounded-3xl overflow-hidden border-2 border-primary/20 bg-card hover:border-primary/40 hover:-translate-y-0.5 transition-all duration-300 shadow-xs hover:shadow-xl flex flex-col"
       >
         <div className="relative flex-1 min-h-[200px] overflow-hidden bg-gradient-to-br from-primary/30 via-accent/20 to-primary/10">
           {notice.image_url ? (
@@ -104,7 +104,7 @@ export default function NoticeCard({ notice, onOpen, variant = "default" }: Prop
               <span>·</span>
               <span>{formatRelative(notice.created_at)}</span>
               {notice.requires_relay && (
-                <span className="ml-auto bg-card/90 backdrop-blur-sm rounded-full">
+                <span className="ml-auto bg-card/90 backdrop-blur-xs rounded-full">
                   <RelayAvatars noticeId={notice.id} maxVisible={4} size={22} />
                 </span>
               )}
@@ -121,7 +121,7 @@ export default function NoticeCard({ notice, onOpen, variant = "default" }: Prop
         onClick={handleClick}
         className="group w-full text-left flex items-center gap-3 p-3 rounded-xl border bg-card hover:bg-secondary/50 hover:border-primary/30 transition-all"
       >
-        <div className="w-12 h-12 flex-shrink-0 rounded-lg overflow-hidden bg-primary/10 flex items-center justify-center">
+        <div className="w-12 h-12 shrink-0 rounded-lg overflow-hidden bg-primary/10 flex items-center justify-center">
           {notice.image_url ? (
             <img src={notice.image_url} alt="" className="w-full h-full object-cover" />
           ) : (
@@ -130,7 +130,7 @@ export default function NoticeCard({ notice, onOpen, variant = "default" }: Prop
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1.5">
-            {notice.is_pinned && <Pin className="w-3 h-3 text-primary flex-shrink-0" strokeWidth={2} />}
+            {notice.is_pinned && <Pin className="w-3 h-3 text-primary shrink-0" strokeWidth={2} />}
             <p className="font-heading font-semibold text-sm line-clamp-1 text-foreground">{notice.title}</p>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1.5">
@@ -138,7 +138,7 @@ export default function NoticeCard({ notice, onOpen, variant = "default" }: Prop
             <span>{notice.author_name} · {formatRelative(notice.created_at)}</span>
           </p>
         </div>
-        <ArrowRight className="w-4 h-4 text-muted-foreground/50 group-hover:text-primary group-hover:translate-x-0.5 transition-all flex-shrink-0" />
+        <ArrowRight className="w-4 h-4 text-muted-foreground/50 group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" />
       </button>
     );
   }
@@ -147,7 +147,7 @@ export default function NoticeCard({ notice, onOpen, variant = "default" }: Prop
   return (
     <button
       onClick={handleClick}
-      className={`group w-full text-left rounded-2xl overflow-hidden border bg-card hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-lg flex flex-col ${
+      className={`group w-full text-left rounded-2xl overflow-hidden border bg-card hover:-translate-y-1 transition-all duration-300 shadow-xs hover:shadow-lg flex flex-col ${
         notice.is_pinned ? "ring-1 ring-primary/40 border-primary/30" : ""
       }`}
     >
@@ -162,7 +162,7 @@ export default function NoticeCard({ notice, onOpen, variant = "default" }: Prop
           <div className="absolute top-3 left-3 flex items-center gap-1.5">
             <CategoryTag category={notice.category} dark />
             {notice.is_pinned && (
-              <span className="inline-flex items-center gap-1 bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow">
+              <span className="inline-flex items-center gap-1 bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">
                 <Pin className="w-3 h-3" /> Fixado
               </span>
             )}
@@ -174,7 +174,7 @@ export default function NoticeCard({ notice, onOpen, variant = "default" }: Prop
           <div className="absolute top-3 left-3 flex items-center gap-1.5">
             <CategoryTag category={notice.category} />
             {notice.is_pinned && (
-              <span className="inline-flex items-center gap-1 bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow">
+              <span className="inline-flex items-center gap-1 bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">
                 <Pin className="w-3 h-3" /> Fixado
               </span>
             )}
@@ -213,7 +213,7 @@ export default function NoticeCard({ notice, onOpen, variant = "default" }: Prop
 
         <div className="mt-auto pt-3 flex items-center justify-between">
           <div className="flex items-center gap-2 min-w-0">
-            <Avatar className="w-6 h-6 flex-shrink-0">
+            <Avatar className="w-6 h-6 shrink-0">
               <AvatarImage src={notice.author_avatar_url || undefined} />
               <AvatarFallback className="text-[9px] bg-secondary text-secondary-foreground font-bold">
                 {initials(notice.author_name)}
@@ -223,7 +223,7 @@ export default function NoticeCard({ notice, onOpen, variant = "default" }: Prop
               <span className="font-medium text-foreground">{notice.author_name}</span> · {formatRelative(notice.created_at)}
             </p>
           </div>
-          <ArrowRight className="w-4 h-4 text-muted-foreground/40 group-hover:text-primary group-hover:translate-x-0.5 transition-all flex-shrink-0" />
+          <ArrowRight className="w-4 h-4 text-muted-foreground/40 group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" />
         </div>
       </div>
     </button>

@@ -125,7 +125,7 @@ export default function LeaderDashboardPage() {
                   onClick={() => setSelectedSurveyId(s.id)}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                     selectedSurveyId === s.id
-                      ? "bg-primary text-primary-foreground shadow"
+                      ? "bg-primary text-primary-foreground shadow-sm"
                       : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
                   }`}
                 >
@@ -210,7 +210,7 @@ export default function LeaderDashboardPage() {
                       <ul className="space-y-1.5">
                         {strengths.map((s, i) => (
                           <li key={i} className="text-sm text-green-800 flex items-start gap-2">
-                            <span className="mt-1 w-1.5 h-1.5 rounded-full bg-green-500 flex-shrink-0" />
+                            <span className="mt-1 w-1.5 h-1.5 rounded-full bg-green-500 shrink-0" />
                             {s}
                           </li>
                         ))}
@@ -234,7 +234,7 @@ export default function LeaderDashboardPage() {
                       <ul className="space-y-1.5">
                         {improvements.map((s, i) => (
                           <li key={i} className="text-sm text-amber-800 flex items-start gap-2">
-                            <span className="mt-1 w-1.5 h-1.5 rounded-full bg-amber-500 flex-shrink-0" />
+                            <span className="mt-1 w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
                             {s}
                           </li>
                         ))}

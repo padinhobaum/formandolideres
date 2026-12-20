@@ -1,5 +1,5 @@
 import { ReactNode, useEffect, useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation } from "@/lib/router-compat";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -161,7 +161,7 @@ export default function AppLayout({ children }: {children: ReactNode;}) {
               <button
                 key={item.path}
                 onClick={() => navigate(item.path)}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 mb-1 text-sm font-body rounded transition-colors ${
+                className={`w-full flex items-center gap-3 px-3 py-2.5 mb-1 text-sm font-body rounded-sm transition-colors ${
                 active ?
                 "bg-sidebar-accent text-sidebar-accent-foreground font-medium" :
                 "text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"}`
@@ -170,7 +170,7 @@ export default function AppLayout({ children }: {children: ReactNode;}) {
                 <item.icon className="w-[20px] h-[20px]" strokeWidth={1.5} />
                 <span className="text-lg">{item.label}</span>
                 {item.badge &&
-                <span className={`ml-auto text-[10px] font-semibold px-1.5 py-0.5 rounded leading-none ${
+                <span className={`ml-auto text-[10px] font-semibold px-1.5 py-0.5 rounded-sm leading-none ${
                   item.badge === "LIVE" ? "bg-red-500 text-white animate-pulse" : "text-primary-foreground bg-accent"
                 }`}>
                     {item.badge}
@@ -211,7 +211,7 @@ export default function AppLayout({ children }: {children: ReactNode;}) {
         <div className="p-3 border-t border-sidebar-border">
           <Popover>
             <PopoverTrigger asChild>
-              <button className="w-full flex items-center gap-3 px-3 py-2 rounded hover:bg-sidebar-accent/50 transition-colors">
+              <button className="w-full flex items-center gap-3 px-3 py-2 rounded-sm hover:bg-sidebar-accent/50 transition-colors">
                 <Avatar className="w-9 h-9">
                   <AvatarImage src={profile?.avatar_url || undefined} />
                   <AvatarFallback className="text-xs font-body font-semibold bg-sidebar-primary text-sidebar-primary-foreground">
@@ -229,13 +229,13 @@ export default function AppLayout({ children }: {children: ReactNode;}) {
             <PopoverContent side="top" align="start" className="w-56 p-1">
               <button
                 onClick={() => setChangePasswordOpen(true)}
-                className="w-full flex items-center gap-2 px-3 py-2 text-sm rounded hover:bg-accent transition-colors">
+                className="w-full flex items-center gap-2 px-3 py-2 text-sm rounded-sm hover:bg-accent transition-colors">
                 <KeyRound className="w-4 h-4" />
                 Alterar senha
               </button>
               <button
                 onClick={handleSignOut}
-                className="w-full flex items-center gap-2 px-3 py-2 text-sm rounded text-destructive hover:bg-accent transition-colors">
+                className="w-full flex items-center gap-2 px-3 py-2 text-sm rounded-sm text-destructive hover:bg-accent transition-colors">
                 <LogOut className="w-4 h-4" />
                 Sair
               </button>
@@ -266,13 +266,13 @@ export default function AppLayout({ children }: {children: ReactNode;}) {
               <PopoverContent side="bottom" align="end" className="w-56 p-1">
                 <button
                   onClick={() => setChangePasswordOpen(true)}
-                  className="w-full flex items-center gap-2 px-3 py-2 text-sm rounded hover:bg-accent transition-colors">
+                  className="w-full flex items-center gap-2 px-3 py-2 text-sm rounded-sm hover:bg-accent transition-colors">
                   <KeyRound className="w-4 h-4" />
                   Alterar senha
                 </button>
                 <button
                   onClick={handleSignOut}
-                  className="w-full flex items-center gap-2 px-3 py-2 text-sm rounded text-destructive hover:bg-accent transition-colors">
+                  className="w-full flex items-center gap-2 px-3 py-2 text-sm rounded-sm text-destructive hover:bg-accent transition-colors">
                   <LogOut className="w-4 h-4" />
                   Sair
                 </button>

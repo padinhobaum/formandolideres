@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import { useUserXp } from "@/hooks/useUserXp";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import AppLayout from "@/components/AppLayout";
@@ -450,7 +450,7 @@ export default function ForumPage() {
     const childrenMap: Record<string, ForumReply[]> = {};
     all.filter((r) => r.parent_reply_id).forEach((r) => {
       if (!childrenMap[r.parent_reply_id!]) childrenMap[r.parent_reply_id!] = [];
-      childrenMap[r.parent_reply_id!].push(r);
+      childrenMap[r.parent_reply_id!]!.push(r);
     });
     return { topLevel, childrenMap };
   };
@@ -462,7 +462,7 @@ export default function ForumPage() {
         name={reply.author_name}
         avatarUrl={reply.author_avatar_url}
         sala={authorProfiles[reply.author_id]}
-        className="w-7 h-7 sm:w-8 sm:h-8 flex-shrink-0 mt-0.5"
+        className="w-7 h-7 sm:w-8 sm:h-8 shrink-0 mt-0.5"
         fallbackClassName="text-[9px] bg-primary text-primary-foreground font-bold"
       />
       <div className="flex-1 min-w-0">
@@ -612,7 +612,7 @@ export default function ForumPage() {
               <select
                 value={newCategoryId}
                 onChange={(e) => setNewCategoryId(e.target.value)}
-                className="mt-1 w-full border bg-background px-3 py-2 text-sm font-body rounded h-10">
+                className="mt-1 w-full border bg-background px-3 py-2 text-sm font-body rounded-sm h-10">
                 <option value="">Sem categoria</option>
                 {categories.map((c) =>
                 <option key={c.id} value={c.id}>{c.name}</option>
@@ -695,7 +695,7 @@ export default function ForumPage() {
                         name={topic.author_name}
                         avatarUrl={topic.author_avatar_url}
                         sala={authorProfiles[topic.author_id]}
-                        className="w-8 h-8 sm:w-10 sm:h-10 flex-shrink-0 mt-0.5"
+                        className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 mt-0.5"
                         fallbackClassName="text-[10px] sm:text-xs bg-primary text-primary-foreground font-bold"
                       />
                       <div className="flex-1 min-w-0">
@@ -802,7 +802,7 @@ export default function ForumPage() {
                           </div>
                       }
                         <div className="flex gap-2">
-                          <label className="flex-shrink-0 cursor-pointer flex items-center justify-center h-9 w-9 rounded-full border border-input hover:bg-secondary transition-colors">
+                          <label className="shrink-0 cursor-pointer flex items-center justify-center h-9 w-9 rounded-full border border-input hover:bg-secondary transition-colors">
                             <ImagePlus className="w-4 h-4 text-muted-foreground" />
                             <input type="file" accept="image/*" className="hidden" onChange={(e) => setReplyImage(e.target.files?.[0] || null)} />
                           </label>

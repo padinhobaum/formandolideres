@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -36,7 +36,7 @@ export default function LeaderSimplePage() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <header className="bg-white border-b shadow-sm">
+      <header className="bg-white border-b shadow-xs">
         <div style={{ paddingTop: "env(safe-area-inset-top)" }} />
         <div className="px-6 py-5 flex justify-center">
           <img src={logoFl.url} alt="Formando Líderes" className="h-14 sm:h-16 w-auto" />

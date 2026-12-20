@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -203,7 +203,7 @@ export default function PublicSurveyPage() {
 
 function SurveySection({ number, title, children, optional }: { number: number; title: string; children: React.ReactNode; optional?: boolean }) {
   return (
-    <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
+    <div className="bg-white rounded-xl border border-gray-100 shadow-xs p-4">
       <label className="block text-sm font-semibold text-gray-700 mb-3">
         <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[hsl(207,100%,27%)] text-white text-xs font-bold mr-2">{number}</span>
         {title}

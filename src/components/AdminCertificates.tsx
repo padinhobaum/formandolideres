@@ -62,7 +62,9 @@ export default function AdminCertificates() {
   const removeSignature = (i: number) => setSignatures(signatures.filter((_, idx) => idx !== i));
   const updateSignature = (i: number, field: keyof Signature, value: string) => {
     const updated = [...signatures];
-    updated[i][field] = value;
+    const current = updated[i];
+    if (!current) return;
+    current[field] = value;
     setSignatures(updated);
   };
 
@@ -205,7 +207,7 @@ export default function AdminCertificates() {
               <select
                 value={selectedUserId}
                 onChange={(e) => setSelectedUserId(e.target.value)}
-                className="mt-1 w-full border bg-background px-3 py-2 text-sm font-body rounded h-10"
+                className="mt-1 w-full border bg-background px-3 py-2 text-sm font-body rounded-sm h-10"
                 required
               >
                 <option value="">Selecione um usuário</option>
@@ -226,7 +228,7 @@ export default function AdminCertificates() {
               />
             </div>
             <label className="flex items-center gap-2 text-sm cursor-pointer group">
-              <input type="checkbox" checked={showLiceuLogo} onChange={(e) => setShowLiceuLogo(e.target.checked)} className="rounded" />
+              <input type="checkbox" checked={showLiceuLogo} onChange={(e) => setShowLiceuLogo(e.target.checked)} className="rounded-sm" />
               Exibir logo do Liceu Jardim no certificado
             </label>
             <div className="space-y-2">
@@ -260,10 +262,10 @@ export default function AdminCertificates() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <Avatar className="w-9 h-9 flex-shrink-0">
+                  <Avatar className="w-9 h-9 shrink-0">
                     <AvatarImage src={getUserAvatar(cert.user_id) || undefined} />
                     <AvatarFallback className="text-[10px] font-bold bg-secondary text-secondary-foreground">
-                      {getUserName(cert.user_id).split(" ").map((n) => n[0]).slice(0, 2).join("").toUpperCase()}
+                      {getUserName(cert.user_id).split(" ").map((n: string) => n[0]).slice(0, 2).join("").toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
                   <div className="min-w-0">
@@ -271,7 +273,7 @@ export default function AdminCertificates() {
                     <p className="text-xs text-muted-foreground">{getUserName(cert.user_id)} · {new Date(cert.created_at).toLocaleDateString("pt-BR")}</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-1 flex-shrink-0">
+                <div className="flex items-center gap-1 shrink-0">
                   <Badge variant="outline" className="text-[10px] px-1.5">{cert.verification_code}</Badge>
                   <button onClick={() => setPreviewCert(cert)} className="text-muted-foreground hover:text-primary p-1.5 rounded-lg hover:bg-secondary transition-colors">
                     <Eye className="w-4 h-4" />

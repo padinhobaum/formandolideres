@@ -1,14 +1,15 @@
 import { supabase } from "@/integrations/supabase/client";
+import { sendPush } from "@/lib/sendPush.functions";
 
 type PushContentType = "notice" | "forum_topic" | "material" | "video" | "live";
 
 interface SendPushNotificationInput {
   title: string;
   body: string;
-  url?: string;
+  url?: string | undefined;
   contentType: PushContentType;
   referenceId: string;
-  targetUserIds?: string[];
+  targetUserIds?: string[] | undefined;
 }
 
 export async function sendPushNotification({
@@ -23,20 +24,16 @@ export async function sendPushNotification({
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) return;
 
-    const { error } = await supabase.functions.invoke("send-push", {
-      body: {
+    await sendPush({
+      data: {
         title,
         body,
-        url,
+        ...(url ? { url } : {}),
         contentType,
         referenceId,
-        targetUserIds,
+        ...(targetUserIds ? { targetUserIds } : {}),
       },
     });
-
-    if (error) {
-      console.error("Push notification failed:", error.message);
-    }
   } catch (err) {
     console.error("Push notification error:", err);
   }

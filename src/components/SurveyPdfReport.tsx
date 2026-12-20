@@ -40,7 +40,7 @@ export default function SurveyPdfReport() {
       const responseMap: Record<string, any[]> = {};
       (allResponses || []).forEach((r: any) => {
         if (!responseMap[r.survey_id]) responseMap[r.survey_id] = [];
-        responseMap[r.survey_id].push(r);
+        responseMap[r.survey_id]!.push(r);
       });
 
       // === Leader Spotlight: find leader with highest average ===
@@ -57,8 +57,8 @@ export default function SurveyPdfReport() {
       if (leaderAvgs.length > 0) {
         leaderAvgs.sort((a, b) => b.avg - a.avg);
         const best = leaderAvgs[0];
-        const prof = leaderProfiles[best.id];
-        if (prof) {
+        const prof = best ? leaderProfiles[best.id] : undefined;
+        if (best && prof) {
           spotlightLeader = { name: prof.full_name, avatar_url: prof.avatar_url, avg: best.avg, metric: "Maior nota geral média" };
         }
       }
@@ -177,7 +177,7 @@ export default function SurveyPdfReport() {
       // === Spotlight section ===
       const spotlightHtml = spotlightLeader ? `
         <div style="margin-bottom:24px;background:linear-gradient(135deg,#f0f9ff,#fef3c7);border:1px solid #bae6fd;border-radius:14px;padding:20px;display:flex;align-items:center;gap:20px;">
-          <div style="width:64px;height:64px;border-radius:50%;overflow:hidden;border:3px solid #d4a843;flex-shrink:0;background:#e2e8f0;">
+          <div style="width:64px;height:64px;border-radius:50%;overflow:hidden;border:3px solid #d4a843;shrink:0;background:#e2e8f0;">
             ${spotlightLeader.avatar_url ? `<img src="${spotlightLeader.avatar_url}" style="width:100%;height:100%;object-fit:cover;" crossorigin="anonymous"/>` : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#003d7a;">${spotlightLeader.name[0]}</div>`}
           </div>
           <div>

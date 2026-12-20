@@ -54,7 +54,7 @@ export function ChatEmptyState({ onSelectSuggestion }: ChatEmptyStateProps) {
               onClick={() => onSelectSuggestion(s.text)}
               className="group flex items-start gap-3 p-4 rounded-xl border border-border/60 bg-card hover:bg-accent/5 hover:border-primary/40 hover:shadow-md transition-all text-left"
             >
-              <div className={`flex-shrink-0 w-9 h-9 rounded-lg bg-muted/50 flex items-center justify-center group-hover:scale-110 transition-transform ${s.color}`}>
+              <div className={`shrink-0 w-9 h-9 rounded-lg bg-muted/50 flex items-center justify-center group-hover:scale-110 transition-transform ${s.color}`}>
                 <Icon className="w-4 h-4" />
               </div>
               <span className="text-sm text-foreground/80 group-hover:text-foreground transition-colors leading-snug pt-1">

@@ -32,18 +32,18 @@ interface ProposalCardProps {
   onVote: (type: number) => void;
   onClick: () => void;
   canVote: boolean;
-  rank?: number;
+  rank?: number | undefined;
 }
 
 export default function ProposalCard({ proposal: p, myVoteType, onVote, onClick, canVote, rank }: ProposalCardProps) {
-  const statusInfo = STATUS_LABELS[p.status] || STATUS_LABELS.submitted;
+  const statusInfo = STATUS_LABELS[p.status] ?? STATUS_LABELS["submitted"] ?? { label: String(p.status ?? ""), className: "" };
   const isTopProposal = rank !== undefined && rank < 3;
   const score = (p.positive_vote_count ?? 0) - (p.negative_vote_count ?? 0);
 
   return (
     <div
       className={cn(
-        "group relative bg-card rounded-2xl border shadow-sm hover:shadow-lg transition-all duration-300 cursor-pointer overflow-hidden",
+        "group relative bg-card rounded-2xl border shadow-xs hover:shadow-lg transition-all duration-300 cursor-pointer overflow-hidden",
         isTopProposal && "ring-2 ring-accent/30",
         "hover:-translate-y-0.5"
       )}

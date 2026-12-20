@@ -15,7 +15,7 @@ export default function ProposalSkeletons() {
           <div className="flex items-center justify-between pt-1">
             <div className="flex items-center gap-2">
               <Skeleton className="h-7 w-7 rounded-full" />
-              <Skeleton className="h-3 w-20 rounded" />
+              <Skeleton className="h-3 w-20 rounded-sm" />
             </div>
             <Skeleton className="h-7 w-16 rounded-full" />
           </div>

@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import AppLayout from "@/components/AppLayout";
 import { useVideoOverview } from "@/hooks/useVideoLessons";
 import { GraduationCap, PlayCircle, CheckCircle2, ChevronRight, Sparkles, Crown, MessageCircle, Shield, Users, Search } from "lucide-react";
@@ -60,7 +60,7 @@ export default function VideoLessonsPage() {
             <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-hide">
               <button
                 onClick={() => setActiveCat("all")}
-                className={`flex-shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                className={`shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium transition-all ${
                   activeCat === "all"
                     ? "bg-primary text-primary-foreground shadow-md"
                     : "bg-secondary text-foreground hover:bg-secondary/70"
@@ -76,7 +76,7 @@ export default function VideoLessonsPage() {
                   <button
                     key={c.id}
                     onClick={() => setActiveCat(c.id)}
-                    className={`flex-shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                    className={`shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium transition-all ${
                       active
                         ? "text-primary-foreground shadow-md"
                         : "bg-secondary text-foreground hover:bg-secondary/70"
@@ -114,7 +114,7 @@ export default function VideoLessonsPage() {
               const Icon = p.category ? ICON_MAP[p.category.icon] || GraduationCap : GraduationCap;
               const progress = p.totalLessons > 0 ? Math.round((p.completedLessons / p.totalLessons) * 100) : 0;
               const completed = progress === 100 && p.totalLessons > 0;
-              const accent = p.category?.color || "hsl(var(--primary))";
+              const accent = p.category?.color || "var(--primary)";
               return (
                 <button
                   key={p.id}
@@ -149,7 +149,7 @@ export default function VideoLessonsPage() {
 
                     {p.category && (
                       <span
-                        className="absolute top-3 left-3 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full backdrop-blur-md text-white shadow"
+                        className="absolute top-3 left-3 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full backdrop-blur-md text-white shadow-sm"
                         style={{ backgroundColor: `${accent}E6` }}
                       >
                         <Icon className="w-3 h-3" />
