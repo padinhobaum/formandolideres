@@ -10,11 +10,12 @@ import {
   useRouter,
   useLinkProps,
   Link as TSLink,
-  Navigate as TSNavigate,
   Outlet as TSOutlet,
 } from "@tanstack/react-router";
 import {
+  useEffect,
   useMemo,
+  useRef,
   useCallback,
   forwardRef,
   type ComponentProps,
@@ -164,16 +165,20 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
 // ---------- Navigate ----------
 
 export function Navigate({ to, replace, state }: { to: string; replace?: boolean; state?: unknown }) {
-  const { pathname, search, hash } = parseTo(to);
-  return (
-    <TSNavigate
-      to={pathname as never}
-      {...(search ? { search: search as never } : {})}
-      {...(hash ? { hash } : {})}
-      {...(state !== undefined ? { state: state as never } : {})}
-      {...(replace !== undefined ? { replace } : {})}
-    />
-  );
+  // Navigate once per target. TanStack's <Navigate> re-navigates whenever its props object
+  // changes, which loops when the parent re-renders on every location update (a route guard
+  // that reads useLocation, as react-router guards do).
+  const navigate = useNavigate();
+  const lastTarget = useRef<string | null>(null);
+  useEffect(() => {
+    if (lastTarget.current === to) return;
+    lastTarget.current = to;
+    navigate(to, {
+      ...(replace !== undefined ? { replace } : {}),
+      ...(state !== undefined ? { state } : {}),
+    });
+  }, [to, replace, state, navigate]);
+  return null;
 }
 
 // ---------- Outlet ----------
