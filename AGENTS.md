@@ -5,3 +5,4 @@
 - Protected pages wrap their page component in `ProtectedRoute` inside the route file; keep the guard on every signed-in route so access rules stay in one place.
 - App-internal server logic lives in `src/lib/*.functions.ts` (or `src/routes/api/*` for streams); functions with a fixed URL (scheduled reminders, auth-email hook, email sending) stay in `supabase/functions/` so their callers keep working.
 - Server code verifies the caller's token and admin role through `src/lib/server-supabase.ts` before any privileged work; never trust role data sent by the browser.
+- The phone app lives in `expo/` and shares the web app's accounts and data; it reads and writes only through zod-declared operations under `src/routes/api/public/` (generated client `expo/lib/api.gen.ts`), so installed builds keep working when tables change.
