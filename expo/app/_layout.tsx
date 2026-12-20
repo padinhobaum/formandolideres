@@ -19,7 +19,7 @@ import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
-import { navigationThemes, useAppColorScheme } from "../lib/theme";
+import { navigationThemes, useAppColorScheme, useThemeColors } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
@@ -58,6 +58,7 @@ export const unstable_settings = {
 
 export default function RootLayout() {
   const scheme = useAppColorScheme();
+  const colors = useThemeColors();
   const entranceReady = useEntranceReady();
   const [fontsLoaded, fontsError] = useFonts({ Ubuntu_400Regular, Ubuntu_500Medium, Ubuntu_700Bold });
 
@@ -95,9 +96,19 @@ export default function RootLayout() {
                     <Stack
                       screenOptions={{
                         headerShown: false,
+                        headerShadowVisible: false,
+                        headerBackTitle: "Voltar",
+                        headerTitleStyle: { fontFamily: "Ubuntu_500Medium" },
+                        headerStyle: Platform.OS === "web" ? { backgroundColor: colors.background } : undefined,
+                        contentStyle: { backgroundColor: colors.background },
                         ...platformStackOptions,
                       }}
-                    />
+                    >
+                      <Stack.Screen name="index" />
+                      <Stack.Screen name="entrar" options={{ animation: "none" }} />
+                      <Stack.Screen name="perfil" options={{ headerShown: true, title: "Perfil" }} />
+                      <Stack.Screen name="senha" options={{ headerShown: true, title: "Alterar senha" }} />
+                    </Stack>
                   </ExpandHost>
                 </LovableApiGate>
                 <ToastHost />

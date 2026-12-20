@@ -1,0 +1,136 @@
+import Constants from "expo-constants";
+import { Image } from "expo-image";
+import { Redirect, useRouter } from "expo-router";
+import { SymbolView } from "expo-symbols";
+import { useEffect, useState } from "react";
+import { Pressable, ScrollView, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { Avatar } from "@/components/app/Avatar";
+import { Text } from "@/components/ui/Text";
+import { useToast } from "@/components/ui/Toast";
+import { getMe, type GetMeOutput } from "@/lib/api.gen";
+import { readable } from "@/lib/layout";
+import { openSitePage } from "@/lib/links";
+import { signOut, useSession } from "@/lib/supabase-auth";
+import { symbolProps } from "@/lib/symbols";
+import { space, useThemeColors } from "@/lib/theme";
+
+export default function ProfileScreen() {
+  const insets = useSafeAreaInsets();
+  const colors = useThemeColors();
+  const router = useRouter();
+  const toast = useToast();
+  const { session, loading } = useSession();
+  const [me, setMe] = useState<GetMeOutput | null>(null);
+  const [leaving, setLeaving] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    getMe()
+      .then((next) => {
+        if (active) setMe(next);
+      })
+      .catch(() => undefined); // the e-mail and the actions below still work without the profile
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (!loading && !session) return <Redirect href="/entrar" />;
+
+  const email = session?.user.email ?? "";
+  const name = me?.fullName ?? email;
+
+  async function openPage(page: "privacyUrl" | "termsUrl") {
+    if (!(await openSitePage(page))) toast.show({ message: "Não foi possível abrir a página agora." });
+  }
+
+  async function leave() {
+    if (leaving) return;
+    setLeaving(true);
+    await signOut().catch(() => undefined);
+    router.replace("/entrar");
+  }
+
+  return (
+    <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
+      style={{ backgroundColor: colors.background }}
+      contentContainerStyle={{ paddingHorizontal: space.margin, paddingTop: space.margin, paddingBottom: insets.bottom + space.group }}
+    >
+      <View style={readable}>
+        <View className="flex-row items-center gap-inset">
+          <Avatar name={name} url={me?.avatarUrl ?? null} size={72} />
+          <View className="flex-1">
+            <Text className="font-ubuntu-bold text-[22px] leading-[28px] text-foreground">{name}</Text>
+            {me ? (
+              <Text className="mt-inline font-ubuntu text-[15px] leading-[21px] text-muted-foreground">
+                {me.isAdmin ? "Coordenação" : me.className ? `Líder da sala ${me.className}` : "Líder de Sala"}
+              </Text>
+            ) : null}
+            {me && email ? (
+              <Text className="font-ubuntu text-[15px] leading-[21px] text-muted-foreground">{email}</Text>
+            ) : null}
+          </View>
+        </View>
+
+        <View className="mt-group overflow-hidden rounded-card bg-card">
+          <Row icon="lock" label="Alterar senha" onPress={() => router.push("/senha")} />
+          <Divider />
+          <Row icon="shield" label="Política de privacidade" onPress={() => void openPage("privacyUrl")} />
+          <Divider />
+          <Row icon="doc.text" label="Termos de uso" onPress={() => void openPage("termsUrl")} />
+        </View>
+
+        <View className="mt-group overflow-hidden rounded-card bg-card">
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => void leave()}
+            className="min-h-[52px] flex-row items-center gap-item px-inset active:bg-secondary"
+          >
+            <SymbolView
+              {...symbolProps("rectangle.portrait.and.arrow.right")}
+              size={22}
+              tintColor={colors.destructive}
+            />
+            <Text className="flex-1 font-ubuntu text-[17px] text-destructive">{leaving ? "Saindo" : "Sair"}</Text>
+          </Pressable>
+        </View>
+
+        <View className="mt-pause items-center gap-stack">
+          <Image
+            source={require("../assets/born-to-lead-white.png")}
+            contentFit="contain"
+            tintColor={colors.mutedForeground}
+            accessibilityLabel="Born to Lead"
+            style={{ height: 16, width: 110 }}
+          />
+          <Text className="text-center font-ubuntu text-[13px] leading-[18px] text-muted-foreground">
+            Formando Líderes Educação e Tecnologia LTDA{"\n"}CNPJ 68.002.639/0001-40 · versão{" "}
+            {Constants.expoConfig?.version ?? "1.0.0"}
+          </Text>
+        </View>
+      </View>
+    </ScrollView>
+  );
+}
+
+function Divider() {
+  return <View className="ml-[50px] h-hairline bg-foreground/10" />;
+}
+
+function Row({ icon, label, onPress }: { icon: "lock" | "shield" | "doc.text"; label: string; onPress: () => void }) {
+  const colors = useThemeColors();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={onPress}
+      className="min-h-[52px] flex-row items-center gap-item px-inset active:bg-secondary"
+    >
+      <SymbolView {...symbolProps(icon)} size={22} tintColor={colors.primary} />
+      <Text className="flex-1 font-ubuntu text-[17px] text-foreground">{label}</Text>
+      <SymbolView {...symbolProps("chevron.right")} size={16} tintColor={colors.mutedForeground} />
+    </Pressable>
+  );
+}

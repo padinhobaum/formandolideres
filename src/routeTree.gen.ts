@@ -33,6 +33,9 @@ import { Route as PesquisaCodeRouteImport } from './routes/pesquisa.$code'
 import { Route as VerificarCodeRouteImport } from './routes/verificar.$code'
 import { Route as VideoaulasIndexRouteImport } from './routes/videoaulas.index'
 import { Route as VideoaulasIdRouteImport } from './routes/videoaulas.$id'
+import { Route as ApiPublicClimateRouteImport } from './routes/api/public/climate'
+import { Route as ApiPublicLinksRouteImport } from './routes/api/public/links'
+import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 
 const IndexRoute = IndexRouteImport.update({
@@ -155,6 +158,21 @@ const VideoaulasIdRoute = VideoaulasIdRouteImport.update({
   path: '/videoaulas/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicClimateRoute = ApiPublicClimateRouteImport.update({
+  id: '/api/public/climate',
+  path: '/api/public/climate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicLinksRoute = ApiPublicLinksRouteImport.update({
+  id: '/api/public/links',
+  path: '/api/public/links',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
+  id: '/api/public/me',
+  path: '/api/public/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   id: '/api/public/version',
   path: '/api/public/version',
@@ -186,6 +204,9 @@ export interface FileRoutesByFullPath {
   '/verificar/$code': typeof VerificarCodeRoute
   '/videoaulas/$id': typeof VideoaulasIdRoute
   '/videoaulas/': typeof VideoaulasIndexRoute
+  '/api/public/climate': typeof ApiPublicClimateRoute
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesByTo {
@@ -213,6 +234,9 @@ export interface FileRoutesByTo {
   '/verificar/$code': typeof VerificarCodeRoute
   '/videoaulas/$id': typeof VideoaulasIdRoute
   '/videoaulas': typeof VideoaulasIndexRoute
+  '/api/public/climate': typeof ApiPublicClimateRoute
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesById {
@@ -241,6 +265,9 @@ export interface FileRoutesById {
   '/verificar/$code': typeof VerificarCodeRoute
   '/videoaulas/$id': typeof VideoaulasIdRoute
   '/videoaulas/': typeof VideoaulasIndexRoute
+  '/api/public/climate': typeof ApiPublicClimateRoute
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRouteTypes {
@@ -270,6 +297,9 @@ export interface FileRouteTypes {
     | '/verificar/$code'
     | '/videoaulas/$id'
     | '/videoaulas/'
+    | '/api/public/climate'
+    | '/api/public/links'
+    | '/api/public/me'
     | '/api/public/version'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -297,6 +327,9 @@ export interface FileRouteTypes {
     | '/verificar/$code'
     | '/videoaulas/$id'
     | '/videoaulas'
+    | '/api/public/climate'
+    | '/api/public/links'
+    | '/api/public/me'
     | '/api/public/version'
   id:
     | '__root__'
@@ -324,6 +357,9 @@ export interface FileRouteTypes {
     | '/verificar/$code'
     | '/videoaulas/$id'
     | '/videoaulas/'
+    | '/api/public/climate'
+    | '/api/public/links'
+    | '/api/public/me'
     | '/api/public/version'
   fileRoutesById: FileRoutesById
 }
@@ -352,6 +388,9 @@ export interface RootRouteChildren {
   VerificarCodeRoute: typeof VerificarCodeRoute
   VideoaulasIdRoute: typeof VideoaulasIdRoute
   VideoaulasIndexRoute: typeof VideoaulasIndexRoute
+  ApiPublicClimateRoute: typeof ApiPublicClimateRoute
+  ApiPublicLinksRoute: typeof ApiPublicLinksRoute
+  ApiPublicMeRoute: typeof ApiPublicMeRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
@@ -525,6 +564,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VideoaulasIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/climate': {
+      id: '/api/public/climate'
+      path: '/api/public/climate'
+      fullPath: '/api/public/climate'
+      preLoaderRoute: typeof ApiPublicClimateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/links': {
+      id: '/api/public/links'
+      path: '/api/public/links'
+      fullPath: '/api/public/links'
+      preLoaderRoute: typeof ApiPublicLinksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/me': {
+      id: '/api/public/me'
+      path: '/api/public/me'
+      fullPath: '/api/public/me'
+      preLoaderRoute: typeof ApiPublicMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/version': {
       id: '/api/public/version'
       path: '/api/public/version'
@@ -560,6 +620,9 @@ const rootRouteChildren: RootRouteChildren = {
   VerificarCodeRoute: VerificarCodeRoute,
   VideoaulasIdRoute: VideoaulasIdRoute,
   VideoaulasIndexRoute: VideoaulasIndexRoute,
+  ApiPublicClimateRoute: ApiPublicClimateRoute,
+  ApiPublicLinksRoute: ApiPublicLinksRoute,
+  ApiPublicMeRoute: ApiPublicMeRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
