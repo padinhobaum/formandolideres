@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { excerptOf, summarize } from "@/lib/api-schemas/portal";
+import { bannerColor, excerptOf, summarize } from "@/lib/api-schemas/portal";
 
 describe("excerptOf", () => {
   it("drops marks and pictures", () => {
@@ -40,5 +40,13 @@ describe("summarize", () => {
 
   it("is all zeros for a survey nobody answered", () => {
     expect(summarize([])).toMatchObject({ responses: 0, avgGeneral: 0, pctSpace: 0, comments: [] });
+  });
+});
+
+describe("bannerColor", () => {
+  it("keeps a banner's own color and falls back to the portal's blue", () => {
+    expect(bannerColor("#258019")).toBe("#258019");
+    expect(bannerColor(null)).toBe("#004f82");
+    expect(bannerColor("red")).toBe("#004f82");
   });
 });

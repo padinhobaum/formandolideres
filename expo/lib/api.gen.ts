@@ -272,6 +272,8 @@ export interface GetHomeOutput {
     isVideo: boolean;
     buttonText: string | null;
     buttonUrl: string | null;
+    highlightColor: string;
+    category: string | null;
   }[];
   notices: {
     id: string;
@@ -298,6 +300,7 @@ export interface GetHomeOutput {
     total: number;
     level: number;
   } | null;
+  releasedResultIds: string[];
 }
 export function getHome(): Promise<GetHomeOutput> {
   return api.get<GetHomeOutput>(`/api/public/home`);

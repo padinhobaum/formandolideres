@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 
-import { insights } from "./results";
+import { insights, unseenResults } from "./results";
 
 test("grades of 7 and shares of 70% count as strengths", () => {
   const { strengths, improvements } = insights({
@@ -19,4 +19,10 @@ test("grades of 7 and shares of 70% count as strengths", () => {
     "Invista em melhorar a comunicação com a turma",
     "Compartilhe mais informações sobre eventos do colégio",
   ]);
+});
+
+test("the results pop-up shows only for releases the leader was not told about", () => {
+  expect(unseenResults(["a", "b"], ["a"])).toEqual(["b"]);
+  expect(unseenResults(["a"], ["a", "z"])).toEqual([]);
+  expect(unseenResults([], [])).toEqual([]);
 });

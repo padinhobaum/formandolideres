@@ -1128,6 +1128,19 @@
                       "type": "null"
                     }
                   ]
+                },
+                "highlightColor": {
+                  "type": "string"
+                },
+                "category": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -1136,7 +1149,9 @@
                 "mediaUrl",
                 "isVideo",
                 "buttonText",
-                "buttonUrl"
+                "buttonUrl",
+                "highlightColor",
+                "category"
               ],
               "additionalProperties": false
             }
@@ -1291,6 +1306,14 @@
                 "type": "null"
               }
             ]
+          },
+          "releasedResultIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+            }
           }
         },
         "required": [
@@ -1299,7 +1322,8 @@
           "events",
           "liveTitle",
           "climatePending",
-          "xp"
+          "xp",
+          "releasedResultIds"
         ],
         "additionalProperties": false
       }
@@ -2659,7 +2683,7 @@
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
     "src/lib/api-schemas/climate.ts": "sha256:d8ac7c91812ed2247450928ce8e6facdcdf737692ed86e761fe07291ca676c89",
-    "src/lib/api-schemas/portal.ts": "sha256:f74c738eb8df73d46d231ae20fb18988c51b6965c83c7d5cbb4bd2bdb82ab3c0",
+    "src/lib/api-schemas/portal.ts": "sha256:736f23503dca6603ac52d1c155513a48e8117e461ee84db8a97477610e44b4b2",
     "src/lib/climate-week.ts": "sha256:9163919034499f38d05b7afa45f8abe8c124f4d57b107ab76a488de6c5bd7a63",
     "src/lib/lider-ai-prompt.ts": "sha256:5e45f7ca2a2b7e917f7d0ce13fa05cdfa3e4f603693b09c6d7e6a04df3eb9048",
     "src/lib/portal.server.ts": "sha256:88df94ec7bc5746349c138ad7e0ceb2c5858e423f3e0f6f2371e0f1823f19f11",
@@ -2675,7 +2699,7 @@
     "src/routes/api/public/forum.$id.ts": "sha256:6c647bddfd2ea6d019167213309b6fbd324167fca580f50c748fefb27aca1529",
     "src/routes/api/public/forum.$id.vote.ts": "sha256:b89a5b317d15aecb31f0f88d66cb7373c6952b543b74989b10caf8e9dc0be116",
     "src/routes/api/public/forum.ts": "sha256:f4e645b8d9d1fa6b385ee796c069b8fd02d0fa05bb9b6ad7aae891a9f3b917fe",
-    "src/routes/api/public/home.ts": "sha256:cbbabecfd8f3c48b20db7ae9cd49f8bb54c28340d6b5ee2847c99f7491d36b95",
+    "src/routes/api/public/home.ts": "sha256:6a7d853cb41ffff6720214903a49f8625bddebee3395fb77355819640959807d",
     "src/routes/api/public/lider-ai.ts": "sha256:a1727f51ee604f33e9148e1167c6ad3b445a429e6a743f9ba160e181ae93c81a",
     "src/routes/api/public/links.ts": "sha256:8611d141788577772c080a60fa392719c325d36c807ad04243240c4559c10526",
     "src/routes/api/public/live.ts": "sha256:5c91cedac850dfb4e8ddf678be56edf4c59e6fb4a2900c0d05defa4c9d56c6b9",
