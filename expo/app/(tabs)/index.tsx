@@ -1,5 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Image } from "expo-image";
+import { LinearGradient } from "expo-linear-gradient";
 import { useIsFocused, useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { SymbolView } from "expo-symbols";
@@ -12,6 +13,11 @@ import {
   ScrollView,
   View,
 } from "react-native";
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Avatar } from "@/components/app/Avatar";
@@ -32,6 +38,9 @@ import { useTabInsets } from "@/lib/useTabInsets";
 /** How far the blue runs above the welcome on iPhone, to cover the pull-to-refresh stretch. */
 const BLEED = 600;
 
+/** Width over height of the line art beside the welcome. */
+const LINES_RATIO = 640 / 601;
+
 /** Where the app remembers which released results a leader was already told about. */
 const seenResultsKey = (userId: string) => `results-seen:${userId}`;
 
@@ -43,6 +52,11 @@ export default function HomeScreen() {
   const focused = useIsFocused();
   const [onBlue, setOnBlue] = useState(true);
   const [blueHeight, setBlueHeight] = useState(160);
+  const shade = useSharedValue(0);
+  useEffect(() => {
+    shade.value = withTiming(onBlue ? 0 : 1, { duration: 220 });
+  }, [onBlue, shade]);
+  const shadeStyle = useAnimatedStyle(() => ({ opacity: shade.value }));
   const { data, error, load, refreshing, refresh } = useLoad(async () => {
     const [me, home] = await Promise.all([getMe(), getHome()]);
     return { me, home };
@@ -90,14 +104,15 @@ export default function HomeScreen() {
   return (
     <TabScene name="index">
       <View className="flex-1 bg-background">
-        {focused && onBlue ? <StatusBar style="light" /> : null}
+        {focused ? <StatusBar style="light" /> : null}
         <ScrollView
           style={{ backgroundColor: colors.background }}
           contentContainerStyle={{ paddingBottom: pad.paddingBottom }}
           scrollEventThrottle={32}
           onScroll={(event) => {
-            // The status bar is white only while the blue is still under it.
-            const next = event.nativeEvent.contentOffset.y < blueHeight - 24;
+            // The blue block still covers the top of the page; past it, the blue shade takes over.
+            const next =
+              event.nativeEvent.contentOffset.y < blueHeight - insets.top - 24;
             if (next !== onBlue) setOnBlue(next);
           }}
           refreshControl={
@@ -113,7 +128,7 @@ export default function HomeScreen() {
           {/* One blue block, scrolling with the page: the logo and the photo, then the welcome. On iPhone it also
               fills the status bar and the pull-down above it. */}
           <View
-            className="bg-brand px-margin pb-group"
+            className="overflow-hidden bg-brand px-margin pb-group"
             onLayout={(event) =>
               setBlueHeight(
                 event.nativeEvent.layout.height -
@@ -126,7 +141,21 @@ export default function HomeScreen() {
                 : { paddingTop: insets.top + space.item }
             }
           >
-            <View style={readable} className="mb-item flex-row items-center">
+            <Image
+              source={require("../../assets/welcome-lines.png")}
+              contentFit="contain"
+              accessibilityElementsHidden
+              importantForAccessibility="no"
+              style={{
+                position: "absolute",
+                right: 0,
+                bottom: 0,
+                height: 128,
+                aspectRatio: LINES_RATIO,
+                opacity: 0.55,
+              }}
+            />
+            <View style={readable} className="mb-[24px] flex-row items-center">
               <View className="flex-1">
                 <Image
                   source={require("../../assets/logo-white.png")}
@@ -326,6 +355,21 @@ export default function HomeScreen() {
             </View>
           </View>
         </ScrollView>
+
+        {/* Once the blue block has scrolled away, a blue shade keeps the top of the page and the status bar readable. */}
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            { position: "absolute", top: 0, left: 0, right: 0 },
+            shadeStyle,
+          ]}
+        >
+          <LinearGradient
+            colors={[colors.brand, `${colors.brand}99`, `${colors.brand}00`]}
+            locations={[0, 0.4, 1]}
+            style={{ height: insets.top + 72 }}
+          />
+        </Animated.View>
 
         <Modal
           visible={announce}
