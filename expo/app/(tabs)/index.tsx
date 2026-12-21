@@ -41,6 +41,8 @@ export default function HomeScreen() {
   const pad = useTabInsets();
   const insets = useSafeAreaInsets();
   const focused = useIsFocused();
+  const [onBlue, setOnBlue] = useState(true);
+  const [blueHeight, setBlueHeight] = useState(160);
   const { data, error, load, refreshing, refresh } = useLoad(async () => {
     const [me, home] = await Promise.all([getMe(), getHome()]);
     return { me, home };
@@ -88,37 +90,16 @@ export default function HomeScreen() {
   return (
     <TabScene name="index">
       <View className="flex-1 bg-background">
-        {focused ? <StatusBar style="light" /> : null}
-        <View
-          className="bg-brand px-margin pb-item"
-          style={{ paddingTop: insets.top + space.item }}
-        >
-          <View style={readable} className="flex-row items-center">
-            <View className="flex-1">
-              <Image
-                source={require("../../assets/logo-white.png")}
-                contentFit="contain"
-                accessibilityLabel="Formando Líderes"
-                style={{ width: 132, aspectRatio: 1920 / 592 }}
-              />
-            </View>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Abrir meu perfil"
-              onPress={() => router.push("/perfil")}
-              className="min-h-[44px] min-w-[44px] items-end justify-center active:opacity-70"
-            >
-              <Avatar
-                name={me?.fullName ?? ""}
-                url={me?.avatarUrl ?? null}
-                size={36}
-              />
-            </Pressable>
-          </View>
-        </View>
+        {focused && onBlue ? <StatusBar style="light" /> : null}
         <ScrollView
           style={{ backgroundColor: colors.background }}
           contentContainerStyle={{ paddingBottom: pad.paddingBottom }}
+          scrollEventThrottle={32}
+          onScroll={(event) => {
+            // The status bar is white only while the blue is still under it.
+            const next = event.nativeEvent.contentOffset.y < blueHeight - 24;
+            if (next !== onBlue) setOnBlue(next);
+          }}
           refreshControl={
             <RefreshControl
               refreshing={refreshing}
@@ -129,15 +110,44 @@ export default function HomeScreen() {
             />
           }
         >
-          {/* The welcome continues the blue bar and scrolls away under it; on iPhone it also fills the pull-down. */}
+          {/* One blue block, scrolling with the page: the logo and the photo, then the welcome. On iPhone it also
+              fills the status bar and the pull-down above it. */}
           <View
-            className="rounded-b-[24px] bg-brand px-margin pb-group pt-stack"
+            className="bg-brand px-margin pb-group"
+            onLayout={(event) =>
+              setBlueHeight(
+                event.nativeEvent.layout.height -
+                  (Platform.OS === "ios" ? BLEED : 0),
+              )
+            }
             style={
               Platform.OS === "ios"
-                ? { marginTop: -BLEED, paddingTop: BLEED + space.stack }
-                : undefined
+                ? { marginTop: -BLEED, paddingTop: BLEED + space.item }
+                : { paddingTop: insets.top + space.item }
             }
           >
+            <View style={readable} className="mb-item flex-row items-center">
+              <View className="flex-1">
+                <Image
+                  source={require("../../assets/logo-white.png")}
+                  contentFit="contain"
+                  accessibilityLabel="Formando Líderes"
+                  style={{ width: 132, aspectRatio: 1920 / 592 }}
+                />
+              </View>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Abrir meu perfil"
+                onPress={() => router.push("/perfil")}
+                className="min-h-[44px] min-w-[44px] items-end justify-center active:opacity-70"
+              >
+                <Avatar
+                  name={me?.fullName ?? ""}
+                  url={me?.avatarUrl ?? null}
+                  size={36}
+                />
+              </Pressable>
+            </View>
             <View style={readable}>
               {me ? (
                 <>
