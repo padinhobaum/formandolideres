@@ -1,9 +1,10 @@
 # Roadmap
 
 ## Aplicativo iOS e Android
-- [x] Criar o aplicativo com a identidade do Formando Líderes (cores, fonte Ubuntu, ícone, tela de abertura)
-- [ ] Login com a mesma conta da plataforma — aguarda a conexão de contas do aplicativo, que só fica disponível na próxima mensagem
-- [ ] Clima de Turma no aplicativo (situação da semana, envio, "Parabéns por colaborar!")
-- [ ] Perfil do líder, alterar senha, sair e excluir conta
-- [ ] Resultados das pesquisas quando liberados
-- [ ] Política de privacidade dentro do aplicativo
+- [x] Identidade do Formando Líderes (cores, fonte Ubuntu, ícone)
+- [x] Login com a mesma conta da plataforma e "Esqueci minha senha"
+- [x] Clima de Turma (resposta da semana, "Parabéns por colaborar!", semanas anteriores)
+- [x] Perfil, alterar senha, sair, links de privacidade e termos
+- [ ] Resultados das pesquisas dentro do aplicativo
+- [ ] Exclusão de conta dentro do aplicativo — exigida pela App Store; aguarda decisão de como tratar os dados do líder
+- [ ] Conferir em um iPhone/Android de verdade antes de enviar às lojas

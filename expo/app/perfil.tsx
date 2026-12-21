@@ -40,7 +40,7 @@ export default function ProfileScreen() {
   if (!loading && !session) return <Redirect href="/entrar" />;
 
   const email = session?.user.email ?? "";
-  const name = me?.fullName ?? email;
+  const name = me?.fullName ?? "";
 
   async function openPage(page: "privacyUrl" | "termsUrl") {
     if (!(await openSitePage(page))) toast.show({ message: "Não foi possível abrir a página agora." });
@@ -61,15 +61,19 @@ export default function ProfileScreen() {
     >
       <View style={readable}>
         <View className="flex-row items-center gap-inset">
-          <Avatar name={name} url={me?.avatarUrl ?? null} size={72} />
+          <Avatar name={name || email} url={me?.avatarUrl ?? null} size={72} />
           <View className="flex-1">
-            <Text className="font-ubuntu-bold text-[22px] leading-[28px] text-foreground">{name}</Text>
+            {me ? (
+              <Text className="font-ubuntu-bold text-[22px] leading-[28px] text-foreground">{name}</Text>
+            ) : (
+              <View className="h-[24px] w-[160px] rounded-control bg-muted" />
+            )}
             {me ? (
               <Text className="mt-inline font-ubuntu text-[15px] leading-[21px] text-muted-foreground">
                 {me.isAdmin ? "Coordenação" : me.className ? `Líder da sala ${me.className}` : "Líder de Sala"}
               </Text>
             ) : null}
-            {me && email ? (
+            {email ? (
               <Text className="font-ubuntu text-[15px] leading-[21px] text-muted-foreground">{email}</Text>
             ) : null}
           </View>
