@@ -104,8 +104,19 @@ export default function RootLayout() {
                         ...platformStackOptions,
                       }}
                     >
-                      <Stack.Screen name="index" />
+                      <Stack.Screen name="(tabs)" />
                       <Stack.Screen name="entrar" options={{ animation: "none" }} />
+                      <Stack.Screen name="clima" options={{ headerShown: true, title: "Clima de Turma" }} />
+                      <Stack.Screen name="aviso/[id]" options={{ headerShown: true, title: "" }} />
+                      <Stack.Screen name="topico/[id]" options={{ headerShown: true, title: "Tópico" }} />
+                      <Stack.Screen name="novo-topico" options={{ headerShown: true, title: "Novo tópico" }} />
+                      <Stack.Screen name="aula/[id]" options={{ headerShown: true, title: "Aula" }} />
+                      <Stack.Screen name="lider-ai" options={{ headerShown: true, title: "LíderAI" }} />
+                      <Stack.Screen name="materiais" options={{ headerShown: true, title: "Materiais" }} />
+                      <Stack.Screen name="ao-vivo" options={{ headerShown: true, title: "Ao Vivo" }} />
+                      <Stack.Screen name="resultados" options={{ headerShown: true, title: "Meus resultados" }} />
+                      <Stack.Screen name="bloqueados" options={{ headerShown: true, title: "Usuários bloqueados" }} />
+                      <Stack.Screen name="denuncias" options={{ headerShown: true, title: "Denúncias" }} />
                       <Stack.Screen name="perfil" options={{ headerShown: true, title: "Perfil" }} />
                       <Stack.Screen name="senha" options={{ headerShown: true, title: "Alterar senha" }} />
                     </Stack>

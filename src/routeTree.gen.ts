@@ -33,10 +33,32 @@ import { Route as PesquisaCodeRouteImport } from './routes/pesquisa.$code'
 import { Route as VerificarCodeRouteImport } from './routes/verificar.$code'
 import { Route as VideoaulasIndexRouteImport } from './routes/videoaulas.index'
 import { Route as VideoaulasIdRouteImport } from './routes/videoaulas.$id'
+import { Route as ApiPublicBlocksRouteImport } from './routes/api/public/blocks'
 import { Route as ApiPublicClimateRouteImport } from './routes/api/public/climate'
+import { Route as ApiPublicForumRouteImport } from './routes/api/public/forum'
+import { Route as ApiPublicHomeRouteImport } from './routes/api/public/home'
+import { Route as ApiPublicLiderAiRouteImport } from './routes/api/public/lider-ai'
 import { Route as ApiPublicLinksRouteImport } from './routes/api/public/links'
+import { Route as ApiPublicLiveRouteImport } from './routes/api/public/live'
+import { Route as ApiPublicMaterialsRouteImport } from './routes/api/public/materials'
 import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
+import { Route as ApiPublicNoticesRouteImport } from './routes/api/public/notices'
+import { Route as ApiPublicReportsRouteImport } from './routes/api/public/reports'
+import { Route as ApiPublicResultsRouteImport } from './routes/api/public/results'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicVideosRouteImport } from './routes/api/public/videos'
+import { Route as ApiPublicBlocksUserIdRouteImport } from './routes/api/public/blocks.$userId'
+import { Route as ApiPublicForumRepliesIdRouteImport } from './routes/api/public/forum-replies.$id'
+import { Route as ApiPublicForumIdRouteImport } from './routes/api/public/forum.$id'
+import { Route as ApiPublicNoticeCommentsIdRouteImport } from './routes/api/public/notice-comments.$id'
+import { Route as ApiPublicNoticesIdRouteImport } from './routes/api/public/notices.$id'
+import { Route as ApiPublicReportsIdRouteImport } from './routes/api/public/reports.$id'
+import { Route as ApiPublicForumRepliesIdLikeRouteImport } from './routes/api/public/forum-replies.$id.like'
+import { Route as ApiPublicForumIdRepliesRouteImport } from './routes/api/public/forum.$id.replies'
+import { Route as ApiPublicForumIdVoteRouteImport } from './routes/api/public/forum.$id.vote'
+import { Route as ApiPublicNoticesIdCommentsRouteImport } from './routes/api/public/notices.$id.comments'
+import { Route as ApiPublicNoticesIdRelayRouteImport } from './routes/api/public/notices.$id.relay'
+import { Route as ApiPublicVideosIdCompleteRouteImport } from './routes/api/public/videos.$id.complete'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -158,9 +180,29 @@ const VideoaulasIdRoute = VideoaulasIdRouteImport.update({
   path: '/videoaulas/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicBlocksRoute = ApiPublicBlocksRouteImport.update({
+  id: '/api/public/blocks',
+  path: '/api/public/blocks',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicClimateRoute = ApiPublicClimateRouteImport.update({
   id: '/api/public/climate',
   path: '/api/public/climate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicForumRoute = ApiPublicForumRouteImport.update({
+  id: '/api/public/forum',
+  path: '/api/public/forum',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicHomeRoute = ApiPublicHomeRouteImport.update({
+  id: '/api/public/home',
+  path: '/api/public/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicLiderAiRoute = ApiPublicLiderAiRouteImport.update({
+  id: '/api/public/lider-ai',
+  path: '/api/public/lider-ai',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicLinksRoute = ApiPublicLinksRouteImport.update({
@@ -168,9 +210,34 @@ const ApiPublicLinksRoute = ApiPublicLinksRouteImport.update({
   path: '/api/public/links',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicLiveRoute = ApiPublicLiveRouteImport.update({
+  id: '/api/public/live',
+  path: '/api/public/live',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMaterialsRoute = ApiPublicMaterialsRouteImport.update({
+  id: '/api/public/materials',
+  path: '/api/public/materials',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
   id: '/api/public/me',
   path: '/api/public/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicNoticesRoute = ApiPublicNoticesRouteImport.update({
+  id: '/api/public/notices',
+  path: '/api/public/notices',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicReportsRoute = ApiPublicReportsRouteImport.update({
+  id: '/api/public/reports',
+  path: '/api/public/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicResultsRoute = ApiPublicResultsRouteImport.update({
+  id: '/api/public/results',
+  path: '/api/public/results',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
@@ -178,6 +245,75 @@ const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   path: '/api/public/version',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicVideosRoute = ApiPublicVideosRouteImport.update({
+  id: '/api/public/videos',
+  path: '/api/public/videos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBlocksUserIdRoute = ApiPublicBlocksUserIdRouteImport.update({
+  id: '/$userId',
+  path: '/$userId',
+  getParentRoute: () => ApiPublicBlocksRoute,
+} as any)
+const ApiPublicForumRepliesIdRoute = ApiPublicForumRepliesIdRouteImport.update({
+  id: '/api/public/forum-replies/$id',
+  path: '/api/public/forum-replies/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicForumIdRoute = ApiPublicForumIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicForumRoute,
+} as any)
+const ApiPublicNoticeCommentsIdRoute =
+  ApiPublicNoticeCommentsIdRouteImport.update({
+    id: '/api/public/notice-comments/$id',
+    path: '/api/public/notice-comments/$id',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicNoticesIdRoute = ApiPublicNoticesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicNoticesRoute,
+} as any)
+const ApiPublicReportsIdRoute = ApiPublicReportsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicReportsRoute,
+} as any)
+const ApiPublicForumRepliesIdLikeRoute =
+  ApiPublicForumRepliesIdLikeRouteImport.update({
+    id: '/like',
+    path: '/like',
+    getParentRoute: () => ApiPublicForumRepliesIdRoute,
+  } as any)
+const ApiPublicForumIdRepliesRoute = ApiPublicForumIdRepliesRouteImport.update({
+  id: '/replies',
+  path: '/replies',
+  getParentRoute: () => ApiPublicForumIdRoute,
+} as any)
+const ApiPublicForumIdVoteRoute = ApiPublicForumIdVoteRouteImport.update({
+  id: '/vote',
+  path: '/vote',
+  getParentRoute: () => ApiPublicForumIdRoute,
+} as any)
+const ApiPublicNoticesIdCommentsRoute =
+  ApiPublicNoticesIdCommentsRouteImport.update({
+    id: '/comments',
+    path: '/comments',
+    getParentRoute: () => ApiPublicNoticesIdRoute,
+  } as any)
+const ApiPublicNoticesIdRelayRoute = ApiPublicNoticesIdRelayRouteImport.update({
+  id: '/relay',
+  path: '/relay',
+  getParentRoute: () => ApiPublicNoticesIdRoute,
+} as any)
+const ApiPublicVideosIdCompleteRoute =
+  ApiPublicVideosIdCompleteRouteImport.update({
+    id: '/$id/complete',
+    path: '/$id/complete',
+    getParentRoute: () => ApiPublicVideosRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -204,10 +340,32 @@ export interface FileRoutesByFullPath {
   '/verificar/$code': typeof VerificarCodeRoute
   '/videoaulas/$id': typeof VideoaulasIdRoute
   '/videoaulas/': typeof VideoaulasIndexRoute
+  '/api/public/blocks': typeof ApiPublicBlocksRouteWithChildren
   '/api/public/climate': typeof ApiPublicClimateRoute
+  '/api/public/forum': typeof ApiPublicForumRouteWithChildren
+  '/api/public/home': typeof ApiPublicHomeRoute
+  '/api/public/lider-ai': typeof ApiPublicLiderAiRoute
   '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/live': typeof ApiPublicLiveRoute
+  '/api/public/materials': typeof ApiPublicMaterialsRoute
   '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/notices': typeof ApiPublicNoticesRouteWithChildren
+  '/api/public/reports': typeof ApiPublicReportsRouteWithChildren
+  '/api/public/results': typeof ApiPublicResultsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/videos': typeof ApiPublicVideosRouteWithChildren
+  '/api/public/blocks/$userId': typeof ApiPublicBlocksUserIdRoute
+  '/api/public/forum-replies/$id': typeof ApiPublicForumRepliesIdRouteWithChildren
+  '/api/public/forum/$id': typeof ApiPublicForumIdRouteWithChildren
+  '/api/public/notice-comments/$id': typeof ApiPublicNoticeCommentsIdRoute
+  '/api/public/notices/$id': typeof ApiPublicNoticesIdRouteWithChildren
+  '/api/public/reports/$id': typeof ApiPublicReportsIdRoute
+  '/api/public/forum-replies/$id/like': typeof ApiPublicForumRepliesIdLikeRoute
+  '/api/public/forum/$id/replies': typeof ApiPublicForumIdRepliesRoute
+  '/api/public/forum/$id/vote': typeof ApiPublicForumIdVoteRoute
+  '/api/public/notices/$id/comments': typeof ApiPublicNoticesIdCommentsRoute
+  '/api/public/notices/$id/relay': typeof ApiPublicNoticesIdRelayRoute
+  '/api/public/videos/$id/complete': typeof ApiPublicVideosIdCompleteRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -234,10 +392,32 @@ export interface FileRoutesByTo {
   '/verificar/$code': typeof VerificarCodeRoute
   '/videoaulas/$id': typeof VideoaulasIdRoute
   '/videoaulas': typeof VideoaulasIndexRoute
+  '/api/public/blocks': typeof ApiPublicBlocksRouteWithChildren
   '/api/public/climate': typeof ApiPublicClimateRoute
+  '/api/public/forum': typeof ApiPublicForumRouteWithChildren
+  '/api/public/home': typeof ApiPublicHomeRoute
+  '/api/public/lider-ai': typeof ApiPublicLiderAiRoute
   '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/live': typeof ApiPublicLiveRoute
+  '/api/public/materials': typeof ApiPublicMaterialsRoute
   '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/notices': typeof ApiPublicNoticesRouteWithChildren
+  '/api/public/reports': typeof ApiPublicReportsRouteWithChildren
+  '/api/public/results': typeof ApiPublicResultsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/videos': typeof ApiPublicVideosRouteWithChildren
+  '/api/public/blocks/$userId': typeof ApiPublicBlocksUserIdRoute
+  '/api/public/forum-replies/$id': typeof ApiPublicForumRepliesIdRouteWithChildren
+  '/api/public/forum/$id': typeof ApiPublicForumIdRouteWithChildren
+  '/api/public/notice-comments/$id': typeof ApiPublicNoticeCommentsIdRoute
+  '/api/public/notices/$id': typeof ApiPublicNoticesIdRouteWithChildren
+  '/api/public/reports/$id': typeof ApiPublicReportsIdRoute
+  '/api/public/forum-replies/$id/like': typeof ApiPublicForumRepliesIdLikeRoute
+  '/api/public/forum/$id/replies': typeof ApiPublicForumIdRepliesRoute
+  '/api/public/forum/$id/vote': typeof ApiPublicForumIdVoteRoute
+  '/api/public/notices/$id/comments': typeof ApiPublicNoticesIdCommentsRoute
+  '/api/public/notices/$id/relay': typeof ApiPublicNoticesIdRelayRoute
+  '/api/public/videos/$id/complete': typeof ApiPublicVideosIdCompleteRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -265,10 +445,32 @@ export interface FileRoutesById {
   '/verificar/$code': typeof VerificarCodeRoute
   '/videoaulas/$id': typeof VideoaulasIdRoute
   '/videoaulas/': typeof VideoaulasIndexRoute
+  '/api/public/blocks': typeof ApiPublicBlocksRouteWithChildren
   '/api/public/climate': typeof ApiPublicClimateRoute
+  '/api/public/forum': typeof ApiPublicForumRouteWithChildren
+  '/api/public/home': typeof ApiPublicHomeRoute
+  '/api/public/lider-ai': typeof ApiPublicLiderAiRoute
   '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/live': typeof ApiPublicLiveRoute
+  '/api/public/materials': typeof ApiPublicMaterialsRoute
   '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/notices': typeof ApiPublicNoticesRouteWithChildren
+  '/api/public/reports': typeof ApiPublicReportsRouteWithChildren
+  '/api/public/results': typeof ApiPublicResultsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/videos': typeof ApiPublicVideosRouteWithChildren
+  '/api/public/blocks/$userId': typeof ApiPublicBlocksUserIdRoute
+  '/api/public/forum-replies/$id': typeof ApiPublicForumRepliesIdRouteWithChildren
+  '/api/public/forum/$id': typeof ApiPublicForumIdRouteWithChildren
+  '/api/public/notice-comments/$id': typeof ApiPublicNoticeCommentsIdRoute
+  '/api/public/notices/$id': typeof ApiPublicNoticesIdRouteWithChildren
+  '/api/public/reports/$id': typeof ApiPublicReportsIdRoute
+  '/api/public/forum-replies/$id/like': typeof ApiPublicForumRepliesIdLikeRoute
+  '/api/public/forum/$id/replies': typeof ApiPublicForumIdRepliesRoute
+  '/api/public/forum/$id/vote': typeof ApiPublicForumIdVoteRoute
+  '/api/public/notices/$id/comments': typeof ApiPublicNoticesIdCommentsRoute
+  '/api/public/notices/$id/relay': typeof ApiPublicNoticesIdRelayRoute
+  '/api/public/videos/$id/complete': typeof ApiPublicVideosIdCompleteRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -297,10 +499,32 @@ export interface FileRouteTypes {
     | '/verificar/$code'
     | '/videoaulas/$id'
     | '/videoaulas/'
+    | '/api/public/blocks'
     | '/api/public/climate'
+    | '/api/public/forum'
+    | '/api/public/home'
+    | '/api/public/lider-ai'
     | '/api/public/links'
+    | '/api/public/live'
+    | '/api/public/materials'
     | '/api/public/me'
+    | '/api/public/notices'
+    | '/api/public/reports'
+    | '/api/public/results'
     | '/api/public/version'
+    | '/api/public/videos'
+    | '/api/public/blocks/$userId'
+    | '/api/public/forum-replies/$id'
+    | '/api/public/forum/$id'
+    | '/api/public/notice-comments/$id'
+    | '/api/public/notices/$id'
+    | '/api/public/reports/$id'
+    | '/api/public/forum-replies/$id/like'
+    | '/api/public/forum/$id/replies'
+    | '/api/public/forum/$id/vote'
+    | '/api/public/notices/$id/comments'
+    | '/api/public/notices/$id/relay'
+    | '/api/public/videos/$id/complete'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -327,10 +551,32 @@ export interface FileRouteTypes {
     | '/verificar/$code'
     | '/videoaulas/$id'
     | '/videoaulas'
+    | '/api/public/blocks'
     | '/api/public/climate'
+    | '/api/public/forum'
+    | '/api/public/home'
+    | '/api/public/lider-ai'
     | '/api/public/links'
+    | '/api/public/live'
+    | '/api/public/materials'
     | '/api/public/me'
+    | '/api/public/notices'
+    | '/api/public/reports'
+    | '/api/public/results'
     | '/api/public/version'
+    | '/api/public/videos'
+    | '/api/public/blocks/$userId'
+    | '/api/public/forum-replies/$id'
+    | '/api/public/forum/$id'
+    | '/api/public/notice-comments/$id'
+    | '/api/public/notices/$id'
+    | '/api/public/reports/$id'
+    | '/api/public/forum-replies/$id/like'
+    | '/api/public/forum/$id/replies'
+    | '/api/public/forum/$id/vote'
+    | '/api/public/notices/$id/comments'
+    | '/api/public/notices/$id/relay'
+    | '/api/public/videos/$id/complete'
   id:
     | '__root__'
     | '/'
@@ -357,10 +603,32 @@ export interface FileRouteTypes {
     | '/verificar/$code'
     | '/videoaulas/$id'
     | '/videoaulas/'
+    | '/api/public/blocks'
     | '/api/public/climate'
+    | '/api/public/forum'
+    | '/api/public/home'
+    | '/api/public/lider-ai'
     | '/api/public/links'
+    | '/api/public/live'
+    | '/api/public/materials'
     | '/api/public/me'
+    | '/api/public/notices'
+    | '/api/public/reports'
+    | '/api/public/results'
     | '/api/public/version'
+    | '/api/public/videos'
+    | '/api/public/blocks/$userId'
+    | '/api/public/forum-replies/$id'
+    | '/api/public/forum/$id'
+    | '/api/public/notice-comments/$id'
+    | '/api/public/notices/$id'
+    | '/api/public/reports/$id'
+    | '/api/public/forum-replies/$id/like'
+    | '/api/public/forum/$id/replies'
+    | '/api/public/forum/$id/vote'
+    | '/api/public/notices/$id/comments'
+    | '/api/public/notices/$id/relay'
+    | '/api/public/videos/$id/complete'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -388,10 +656,22 @@ export interface RootRouteChildren {
   VerificarCodeRoute: typeof VerificarCodeRoute
   VideoaulasIdRoute: typeof VideoaulasIdRoute
   VideoaulasIndexRoute: typeof VideoaulasIndexRoute
+  ApiPublicBlocksRoute: typeof ApiPublicBlocksRouteWithChildren
   ApiPublicClimateRoute: typeof ApiPublicClimateRoute
+  ApiPublicForumRoute: typeof ApiPublicForumRouteWithChildren
+  ApiPublicHomeRoute: typeof ApiPublicHomeRoute
+  ApiPublicLiderAiRoute: typeof ApiPublicLiderAiRoute
   ApiPublicLinksRoute: typeof ApiPublicLinksRoute
+  ApiPublicLiveRoute: typeof ApiPublicLiveRoute
+  ApiPublicMaterialsRoute: typeof ApiPublicMaterialsRoute
   ApiPublicMeRoute: typeof ApiPublicMeRoute
+  ApiPublicNoticesRoute: typeof ApiPublicNoticesRouteWithChildren
+  ApiPublicReportsRoute: typeof ApiPublicReportsRouteWithChildren
+  ApiPublicResultsRoute: typeof ApiPublicResultsRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ApiPublicVideosRoute: typeof ApiPublicVideosRouteWithChildren
+  ApiPublicForumRepliesIdRoute: typeof ApiPublicForumRepliesIdRouteWithChildren
+  ApiPublicNoticeCommentsIdRoute: typeof ApiPublicNoticeCommentsIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -564,11 +844,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VideoaulasIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/blocks': {
+      id: '/api/public/blocks'
+      path: '/api/public/blocks'
+      fullPath: '/api/public/blocks'
+      preLoaderRoute: typeof ApiPublicBlocksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/climate': {
       id: '/api/public/climate'
       path: '/api/public/climate'
       fullPath: '/api/public/climate'
       preLoaderRoute: typeof ApiPublicClimateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/forum': {
+      id: '/api/public/forum'
+      path: '/api/public/forum'
+      fullPath: '/api/public/forum'
+      preLoaderRoute: typeof ApiPublicForumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/home': {
+      id: '/api/public/home'
+      path: '/api/public/home'
+      fullPath: '/api/public/home'
+      preLoaderRoute: typeof ApiPublicHomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/lider-ai': {
+      id: '/api/public/lider-ai'
+      path: '/api/public/lider-ai'
+      fullPath: '/api/public/lider-ai'
+      preLoaderRoute: typeof ApiPublicLiderAiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/links': {
@@ -578,11 +886,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicLinksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/live': {
+      id: '/api/public/live'
+      path: '/api/public/live'
+      fullPath: '/api/public/live'
+      preLoaderRoute: typeof ApiPublicLiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/materials': {
+      id: '/api/public/materials'
+      path: '/api/public/materials'
+      fullPath: '/api/public/materials'
+      preLoaderRoute: typeof ApiPublicMaterialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/me': {
       id: '/api/public/me'
       path: '/api/public/me'
       fullPath: '/api/public/me'
       preLoaderRoute: typeof ApiPublicMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/notices': {
+      id: '/api/public/notices'
+      path: '/api/public/notices'
+      fullPath: '/api/public/notices'
+      preLoaderRoute: typeof ApiPublicNoticesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/reports': {
+      id: '/api/public/reports'
+      path: '/api/public/reports'
+      fullPath: '/api/public/reports'
+      preLoaderRoute: typeof ApiPublicReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/results': {
+      id: '/api/public/results'
+      path: '/api/public/results'
+      fullPath: '/api/public/results'
+      preLoaderRoute: typeof ApiPublicResultsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/version': {
@@ -592,8 +935,197 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicVersionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/videos': {
+      id: '/api/public/videos'
+      path: '/api/public/videos'
+      fullPath: '/api/public/videos'
+      preLoaderRoute: typeof ApiPublicVideosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/blocks/$userId': {
+      id: '/api/public/blocks/$userId'
+      path: '/$userId'
+      fullPath: '/api/public/blocks/$userId'
+      preLoaderRoute: typeof ApiPublicBlocksUserIdRouteImport
+      parentRoute: typeof ApiPublicBlocksRoute
+    }
+    '/api/public/forum-replies/$id': {
+      id: '/api/public/forum-replies/$id'
+      path: '/api/public/forum-replies/$id'
+      fullPath: '/api/public/forum-replies/$id'
+      preLoaderRoute: typeof ApiPublicForumRepliesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/forum/$id': {
+      id: '/api/public/forum/$id'
+      path: '/$id'
+      fullPath: '/api/public/forum/$id'
+      preLoaderRoute: typeof ApiPublicForumIdRouteImport
+      parentRoute: typeof ApiPublicForumRoute
+    }
+    '/api/public/notice-comments/$id': {
+      id: '/api/public/notice-comments/$id'
+      path: '/api/public/notice-comments/$id'
+      fullPath: '/api/public/notice-comments/$id'
+      preLoaderRoute: typeof ApiPublicNoticeCommentsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/notices/$id': {
+      id: '/api/public/notices/$id'
+      path: '/$id'
+      fullPath: '/api/public/notices/$id'
+      preLoaderRoute: typeof ApiPublicNoticesIdRouteImport
+      parentRoute: typeof ApiPublicNoticesRoute
+    }
+    '/api/public/reports/$id': {
+      id: '/api/public/reports/$id'
+      path: '/$id'
+      fullPath: '/api/public/reports/$id'
+      preLoaderRoute: typeof ApiPublicReportsIdRouteImport
+      parentRoute: typeof ApiPublicReportsRoute
+    }
+    '/api/public/forum-replies/$id/like': {
+      id: '/api/public/forum-replies/$id/like'
+      path: '/like'
+      fullPath: '/api/public/forum-replies/$id/like'
+      preLoaderRoute: typeof ApiPublicForumRepliesIdLikeRouteImport
+      parentRoute: typeof ApiPublicForumRepliesIdRoute
+    }
+    '/api/public/forum/$id/replies': {
+      id: '/api/public/forum/$id/replies'
+      path: '/replies'
+      fullPath: '/api/public/forum/$id/replies'
+      preLoaderRoute: typeof ApiPublicForumIdRepliesRouteImport
+      parentRoute: typeof ApiPublicForumIdRoute
+    }
+    '/api/public/forum/$id/vote': {
+      id: '/api/public/forum/$id/vote'
+      path: '/vote'
+      fullPath: '/api/public/forum/$id/vote'
+      preLoaderRoute: typeof ApiPublicForumIdVoteRouteImport
+      parentRoute: typeof ApiPublicForumIdRoute
+    }
+    '/api/public/notices/$id/comments': {
+      id: '/api/public/notices/$id/comments'
+      path: '/comments'
+      fullPath: '/api/public/notices/$id/comments'
+      preLoaderRoute: typeof ApiPublicNoticesIdCommentsRouteImport
+      parentRoute: typeof ApiPublicNoticesIdRoute
+    }
+    '/api/public/notices/$id/relay': {
+      id: '/api/public/notices/$id/relay'
+      path: '/relay'
+      fullPath: '/api/public/notices/$id/relay'
+      preLoaderRoute: typeof ApiPublicNoticesIdRelayRouteImport
+      parentRoute: typeof ApiPublicNoticesIdRoute
+    }
+    '/api/public/videos/$id/complete': {
+      id: '/api/public/videos/$id/complete'
+      path: '/$id/complete'
+      fullPath: '/api/public/videos/$id/complete'
+      preLoaderRoute: typeof ApiPublicVideosIdCompleteRouteImport
+      parentRoute: typeof ApiPublicVideosRoute
+    }
   }
 }
+
+interface ApiPublicBlocksRouteChildren {
+  ApiPublicBlocksUserIdRoute: typeof ApiPublicBlocksUserIdRoute
+}
+
+const ApiPublicBlocksRouteChildren: ApiPublicBlocksRouteChildren = {
+  ApiPublicBlocksUserIdRoute: ApiPublicBlocksUserIdRoute,
+}
+
+const ApiPublicBlocksRouteWithChildren = ApiPublicBlocksRoute._addFileChildren(
+  ApiPublicBlocksRouteChildren,
+)
+
+interface ApiPublicForumIdRouteChildren {
+  ApiPublicForumIdRepliesRoute: typeof ApiPublicForumIdRepliesRoute
+  ApiPublicForumIdVoteRoute: typeof ApiPublicForumIdVoteRoute
+}
+
+const ApiPublicForumIdRouteChildren: ApiPublicForumIdRouteChildren = {
+  ApiPublicForumIdRepliesRoute: ApiPublicForumIdRepliesRoute,
+  ApiPublicForumIdVoteRoute: ApiPublicForumIdVoteRoute,
+}
+
+const ApiPublicForumIdRouteWithChildren =
+  ApiPublicForumIdRoute._addFileChildren(ApiPublicForumIdRouteChildren)
+
+interface ApiPublicForumRouteChildren {
+  ApiPublicForumIdRoute: typeof ApiPublicForumIdRouteWithChildren
+}
+
+const ApiPublicForumRouteChildren: ApiPublicForumRouteChildren = {
+  ApiPublicForumIdRoute: ApiPublicForumIdRouteWithChildren,
+}
+
+const ApiPublicForumRouteWithChildren = ApiPublicForumRoute._addFileChildren(
+  ApiPublicForumRouteChildren,
+)
+
+interface ApiPublicNoticesIdRouteChildren {
+  ApiPublicNoticesIdCommentsRoute: typeof ApiPublicNoticesIdCommentsRoute
+  ApiPublicNoticesIdRelayRoute: typeof ApiPublicNoticesIdRelayRoute
+}
+
+const ApiPublicNoticesIdRouteChildren: ApiPublicNoticesIdRouteChildren = {
+  ApiPublicNoticesIdCommentsRoute: ApiPublicNoticesIdCommentsRoute,
+  ApiPublicNoticesIdRelayRoute: ApiPublicNoticesIdRelayRoute,
+}
+
+const ApiPublicNoticesIdRouteWithChildren =
+  ApiPublicNoticesIdRoute._addFileChildren(ApiPublicNoticesIdRouteChildren)
+
+interface ApiPublicNoticesRouteChildren {
+  ApiPublicNoticesIdRoute: typeof ApiPublicNoticesIdRouteWithChildren
+}
+
+const ApiPublicNoticesRouteChildren: ApiPublicNoticesRouteChildren = {
+  ApiPublicNoticesIdRoute: ApiPublicNoticesIdRouteWithChildren,
+}
+
+const ApiPublicNoticesRouteWithChildren =
+  ApiPublicNoticesRoute._addFileChildren(ApiPublicNoticesRouteChildren)
+
+interface ApiPublicReportsRouteChildren {
+  ApiPublicReportsIdRoute: typeof ApiPublicReportsIdRoute
+}
+
+const ApiPublicReportsRouteChildren: ApiPublicReportsRouteChildren = {
+  ApiPublicReportsIdRoute: ApiPublicReportsIdRoute,
+}
+
+const ApiPublicReportsRouteWithChildren =
+  ApiPublicReportsRoute._addFileChildren(ApiPublicReportsRouteChildren)
+
+interface ApiPublicVideosRouteChildren {
+  ApiPublicVideosIdCompleteRoute: typeof ApiPublicVideosIdCompleteRoute
+}
+
+const ApiPublicVideosRouteChildren: ApiPublicVideosRouteChildren = {
+  ApiPublicVideosIdCompleteRoute: ApiPublicVideosIdCompleteRoute,
+}
+
+const ApiPublicVideosRouteWithChildren = ApiPublicVideosRoute._addFileChildren(
+  ApiPublicVideosRouteChildren,
+)
+
+interface ApiPublicForumRepliesIdRouteChildren {
+  ApiPublicForumRepliesIdLikeRoute: typeof ApiPublicForumRepliesIdLikeRoute
+}
+
+const ApiPublicForumRepliesIdRouteChildren: ApiPublicForumRepliesIdRouteChildren =
+  {
+    ApiPublicForumRepliesIdLikeRoute: ApiPublicForumRepliesIdLikeRoute,
+  }
+
+const ApiPublicForumRepliesIdRouteWithChildren =
+  ApiPublicForumRepliesIdRoute._addFileChildren(
+    ApiPublicForumRepliesIdRouteChildren,
+  )
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -620,10 +1152,22 @@ const rootRouteChildren: RootRouteChildren = {
   VerificarCodeRoute: VerificarCodeRoute,
   VideoaulasIdRoute: VideoaulasIdRoute,
   VideoaulasIndexRoute: VideoaulasIndexRoute,
+  ApiPublicBlocksRoute: ApiPublicBlocksRouteWithChildren,
   ApiPublicClimateRoute: ApiPublicClimateRoute,
+  ApiPublicForumRoute: ApiPublicForumRouteWithChildren,
+  ApiPublicHomeRoute: ApiPublicHomeRoute,
+  ApiPublicLiderAiRoute: ApiPublicLiderAiRoute,
   ApiPublicLinksRoute: ApiPublicLinksRoute,
+  ApiPublicLiveRoute: ApiPublicLiveRoute,
+  ApiPublicMaterialsRoute: ApiPublicMaterialsRoute,
   ApiPublicMeRoute: ApiPublicMeRoute,
+  ApiPublicNoticesRoute: ApiPublicNoticesRouteWithChildren,
+  ApiPublicReportsRoute: ApiPublicReportsRouteWithChildren,
+  ApiPublicResultsRoute: ApiPublicResultsRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ApiPublicVideosRoute: ApiPublicVideosRouteWithChildren,
+  ApiPublicForumRepliesIdRoute: ApiPublicForumRepliesIdRouteWithChildren,
+  ApiPublicNoticeCommentsIdRoute: ApiPublicNoticeCommentsIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

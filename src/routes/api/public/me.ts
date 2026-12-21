@@ -18,6 +18,7 @@ export const Route = createFileRoute("/api/public/me")({
           if (profile.error) throw profile.error;
           if (roles.error) throw roles.error;
           return {
+            userId,
             fullName: profile.data?.full_name || "Líder",
             className: profile.data?.class_name ?? null,
             avatarUrl: profile.data?.avatar_url ?? null,

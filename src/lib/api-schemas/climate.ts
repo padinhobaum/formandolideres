@@ -22,6 +22,7 @@ export const ClimateSubmission = z.object({
 });
 
 export const Me = z.object({
+  userId: z.uuid(),
   fullName: z.string(),
   className: z.string().nullable(),
   avatarUrl: z.string().nullable(),

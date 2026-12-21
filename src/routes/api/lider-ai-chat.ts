@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
+import { LIDER_AI_SYSTEM_PROMPT } from "@/lib/lider-ai-prompt";
 import { getCaller } from "@/lib/server-supabase";
 
 const BodySchema = z.object({
@@ -14,15 +15,7 @@ const BodySchema = z.object({
     .max(100),
 });
 
-const SYSTEM_PROMPT = `Você é o LíderAI, um assistente especializado em liderança de sala de aula para o programa Formando Líderes. Você ajuda líderes de classe com:
-- Dicas de liderança e comunicação
-- Resolução de conflitos em sala de aula
-- Organização de atividades e eventos da turma
-- Mediação entre alunos e professores
-- Técnicas de motivação e engajamento
-- Gestão do tempo e responsabilidades do líder
-
-Responda sempre em português brasileiro, de forma clara, empática e prática. Mantenha respostas concisas mas úteis. Se a pergunta não for relacionada a liderança escolar, redirecione educadamente para o tema.`;
+const SYSTEM_PROMPT = LIDER_AI_SYSTEM_PROMPT;
 
 function json(body: unknown, status: number) {
   return new Response(JSON.stringify(body), {

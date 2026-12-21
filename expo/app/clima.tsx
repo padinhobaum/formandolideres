@@ -1,6 +1,4 @@
-import { Image } from "expo-image";
-import { Redirect, useFocusEffect, useRouter } from "expo-router";
-import { StatusBar } from "expo-status-bar";
+import { Redirect, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import {
   ActivityIndicator,
@@ -15,16 +13,14 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { Avatar } from "@/components/app/Avatar";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
 import {
   ApiError,
   getClimate,
-  getMe,
   submitClimate,
   type GetClimateOutput,
-  type GetMeOutput,
+ 
 } from "@/lib/api.gen";
 import { MOODS, moodFor, weekRangeLabel } from "@/lib/climate";
 import { success, tick } from "@/lib/haptics";
@@ -41,7 +37,7 @@ const COMMENT_LIMIT = 500;
 
 export default function ClimateScreen() {
   const { session, loading: sessionLoading } = useSession();
-  if (sessionLoading) return <View className="flex-1 bg-brand" />;
+  if (sessionLoading) return <View className="flex-1 bg-background" />;
   if (!session) return <Redirect href="/entrar" />;
   return <Climate />;
 }
@@ -49,9 +45,7 @@ export default function ClimateScreen() {
 function Climate() {
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
-  const router = useRouter();
   const toast = useToast();
-  const [me, setMe] = useState<GetMeOutput | null>(null);
   const [climate, setClimate] = useState<GetClimateOutput | null>(null);
   const [loadError, setLoadError] = useState<LoadError | null>(null);
   const [refreshing, setRefreshing] = useState(false);
@@ -62,9 +56,7 @@ function Climate() {
 
   const load = useCallback(async () => {
     try {
-      const [nextMe, nextClimate] = await Promise.all([getMe(), getClimate()]);
-      setMe(nextMe);
-      setClimate(nextClimate);
+      setClimate(await getClimate());
       setLoadError(null);
     } catch (cause) {
       setLoadError(cause instanceof BackendUnavailableError ? "unavailable" : "offline");
@@ -109,48 +101,11 @@ function Climate() {
     }
   }
 
-  const firstName = me?.fullName.trim().split(/\s+/)[0] ?? "";
   const selectedMood = selected === null ? null : moodFor(selected);
 
   const header = (
     <View>
-      <View className="bg-brand px-margin pb-group" style={{ paddingTop: insets.top + space.item }}>
-        <View style={{ width: "100%", maxWidth: READABLE_WIDTH, alignSelf: "center" }}>
-          <View className="flex-row items-center justify-between">
-            <Image
-              source={require("../assets/logo-white.png")}
-              contentFit="contain"
-              accessibilityLabel="Formando Líderes"
-              style={{ width: 92, aspectRatio: 1920 / 592 }}
-            />
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Abrir meu perfil"
-              onPress={() => router.push("/perfil")}
-              className="min-h-[44px] min-w-[44px] items-end justify-center active:opacity-70"
-            >
-              <Avatar name={me?.fullName ?? ""} url={me?.avatarUrl ?? null} size={36} onBrand />
-            </Pressable>
-          </View>
-          {me ? (
-            <View className="mt-group">
-              <Text className="font-ubuntu-bold text-[28px] leading-[34px] text-brand-foreground">
-                Olá, {firstName}
-              </Text>
-              <Text className="mt-inline font-ubuntu text-[15px] leading-[21px] text-brand-foreground/80">
-                {me.isAdmin ? "Coordenação" : me.className ? `Líder da sala ${me.className}` : "Líder de Sala"}
-              </Text>
-            </View>
-          ) : (
-            <View className="mt-group gap-stack">
-              <View className="h-[30px] w-[180px] rounded-control bg-brand-foreground/20" />
-              <View className="h-[16px] w-[130px] rounded-control bg-brand-foreground/20" />
-            </View>
-          )}
-        </View>
-      </View>
-
-      <View className="px-margin pt-group" style={{ width: "100%", maxWidth: READABLE_WIDTH, alignSelf: "center" }}>
+      <View className="px-margin pt-inset" style={{ width: "100%", maxWidth: READABLE_WIDTH, alignSelf: "center" }}>
         {climate ? (
           <>
             <Text className="font-ubuntu-medium text-[13px] text-muted-foreground">
@@ -311,8 +266,8 @@ function Climate() {
       style={{ flex: 1, backgroundColor: colors.background }}
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
-      <StatusBar style="light" />
       <FlatList
+        contentInsetAdjustmentBehavior="automatic"
         data={history}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => <HistoryRow answer={item} />}

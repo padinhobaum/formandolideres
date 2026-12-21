@@ -35,6 +35,154 @@ function _knownEnums(value: unknown, shape: EnumShape): unknown {
   return value;
 }
 
+export interface AskLiderAiInput {
+  /**
+   * @minItems 1
+   * @maxItems 100
+   */
+  messages: {
+    role: "user" | "assistant";
+    content: string;
+  }[];
+}
+export interface AskLiderAiOutput {
+  reply: string;
+}
+/** Sends the conversation so far to the LíderAI and returns its next answer. */
+export function askLiderAi(input: AskLiderAiInput): Promise<AskLiderAiOutput> {
+  return api.post<AskLiderAiOutput>(`/api/public/lider-ai`, input);
+}
+
+export interface BlockUserInput {
+  userId: string;
+}
+export interface BlockUserOutput {
+  ok: true | "__unknown__";
+}
+export function blockUser(input: BlockUserInput): Promise<BlockUserOutput> {
+  return api.post<BlockUserOutput>(`/api/public/blocks`, input).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as BlockUserOutput);
+}
+
+export interface CompleteVideoLessonInput {
+  id: string;
+}
+export interface CompleteVideoLessonOutput {
+  alreadyCompleted: boolean;
+  xpEarned: number;
+}
+export function completeVideoLesson(input: CompleteVideoLessonInput): Promise<CompleteVideoLessonOutput> {
+  const { id, ...rest } = input;
+  return api.post<CompleteVideoLessonOutput>(`/api/public/videos/${encodeURIComponent(String(id))}/complete`, rest);
+}
+
+export interface CreateForumReplyInput {
+  id: string;
+  content: string;
+  parentReplyId?: string;
+}
+export interface CreateForumReplyOutput {
+  id: string;
+  parentId: string | null;
+  author: {
+    id: string | null;
+    name: string;
+    avatarUrl: string | null;
+    isAdmin: boolean;
+  };
+  content: string;
+  createdAt: string;
+  mine: boolean;
+  imageUrl: string | null;
+  likeCount: number;
+  liked: boolean;
+}
+export function createForumReply(input: CreateForumReplyInput): Promise<CreateForumReplyOutput> {
+  const { id, ...rest } = input;
+  return api.post<CreateForumReplyOutput>(`/api/public/forum/${encodeURIComponent(String(id))}/replies`, rest);
+}
+
+export interface CreateForumTopicInput {
+  title: string;
+  content: string;
+  categoryId?: string;
+}
+export interface CreateForumTopicOutput {
+  id: string;
+  title: string;
+  excerpt: string;
+  imageUrl: string | null;
+  author: {
+    id: string | null;
+    name: string;
+    avatarUrl: string | null;
+    isAdmin: boolean;
+  };
+  categoryId: string | null;
+  isPinned: boolean;
+  replyCount: number;
+  createdAt: string;
+  mine: boolean;
+}
+export function createForumTopic(input: CreateForumTopicInput): Promise<CreateForumTopicOutput> {
+  return api.post<CreateForumTopicOutput>(`/api/public/forum`, input);
+}
+
+export interface CreateNoticeCommentInput {
+  id: string;
+  content: string;
+  parentId?: string;
+}
+export interface CreateNoticeCommentOutput {
+  id: string;
+  parentId: string | null;
+  author: {
+    id: string | null;
+    name: string;
+    avatarUrl: string | null;
+    isAdmin: boolean;
+  };
+  content: string;
+  createdAt: string;
+  mine: boolean;
+}
+export function createNoticeComment(input: CreateNoticeCommentInput): Promise<CreateNoticeCommentOutput> {
+  const { id, ...rest } = input;
+  return api.post<CreateNoticeCommentOutput>(`/api/public/notices/${encodeURIComponent(String(id))}/comments`, rest);
+}
+
+export interface DeleteForumReplyInput {
+  id: string;
+}
+export interface DeleteForumReplyOutput {
+  ok: true | "__unknown__";
+}
+export function deleteForumReply(input: DeleteForumReplyInput): Promise<DeleteForumReplyOutput> {
+  const { id, ...rest } = input;
+  return api.delete<DeleteForumReplyOutput>(`/api/public/forum-replies/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest))).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as DeleteForumReplyOutput);
+}
+
+export interface DeleteForumTopicInput {
+  id: string;
+}
+export interface DeleteForumTopicOutput {
+  ok: true | "__unknown__";
+}
+export function deleteForumTopic(input: DeleteForumTopicInput): Promise<DeleteForumTopicOutput> {
+  const { id, ...rest } = input;
+  return api.delete<DeleteForumTopicOutput>(`/api/public/forum/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest))).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as DeleteForumTopicOutput);
+}
+
+export interface DeleteNoticeCommentInput {
+  id: string;
+}
+export interface DeleteNoticeCommentOutput {
+  ok: true | "__unknown__";
+}
+export function deleteNoticeComment(input: DeleteNoticeCommentInput): Promise<DeleteNoticeCommentOutput> {
+  const { id, ...rest } = input;
+  return api.delete<DeleteNoticeCommentOutput>(`/api/public/notice-comments/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest))).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as DeleteNoticeCommentOutput);
+}
+
 export interface GetClimateOutput {
   weekStart: string;
   blocked: ("admin" | "no_class" | "__unknown__") | null;
@@ -57,6 +205,93 @@ export function getClimate(): Promise<GetClimateOutput> {
   return api.get<GetClimateOutput>(`/api/public/climate`).then((data) => _knownEnums(data, {"props":{"blocked":{"anyOf":{"string":{"enum":["admin","no_class"]}}}}}) as GetClimateOutput);
 }
 
+export interface GetForumTopicInput {
+  id: string;
+}
+export interface GetForumTopicOutput {
+  id: string;
+  title: string;
+  excerpt: string;
+  imageUrl: string | null;
+  author: {
+    id: string | null;
+    name: string;
+    avatarUrl: string | null;
+    isAdmin: boolean;
+  };
+  categoryId: string | null;
+  isPinned: boolean;
+  replyCount: number;
+  createdAt: string;
+  mine: boolean;
+  content: string;
+  poll: {
+    id: string;
+    label: string;
+    votes: number;
+    voted: boolean;
+  }[];
+  replies: {
+    id: string;
+    parentId: string | null;
+    author: {
+      id: string | null;
+      name: string;
+      avatarUrl: string | null;
+      isAdmin: boolean;
+    };
+    content: string;
+    createdAt: string;
+    mine: boolean;
+    imageUrl: string | null;
+    likeCount: number;
+    liked: boolean;
+  }[];
+}
+export function getForumTopic(input: GetForumTopicInput): Promise<GetForumTopicOutput> {
+  const { id, ...rest } = input;
+  return api.get<GetForumTopicOutput>(`/api/public/forum/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface GetHomeOutput {
+  banners: {
+    id: string;
+    title: string | null;
+    mediaUrl: string;
+    isVideo: boolean;
+    buttonText: string | null;
+    buttonUrl: string | null;
+  }[];
+  notices: {
+    id: string;
+    title: string;
+    excerpt: string;
+    imageUrl: string | null;
+    authorName: string;
+    isPinned: boolean;
+    isArticle: boolean;
+    requiresRelay: boolean;
+    read: boolean;
+    createdAt: string;
+  }[];
+  events: {
+    id: string;
+    title: string;
+    date: string;
+    time: string | null;
+    description: string | null;
+  }[];
+  liveTitle: string | null;
+  climatePending: boolean;
+  xp: {
+    total: number;
+    level: number;
+  } | null;
+}
+export function getHome(): Promise<GetHomeOutput> {
+  return api.get<GetHomeOutput>(`/api/public/home`);
+}
+
 export interface GetLinksOutput {
   resetPasswordUrl: string;
   privacyUrl: string;
@@ -66,7 +301,21 @@ export function getLinks(): Promise<GetLinksOutput> {
   return api.get<GetLinksOutput>(`/api/public/links`);
 }
 
+export interface GetLiveOutput {
+  stream: {
+    id: string;
+    title: string;
+    description: string | null;
+    url: string;
+    platform: string;
+  } | null;
+}
+export function getLive(): Promise<GetLiveOutput> {
+  return api.get<GetLiveOutput>(`/api/public/live`);
+}
+
 export interface GetMeOutput {
+  userId: string;
   fullName: string;
   className: string | null;
   avatarUrl: string | null;
@@ -75,6 +324,216 @@ export interface GetMeOutput {
 }
 export function getMe(): Promise<GetMeOutput> {
   return api.get<GetMeOutput>(`/api/public/me`);
+}
+
+export interface GetMyResultsOutput {
+  surveys: {
+    id: string;
+    title: string;
+    bimester: number | null;
+    responses: number;
+    avgGeneral: number;
+    avgCommunication: number;
+    pctEnvironment: number;
+    pctInformed: number;
+    pctSpace: number;
+    comments: string[];
+  }[];
+}
+/** The caller's released survey results, averaged as on the website. */
+export function getMyResults(): Promise<GetMyResultsOutput> {
+  return api.get<GetMyResultsOutput>(`/api/public/results`);
+}
+
+export interface GetNoticeInput {
+  id: string;
+}
+export interface GetNoticeOutput {
+  id: string;
+  title: string;
+  excerpt: string;
+  imageUrl: string | null;
+  authorName: string;
+  isPinned: boolean;
+  isArticle: boolean;
+  requiresRelay: boolean;
+  read: boolean;
+  createdAt: string;
+  content: string;
+  buttons: {
+    label: string;
+    url: string;
+  }[];
+  relayed: boolean;
+  relayCount: number;
+  comments: {
+    id: string;
+    parentId: string | null;
+    author: {
+      id: string | null;
+      name: string;
+      avatarUrl: string | null;
+      isAdmin: boolean;
+    };
+    content: string;
+    createdAt: string;
+    mine: boolean;
+  }[];
+}
+export function getNotice(input: GetNoticeInput): Promise<GetNoticeOutput> {
+  const { id, ...rest } = input;
+  return api.get<GetNoticeOutput>(`/api/public/notices/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface ListBlockedUsersOutput {
+  users: {
+    id: string;
+    name: string;
+    avatarUrl: string | null;
+  }[];
+}
+export function listBlockedUsers(): Promise<ListBlockedUsersOutput> {
+  return api.get<ListBlockedUsersOutput>(`/api/public/blocks`);
+}
+
+export interface ListForumTopicsInput {
+  categoryId?: string;
+  before?: string;
+}
+export interface ListForumTopicsOutput {
+  categories: {
+    id: string;
+    name: string;
+    color: string | null;
+  }[];
+  topics: {
+    id: string;
+    title: string;
+    excerpt: string;
+    imageUrl: string | null;
+    author: {
+      id: string | null;
+      name: string;
+      avatarUrl: string | null;
+      isAdmin: boolean;
+    };
+    categoryId: string | null;
+    isPinned: boolean;
+    replyCount: number;
+    createdAt: string;
+    mine: boolean;
+  }[];
+  nextBefore: string | null;
+}
+export function listForumTopics(input: ListForumTopicsInput = {}): Promise<ListForumTopicsOutput> {
+  return api.get<ListForumTopicsOutput>(`/api/public/forum` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface ListMaterialsOutput {
+  materials: {
+    id: string;
+    title: string;
+    category: string;
+    url: string | null;
+    createdAt: string;
+  }[];
+}
+export function listMaterials(): Promise<ListMaterialsOutput> {
+  return api.get<ListMaterialsOutput>(`/api/public/materials`);
+}
+
+export interface ListNoticesOutput {
+  notices: {
+    id: string;
+    title: string;
+    excerpt: string;
+    imageUrl: string | null;
+    authorName: string;
+    isPinned: boolean;
+    isArticle: boolean;
+    requiresRelay: boolean;
+    read: boolean;
+    createdAt: string;
+  }[];
+}
+export function listNotices(): Promise<ListNoticesOutput> {
+  return api.get<ListNoticesOutput>(`/api/public/notices`);
+}
+
+export interface ListReportsOutput {
+  reports: {
+    id: string;
+    kind: string;
+    authorName: string | null;
+    excerpt: string | null;
+    reason: string | null;
+    createdAt: string;
+  }[];
+}
+/** Open reports, for the coordination only. */
+export function listReports(): Promise<ListReportsOutput> {
+  return api.get<ListReportsOutput>(`/api/public/reports`);
+}
+
+export interface ListVideoPlaylistsOutput {
+  playlists: {
+    id: string;
+    title: string;
+    description: string | null;
+    coverUrl: string | null;
+    lessons: {
+      id: string;
+      title: string;
+      description: string | null;
+      videoUrl: string;
+      thumbnailUrl: string | null;
+      durationSeconds: number | null;
+      xpReward: number;
+      extraMaterialUrl: string | null;
+      completed: boolean;
+    }[];
+  }[];
+}
+export function listVideoPlaylists(): Promise<ListVideoPlaylistsOutput> {
+  return api.get<ListVideoPlaylistsOutput>(`/api/public/videos`);
+}
+
+export interface RelayNoticeInput {
+  id: string;
+}
+export interface RelayNoticeOutput {
+  relayed: true | "__unknown__";
+  relayCount: number;
+}
+/** Records that the caller passed the notice on to their class. */
+export function relayNotice(input: RelayNoticeInput): Promise<RelayNoticeOutput> {
+  const { id, ...rest } = input;
+  return api.post<RelayNoticeOutput>(`/api/public/notices/${encodeURIComponent(String(id))}/relay`, rest).then((data) => _knownEnums(data, {"props":{"relayed":{"enum":[true]}}}) as RelayNoticeOutput);
+}
+
+export interface ReportContentInput {
+  kind: "forum_topic" | "forum_reply" | "notice_comment";
+  targetId: string;
+  reason?: string;
+}
+export interface ReportContentOutput {
+  ok: true | "__unknown__";
+}
+export function reportContent(input: ReportContentInput): Promise<ReportContentOutput> {
+  return api.post<ReportContentOutput>(`/api/public/reports`, input).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as ReportContentOutput);
+}
+
+export interface ResolveReportInput {
+  id: string;
+  removeContent: boolean;
+}
+export interface ResolveReportOutput {
+  ok: true | "__unknown__";
+}
+/** Closes a report; with removeContent the reported post or comment is deleted too. Coordination only. */
+export function resolveReport(input: ResolveReportInput): Promise<ResolveReportOutput> {
+  const { id, ...rest } = input;
+  return api.post<ResolveReportOutput>(`/api/public/reports/${encodeURIComponent(String(id))}`, rest).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as ResolveReportOutput);
 }
 
 export interface SubmitClimateInput {
@@ -90,4 +549,39 @@ export interface SubmitClimateOutput {
 }
 export function submitClimate(input: SubmitClimateInput): Promise<SubmitClimateOutput> {
   return api.post<SubmitClimateOutput>(`/api/public/climate`, input);
+}
+
+export interface ToggleReplyLikeInput {
+  id: string;
+}
+export interface ToggleReplyLikeOutput {
+  liked: boolean;
+}
+export function toggleReplyLike(input: ToggleReplyLikeInput): Promise<ToggleReplyLikeOutput> {
+  const { id, ...rest } = input;
+  return api.post<ToggleReplyLikeOutput>(`/api/public/forum-replies/${encodeURIComponent(String(id))}/like`, rest);
+}
+
+export interface UnblockUserInput {
+  userId: string;
+}
+export interface UnblockUserOutput {
+  ok: true | "__unknown__";
+}
+export function unblockUser(input: UnblockUserInput): Promise<UnblockUserOutput> {
+  const { userId, ...rest } = input;
+  return api.delete<UnblockUserOutput>(`/api/public/blocks/${encodeURIComponent(String(userId))}` + "?input=" + encodeURIComponent(JSON.stringify(rest))).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as UnblockUserOutput);
+}
+
+export interface VoteForumPollInput {
+  id: string;
+  optionId: string;
+}
+export interface VoteForumPollOutput {
+  voted: boolean;
+}
+/** Votes for a poll option, or takes the vote back when the caller already chose it. */
+export function voteForumPoll(input: VoteForumPollInput): Promise<VoteForumPollOutput> {
+  const { id, ...rest } = input;
+  return api.post<VoteForumPollOutput>(`/api/public/forum/${encodeURIComponent(String(id))}/vote`, rest);
 }

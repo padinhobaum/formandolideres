@@ -1,0 +1,130 @@
+import { useRef, useState } from "react";
+import { FlatList, KeyboardAvoidingView, Platform, Pressable, View } from "react-native";
+
+import { Composer } from "@/components/app/Composer";
+import { RichText } from "@/components/app/RichText";
+import { Text } from "@/components/ui/Text";
+import { ApiError, askLiderAi } from "@/lib/api.gen";
+import { readable } from "@/lib/layout";
+import { BackendUnavailableError } from "@/lib/lovable-api";
+import { space, useThemeColors } from "@/lib/theme";
+
+interface Message {
+  key: string;
+  role: "user" | "assistant";
+  content: string;
+}
+
+const SUGGESTIONS = [
+  "Como resolver um conflito entre colegas da sala?",
+  "Como engajar a turma em um evento do colégio?",
+  "Como dar um recado difícil para a turma?",
+  "Como organizar melhor minhas tarefas de líder?",
+];
+
+export default function LiderAiScreen() {
+  const colors = useThemeColors();
+  const list = useRef<FlatList<Message>>(null);
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [waiting, setWaiting] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const counter = useRef(0);
+
+  async function ask(text: string) {
+    if (waiting) throw new Error("busy");
+    const question: Message = { key: `m${counter.current++}`, role: "user", content: text };
+    const history = [...messages, question];
+    setMessages(history);
+    setWaiting(true);
+    setNotice(null);
+    try {
+      const { reply } = await askLiderAi({ messages: history.map(({ role, content }) => ({ role, content })) });
+      setMessages([...history, { key: `m${counter.current++}`, role: "assistant", content: reply }]);
+    } catch (cause) {
+      // The question leaves the conversation and stays in the field, so nothing typed is lost.
+      setMessages(messages);
+      setNotice(
+        cause instanceof BackendUnavailableError
+          ? "A LíderAI não está disponível nesta visualização."
+          : cause instanceof ApiError && cause.status === 429
+            ? "Muitas perguntas em pouco tempo. Espere alguns segundos e envie de novo."
+            : "A LíderAI não respondeu agora. Sua pergunta continua no campo: envie de novo.",
+      );
+      throw cause;
+    } finally {
+      setWaiting(false);
+    }
+  }
+
+  return (
+    <KeyboardAvoidingView
+      style={{ flex: 1, backgroundColor: colors.background }}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      keyboardVerticalOffset={Platform.OS === "ios" ? 96 : 0}
+    >
+      <FlatList
+        ref={list}
+        contentInsetAdjustmentBehavior="automatic"
+        data={messages}
+        keyExtractor={(item) => item.key}
+        onContentSizeChange={() => list.current?.scrollToEnd({ animated: true })}
+        renderItem={({ item }) => (
+          <View style={readable} className={`py-stack ${item.role === "user" ? "items-end" : "items-start"}`}>
+            {item.role === "user" ? (
+              <View className="max-w-[85%] rounded-card bg-brand px-inset py-item">
+                <Text selectable className="font-ubuntu text-[17px] leading-[24px] text-brand-foreground">
+                  {item.content}
+                </Text>
+              </View>
+            ) : (
+              <View className="max-w-[92%] rounded-card bg-card px-inset py-item">
+                <RichText content={item.content} />
+              </View>
+            )}
+          </View>
+        )}
+        ListHeaderComponent={
+          messages.length === 0 ? (
+            <View style={readable} className="gap-item">
+              <Text accessibilityRole="header" className="font-ubuntu-bold text-[28px] leading-[34px] text-foreground">
+                Como posso ajudar na sua liderança hoje?
+              </Text>
+              <Text className="mb-stack font-ubuntu text-[15px] leading-[21px] text-muted-foreground">
+                A LíderAI responde dúvidas sobre liderança de sala. A conversa não fica guardada ao sair desta tela.
+              </Text>
+              {SUGGESTIONS.map((suggestion) => (
+                <Pressable
+                  key={suggestion}
+                  accessibilityRole="button"
+                  disabled={waiting}
+                  onPress={() => {
+                    ask(suggestion).catch(() => undefined);
+                  }}
+                  className="min-h-[52px] justify-center rounded-card bg-card px-inset py-item active:bg-secondary"
+                >
+                  <Text className="font-ubuntu text-[17px] leading-[22px] text-foreground">{suggestion}</Text>
+                </Pressable>
+              ))}
+            </View>
+          ) : undefined
+        }
+        ListFooterComponent={
+          waiting || notice ? (
+            <View style={readable} className="py-stack">
+              <Text
+                accessibilityLiveRegion="polite"
+                className={`font-ubuntu text-[15px] leading-[21px] ${notice ? "text-destructive" : "text-muted-foreground"}`}
+              >
+                {notice ?? "A LíderAI está escrevendo…"}
+              </Text>
+            </View>
+          ) : undefined
+        }
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        contentContainerStyle={{ paddingHorizontal: space.margin, paddingTop: space.inset, paddingBottom: space.group }}
+      />
+      <Composer placeholder="Pergunte à LíderAI" limit={2000} onSend={ask} />
+    </KeyboardAvoidingView>
+  );
+}

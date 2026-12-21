@@ -364,6 +364,46 @@ export type Database = {
         }
         Relationships: []
       }
+      content_reports: {
+        Row: {
+          author_id: string | null
+          author_name: string | null
+          created_at: string
+          excerpt: string | null
+          id: string
+          kind: string
+          reason: string | null
+          reporter_id: string
+          resolved_at: string | null
+          target_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id?: string | null
+          author_name?: string | null
+          created_at?: string
+          excerpt?: string | null
+          id?: string
+          kind: string
+          reason?: string | null
+          reporter_id?: string
+          resolved_at?: string | null
+          target_id: string
+        }
+        Update: {
+          author_id?: string | null
+          author_name?: string | null
+          created_at?: string
+          excerpt?: string | null
+          id?: string
+          kind?: string
+          reason?: string | null
+          reporter_id?: string
+          resolved_at?: string | null
+          target_id?: string
+        }
+        Relationships: []
+      }
       custom_links: {
         Row: {
           created_at: string
@@ -1550,6 +1590,25 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      user_blocks: {
+        Row: {
+          blocked_id: string
+          blocker_id: string
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          blocked_id: string
+          blocker_id?: string
+          created_at?: string
+        }
+        Update: {
+          blocked_id?: string
+          blocker_id?: string
+          created_at?: string
+        }
+        Relationships: []
       }
       user_follows: {
         Row: {
