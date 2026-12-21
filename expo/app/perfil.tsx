@@ -102,6 +102,14 @@ export default function ProfileScreen() {
           </Pressable>
         </View>
 
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push("/excluir-conta")}
+          className="mt-group min-h-[44px] items-center justify-center active:opacity-60"
+        >
+          <Text className="font-ubuntu text-[15px] text-muted-foreground underline">Excluir minha conta</Text>
+        </Pressable>
+
         <View className="mt-pause items-center gap-stack">
           <Image
             source={require("../assets/born-to-lead-white.png")}

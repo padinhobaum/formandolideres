@@ -150,6 +150,17 @@ export function createNoticeComment(input: CreateNoticeCommentInput): Promise<Cr
   return api.post<CreateNoticeCommentOutput>(`/api/public/notices/${encodeURIComponent(String(id))}/comments`, rest);
 }
 
+export interface DeleteAccountInput {
+  confirm: "EXCLUIR";
+}
+export interface DeleteAccountOutput {
+  ok: true | "__unknown__";
+}
+/** Closes the caller's own account for good; their history stays without their name. */
+export function deleteAccount(input: DeleteAccountInput): Promise<DeleteAccountOutput> {
+  return api.post<DeleteAccountOutput>(`/api/public/account`, input).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as DeleteAccountOutput);
+}
+
 export interface DeleteForumReplyInput {
   id: string;
 }

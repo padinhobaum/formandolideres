@@ -186,6 +186,8 @@ export default function TopicScreen() {
                     className="min-h-[44px] flex-row items-center gap-inline active:opacity-60"
                   >
                     <SymbolView
+                      // Remounted on change: the filled glyph comes from another font file, loaded when the view mounts.
+                      key={item.liked ? "liked" : "not-liked"}
                       {...symbolProps(item.liked ? "heart.fill" : "heart")}
                       size={18}
                       tintColor={item.liked ? colors.destructive : colors.mutedForeground}

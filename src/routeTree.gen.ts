@@ -33,6 +33,7 @@ import { Route as PesquisaCodeRouteImport } from './routes/pesquisa.$code'
 import { Route as VerificarCodeRouteImport } from './routes/verificar.$code'
 import { Route as VideoaulasIndexRouteImport } from './routes/videoaulas.index'
 import { Route as VideoaulasIdRouteImport } from './routes/videoaulas.$id'
+import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
 import { Route as ApiPublicBlocksRouteImport } from './routes/api/public/blocks'
 import { Route as ApiPublicClimateRouteImport } from './routes/api/public/climate'
 import { Route as ApiPublicForumRouteImport } from './routes/api/public/forum'
@@ -178,6 +179,11 @@ const VideoaulasIndexRoute = VideoaulasIndexRouteImport.update({
 const VideoaulasIdRoute = VideoaulasIdRouteImport.update({
   id: '/videoaulas/$id',
   path: '/videoaulas/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAccountRoute = ApiPublicAccountRouteImport.update({
+  id: '/api/public/account',
+  path: '/api/public/account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicBlocksRoute = ApiPublicBlocksRouteImport.update({
@@ -340,6 +346,7 @@ export interface FileRoutesByFullPath {
   '/verificar/$code': typeof VerificarCodeRoute
   '/videoaulas/$id': typeof VideoaulasIdRoute
   '/videoaulas/': typeof VideoaulasIndexRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/blocks': typeof ApiPublicBlocksRouteWithChildren
   '/api/public/climate': typeof ApiPublicClimateRoute
   '/api/public/forum': typeof ApiPublicForumRouteWithChildren
@@ -392,6 +399,7 @@ export interface FileRoutesByTo {
   '/verificar/$code': typeof VerificarCodeRoute
   '/videoaulas/$id': typeof VideoaulasIdRoute
   '/videoaulas': typeof VideoaulasIndexRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/blocks': typeof ApiPublicBlocksRouteWithChildren
   '/api/public/climate': typeof ApiPublicClimateRoute
   '/api/public/forum': typeof ApiPublicForumRouteWithChildren
@@ -445,6 +453,7 @@ export interface FileRoutesById {
   '/verificar/$code': typeof VerificarCodeRoute
   '/videoaulas/$id': typeof VideoaulasIdRoute
   '/videoaulas/': typeof VideoaulasIndexRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/blocks': typeof ApiPublicBlocksRouteWithChildren
   '/api/public/climate': typeof ApiPublicClimateRoute
   '/api/public/forum': typeof ApiPublicForumRouteWithChildren
@@ -499,6 +508,7 @@ export interface FileRouteTypes {
     | '/verificar/$code'
     | '/videoaulas/$id'
     | '/videoaulas/'
+    | '/api/public/account'
     | '/api/public/blocks'
     | '/api/public/climate'
     | '/api/public/forum'
@@ -551,6 +561,7 @@ export interface FileRouteTypes {
     | '/verificar/$code'
     | '/videoaulas/$id'
     | '/videoaulas'
+    | '/api/public/account'
     | '/api/public/blocks'
     | '/api/public/climate'
     | '/api/public/forum'
@@ -603,6 +614,7 @@ export interface FileRouteTypes {
     | '/verificar/$code'
     | '/videoaulas/$id'
     | '/videoaulas/'
+    | '/api/public/account'
     | '/api/public/blocks'
     | '/api/public/climate'
     | '/api/public/forum'
@@ -656,6 +668,7 @@ export interface RootRouteChildren {
   VerificarCodeRoute: typeof VerificarCodeRoute
   VideoaulasIdRoute: typeof VideoaulasIdRoute
   VideoaulasIndexRoute: typeof VideoaulasIndexRoute
+  ApiPublicAccountRoute: typeof ApiPublicAccountRoute
   ApiPublicBlocksRoute: typeof ApiPublicBlocksRouteWithChildren
   ApiPublicClimateRoute: typeof ApiPublicClimateRoute
   ApiPublicForumRoute: typeof ApiPublicForumRouteWithChildren
@@ -842,6 +855,13 @@ declare module '@tanstack/react-router' {
       path: '/videoaulas/$id'
       fullPath: '/videoaulas/$id'
       preLoaderRoute: typeof VideoaulasIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/account': {
+      id: '/api/public/account'
+      path: '/api/public/account'
+      fullPath: '/api/public/account'
+      preLoaderRoute: typeof ApiPublicAccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/blocks': {
@@ -1152,6 +1172,7 @@ const rootRouteChildren: RootRouteChildren = {
   VerificarCodeRoute: VerificarCodeRoute,
   VideoaulasIdRoute: VideoaulasIdRoute,
   VideoaulasIndexRoute: VideoaulasIndexRoute,
+  ApiPublicAccountRoute: ApiPublicAccountRoute,
   ApiPublicBlocksRoute: ApiPublicBlocksRouteWithChildren,
   ApiPublicClimateRoute: ApiPublicClimateRoute,
   ApiPublicForumRoute: ApiPublicForumRouteWithChildren,

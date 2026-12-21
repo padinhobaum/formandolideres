@@ -118,6 +118,7 @@ export default function RootLayout() {
                       <Stack.Screen name="bloqueados" options={{ headerShown: true, title: "Usuários bloqueados" }} />
                       <Stack.Screen name="denuncias" options={{ headerShown: true, title: "Denúncias" }} />
                       <Stack.Screen name="perfil" options={{ headerShown: true, title: "Perfil" }} />
+                      <Stack.Screen name="excluir-conta" options={{ headerShown: true, title: "Excluir conta" }} />
                       <Stack.Screen name="senha" options={{ headerShown: true, title: "Alterar senha" }} />
                     </Stack>
                   </ExpandHost>
