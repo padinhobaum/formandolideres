@@ -24,6 +24,7 @@ export default function MoreScreen() {
   const { data: me } = useLoad(getMe);
 
   const portal: Entry[] = [
+    { label: "Fórum", href: "/forum", sf: "bubble.left.and.bubble.right", android: "forum" },
     { label: "LíderAI", href: "/lider-ai", sf: "sparkles" },
     { label: "Clima de Turma", href: "/clima", sf: "face.smiling" },
     { label: "Materiais", href: "/materiais", sf: "square.and.arrow.down" },

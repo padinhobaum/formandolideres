@@ -22,3 +22,8 @@ export function insights(survey: SurveyFigures): { strengths: string[]; improvem
   sort(survey.pctSpace >= 70, "Abre espaço para demandas dos colegas", "Crie mais oportunidades para ouvir os colegas");
   return { strengths, improvements };
 }
+
+/** The released results a leader has not been told about yet: the Home pop-up shows while there is one. */
+export function unseenResults(released: string[], seen: string[]): string[] {
+  return released.filter((id) => !seen.includes(id));
+}

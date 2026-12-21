@@ -2,10 +2,11 @@ import { useRouter } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { useState } from "react";
 import { ActivityIndicator, FlatList, Pressable, RefreshControl, ScrollView, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Avatar } from "@/components/app/Avatar";
 import { RowDivider } from "@/components/app/NoticeRow";
-import { EmptyNote, ListSkeleton, LoadFailed, ScreenTitle } from "@/components/app/States";
+import { EmptyNote, ListSkeleton, LoadFailed } from "@/components/app/States";
 import { Text } from "@/components/ui/Text";
 import { listForumTopics, type ListForumTopicsOutput } from "@/lib/api.gen";
 import { timeAgo } from "@/lib/dates";
@@ -14,14 +15,13 @@ import { readable } from "@/lib/layout";
 import { symbolProps } from "@/lib/symbols";
 import { space, useThemeColors } from "@/lib/theme";
 import { useLoad } from "@/lib/useLoad";
-import { useTabInsets } from "@/lib/useTabInsets";
 
 type Topic = ListForumTopicsOutput["topics"][number];
 
 export default function ForumScreen() {
   const router = useRouter();
   const colors = useThemeColors();
-  const pad = useTabInsets();
+  const insets = useSafeAreaInsets();
   const [categoryId, setCategoryId] = useState<string | null>(null);
   const [loadingMore, setLoadingMore] = useState(false);
   const { data, setData, error, load, refreshing, refresh } = useLoad(() =>
@@ -56,6 +56,7 @@ export default function ForumScreen() {
 
   return (
     <FlatList
+      contentInsetAdjustmentBehavior="automatic"
       style={{ backgroundColor: colors.background }}
       data={data?.topics ?? []}
       keyExtractor={(item) => item.id}
@@ -71,10 +72,10 @@ export default function ForumScreen() {
       )}
       ListHeaderComponent={
         <View style={readable} className="gap-item pb-stack">
-          <View className="flex-row items-center">
-            <View className="flex-1">
-              <ScreenTitle>Fórum</ScreenTitle>
-            </View>
+          <View className="flex-row items-center gap-item">
+            <Text className="flex-1 font-ubuntu text-[15px] leading-[21px] text-muted-foreground">
+              Conversas entre os líderes
+            </Text>
             <Pressable
               accessibilityRole="button"
               onPress={() => router.push("/novo-topico")}
@@ -123,7 +124,7 @@ export default function ForumScreen() {
       onEndReached={() => void more()}
       onEndReachedThreshold={0.4}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void refresh()} tintColor={colors.primary} />}
-      contentContainerStyle={{ paddingHorizontal: space.margin, ...pad }}
+      contentContainerStyle={{ paddingHorizontal: space.margin, paddingTop: space.inset, paddingBottom: insets.bottom + space.group }}
     />
   );
 }

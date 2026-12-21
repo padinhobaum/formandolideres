@@ -128,3 +128,9 @@ export function summarize(rows: { score_general: number; score_communication: nu
     comments: rows.map((row) => row.comments?.trim() ?? "").filter(Boolean),
   };
 }
+
+/** A banner's highlight color as #rrggbb; anything else falls back to the portal's blue. */
+export function bannerColor(value: string | null | undefined): string {
+  const color = value?.trim().toLowerCase() ?? "";
+  return /^#[0-9a-f]{6}$/.test(color) ? color : "#004f82";
+}

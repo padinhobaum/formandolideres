@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/v4";
 
 import { apiGet, apiHandlers } from "@/lib/api-route";
-import { NoticeSummary } from "@/lib/api-schemas/portal";
+import { bannerColor, NoticeSummary } from "@/lib/api-schemas/portal";
 import { climateWeekStart } from "@/lib/climate-week";
 import { adminIds, NOTICE_COLUMNS, toNoticeSummary } from "@/lib/portal.server";
 
@@ -20,6 +20,9 @@ export const Route = createFileRoute("/api/public/home")({
               isVideo: z.boolean(),
               buttonText: z.string().nullable(),
               buttonUrl: z.string().nullable(),
+              // Always a #rrggbb color: the banner's own, or the portal's blue.
+              highlightColor: z.string(),
+              category: z.string().nullable(),
             }),
           ),
           notices: z.array(NoticeSummary),
@@ -36,14 +39,16 @@ export const Route = createFileRoute("/api/public/home")({
           // True while a leader with a class has not answered this week's Clima de Turma.
           climatePending: z.boolean(),
           xp: z.object({ total: z.number().int(), level: z.number().int() }).nullable(),
+          // Surveys whose results the coordination released to the caller; empty for the coordination.
+          releasedResultIds: z.array(z.uuid()),
         }),
         handler: async ({ supabase, userId }) => {
           const now = new Date().toISOString();
           const weekStart = climateWeekStart();
-          const [banners, notices, reads, events, live, admins, profile, climate, xp] = await Promise.all([
+          const [banners, notices, reads, events, live, admins, profile, climate, xp, surveys] = await Promise.all([
             supabase
               .from("banners")
-              .select("id, title, media_url, media_type, button_text, button_url, ends_at")
+              .select("id, title, media_url, media_type, button_text, button_url, ends_at, highlight_color, category")
               .lte("starts_at", now)
               .order("created_at", { ascending: false })
               .limit(10),
@@ -67,6 +72,7 @@ export const Route = createFileRoute("/api/public/home")({
             supabase.from("profiles").select("class_name").eq("user_id", userId).maybeSingle(),
             supabase.from("class_climate_responses").select("id").eq("user_id", userId).eq("week_start", weekStart).limit(1),
             supabase.from("user_xp").select("total_xp, level").eq("user_id", userId).maybeSingle(),
+            supabase.from("survey_leaders").select("surveys(id, results_released)").eq("leader_user_id", userId),
           ]);
           if (banners.error) throw banners.error;
           if (notices.error) throw notices.error;
@@ -83,6 +89,8 @@ export const Route = createFileRoute("/api/public/home")({
                 isVideo: row.media_type === "video",
                 buttonText: row.button_text || null,
                 buttonUrl: row.button_url || null,
+                highlightColor: bannerColor(row.highlight_color),
+                category: row.category?.trim() || null,
               })),
             notices: notices.data.map((row) => toNoticeSummary(row, read)),
             events: (events.data ?? [])
@@ -99,6 +107,9 @@ export const Route = createFileRoute("/api/public/home")({
             climatePending: !isAdmin && Boolean(profile.data?.class_name?.trim()) && (climate.data ?? []).length === 0,
             // Gamification is off for the coordination.
             xp: isAdmin ? null : { total: xp.data?.total_xp ?? 0, level: xp.data?.level ?? 1 },
+            releasedResultIds: isAdmin
+              ? []
+              : (surveys.data ?? []).flatMap((link) => (link.surveys?.results_released ? [link.surveys.id] : [])),
           };
         },
       }),
