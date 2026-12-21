@@ -12,6 +12,7 @@ import {
 import { SegmentedControl } from "@/components/native";
 import { listNotices } from "@/lib/api.gen";
 import { readable } from "@/lib/layout";
+import { sampleNotices } from "@/lib/sample-data";
 import { space, useThemeColors } from "@/lib/theme";
 import { useLoad } from "@/lib/useLoad";
 import { useTabInsets } from "@/lib/useTabInsets";
@@ -22,7 +23,7 @@ export default function MuralScreen() {
   const colors = useThemeColors();
   const pad = useTabInsets();
   const [filter, setFilter] = useState<Filter>("all");
-  const { data, error, load, refreshing, refresh } = useLoad(listNotices);
+  const { data, error, load, refreshing, refresh } = useLoad(listNotices, sampleNotices);
   const notices = (data?.notices ?? []).filter(
     (notice) =>
       filter === "all" || (filter === "articles") === notice.isArticle,

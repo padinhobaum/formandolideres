@@ -30,6 +30,7 @@ import { getHome, getMe } from "@/lib/api.gen";
 import { dayLabel } from "@/lib/dates";
 import { readable } from "@/lib/layout";
 import { unseenResults } from "@/lib/results";
+import { sampleHome, sampleMe } from "@/lib/sample-data";
 import { symbolProps } from "@/lib/symbols";
 import { space, useThemeColors } from "@/lib/theme";
 import { useLoad } from "@/lib/useLoad";
@@ -60,7 +61,7 @@ export default function HomeScreen() {
   const { data, error, load, refreshing, refresh } = useLoad(async () => {
     const [me, home] = await Promise.all([getMe(), getHome()]);
     return { me, home };
-  });
+  }, () => ({ me: sampleMe(), home: sampleHome() }));
   const me = data?.me;
   const home = data?.home;
   const banners = home?.banners ?? [];
