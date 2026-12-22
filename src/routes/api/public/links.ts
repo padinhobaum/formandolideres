@@ -16,8 +16,8 @@ export const Route = createFileRoute("/api/public/links")({
           const site = (process.env["LOVABLE_SITE_URL"] || new URL(request.url).origin).replace(/\/+$/, "");
           return {
             resetPasswordUrl: `${site}/reset-password`,
-            privacyUrl: `${site}/politica-de-privacidade`,
-            termsUrl: `${site}/termos-de-uso`,
+            privacyUrl: "https://formandolideres.org/privacidade",
+            termsUrl: "https://formandolideres.org/termos",
           };
         },
       }),
