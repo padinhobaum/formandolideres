@@ -37,8 +37,11 @@ import { space, useThemeColors } from "@/lib/theme";
 import { useLoad } from "@/lib/useLoad";
 import { useTabInsets } from "@/lib/useTabInsets";
 
-/** How far the blue runs above the welcome on iPhone, to cover the pull-to-refresh stretch. */
-const BLEED = 600;
+/**
+ * Room for iPhone's tab bar above the home indicator. This screen places its own content on iPhone (see the tabs
+ * layout), and nothing in the app reports the bar's height.
+ */
+const IOS_TAB_BAR = 56;
 
 /** Width over height of the line art beside the welcome. */
 const LINES_RATIO = 640 / 601;
@@ -107,11 +110,19 @@ export default function HomeScreen() {
     <TabScene name="index">
       <View className="flex-1 bg-background">
         {focused ? <StatusBar style="light" /> : null}
+        {/* Blue behind the page, seen only above the header when the page is pulled down. */}
+        <View
+          pointerEvents="none"
+          className="bg-brand"
+          style={{ position: "absolute", top: 0, left: 0, right: 0, height: "45%" }}
+        />
         <ScrollView
-          style={{ backgroundColor: colors.background }}
-          // Set here, not left to the tab bar: iPhone then keeps the page clear of the status bar and the tab bar from the first frame.
-          contentInsetAdjustmentBehavior="automatic"
-          contentContainerStyle={{ paddingBottom: pad.paddingBottom }}
+          style={{ flex: 1 }}
+          // The page starts at the very top of the screen on every platform; the header below makes room for the
+          // status bar itself, so its top never depends on the system moving the page.
+          contentInsetAdjustmentBehavior="never"
+          automaticallyAdjustContentInsets={false}
+          contentContainerStyle={{ flexGrow: 1 }}
           scrollEventThrottle={32}
           onScroll={(event) => {
             // The blue block still covers the top of the page; past it, the blue shade takes over.
@@ -129,21 +140,12 @@ export default function HomeScreen() {
             />
           }
         >
-          {/* One blue block, scrolling with the page: the logo and the photo, then the welcome. On iPhone it also
-              fills the status bar and the pull-down above it. */}
+          {/* One blue block, scrolling with the page: the logo and the photo, then the welcome. It starts under the
+              status bar and pads its own content below it. */}
           <View
             className="overflow-hidden bg-brand px-margin pb-group"
-            onLayout={(event) =>
-              setBlueHeight(
-                event.nativeEvent.layout.height -
-                  (Platform.OS === "ios" ? BLEED : 0),
-              )
-            }
-            style={
-              Platform.OS === "ios"
-                ? { marginTop: -BLEED, paddingTop: BLEED + space.item }
-                : { paddingTop: insets.top + space.item }
-            }
+            onLayout={(event) => setBlueHeight(event.nativeEvent.layout.height)}
+            style={{ paddingTop: insets.top + space.item }}
           >
             <Image
               source={require("../../assets/welcome-lines.png")}
@@ -210,7 +212,15 @@ export default function HomeScreen() {
             </View>
           </View>
 
-          <View className="px-margin">
+          <View
+            className="flex-1 bg-background px-margin"
+            style={{
+              paddingBottom:
+                Platform.OS === "ios"
+                  ? insets.bottom + IOS_TAB_BAR + space.group
+                  : pad.paddingBottom,
+            }}
+          >
             <View style={readable}>
               {home ? (
                 <>
