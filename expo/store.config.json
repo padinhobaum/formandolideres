@@ -31,5 +31,13 @@
         "fullDescription": "O Formando Líderes reúne em um só lugar as ferramentas para quem lidera uma turma e quer evoluir no dia a dia.\n\nAvisos e eventos\nReceba os avisos da coordenação, veja os próximos eventos e confirme que repassou cada informação. Também é possível comentar e responder aos avisos, com notificações para você não perder nada.\n\nVideoaulas e materiais\nAssista às aulas gravadas, abra o material de apoio e marque cada aula como concluída para acompanhar seu progresso. Quando houver transmissão, acesse a sala ao vivo direto pelo aplicativo.\n\nLíderAI\nTire dúvidas sobre liderança com a assistente de inteligência artificial. Ela responde às suas perguntas e ajuda a pensar nos desafios da sua rotina.\n\nFórum entre líderes\nConverse com outros participantes, crie novos tópicos, responda e compartilhe experiências no mural da comunidade.\n\nClima da sala\nA cada semana, responda a uma pesquisa rápida sobre como está a sua turma. Em seguida, consulte os resultados: nota de 0 a 10, pontos fortes, oportunidades de melhoria e comentários dos participantes. As respostas de semanas anteriores ficam guardadas para consulta.\n\nSegurança e controle\nEntre com o mesmo e-mail e a mesma senha da plataforma. Você pode denunciar publicações, bloquear e desbloquear usuários e excluir sua conta quando quiser.\n\nBaixe o aplicativo e leve a formação de líderes para o seu dia a dia."
       }
     }
+  },
+  "lovable": {
+    "appleAppRecord": {
+      "projectId": "beae6aee-b98b-4430-b735-ac6f3144871e",
+      "bundleId": "app.formandolideres.x9t5qb",
+      "ascAppId": "6850659836",
+      "firstPushedAt": "2026-12-22T12:07:36Z"
+    }
   }
 }
