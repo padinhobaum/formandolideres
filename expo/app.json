@@ -2,7 +2,7 @@
   "expo": {
     "name": "Formando Líderes",
     "slug": "pbeae6aeeb98b4430b735ac6f3144871e",
-    "version": "1.0.0",
+    "version": "1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
