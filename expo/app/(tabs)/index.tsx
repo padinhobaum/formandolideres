@@ -26,6 +26,7 @@ import { TabScene } from "@/components/app/TabScene";
 import { NoticeRow, RowDivider } from "@/components/app/NoticeRow";
 import { ListSkeleton, LoadFailed } from "@/components/app/States";
 import { Text } from "@/components/ui/Text";
+import { answer } from "@/lib/answer";
 import { getHome, getMe } from "@/lib/api.gen";
 import { dayLabel } from "@/lib/dates";
 import { readable } from "@/lib/layout";
@@ -60,7 +61,7 @@ export default function HomeScreen() {
   const shadeStyle = useAnimatedStyle(() => ({ opacity: shade.value }));
   const { data, error, load, refreshing, refresh } = useLoad(async () => {
     const [me, home] = await Promise.all([getMe(), getHome()]);
-    return { me, home };
+    return { me: answer(me), home: answer(home) };
   }, () => ({ me: sampleMe(), home: sampleHome() }));
   const me = data?.me;
   const home = data?.home;

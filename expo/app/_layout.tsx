@@ -52,6 +52,9 @@ function findHomeRoute(routeFiles: string[]): string | undefined {
   return routeFiles.some((file) => file.startsWith(`./${group}/_layout.`)) ? group : `${group}/index`;
 }
 
+// A screen that fails to draw shows this instead of closing the app.
+export { AppError as ErrorBoundary } from "../components/app/AppError";
+
 export const unstable_settings = {
   get anchor() {
     return homeRoutes ? findHomeRoute(homeRoutes.keys()) : undefined;

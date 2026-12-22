@@ -22,16 +22,16 @@ import {
   type GetClimateOutput,
  
 } from "@/lib/api.gen";
+import { answer } from "@/lib/answer";
 import { MOODS, moodFor, weekRangeLabel } from "@/lib/climate";
 import { success, tick } from "@/lib/haptics";
 import { READABLE_WIDTH } from "@/lib/layout";
-import { BackendUnavailableError } from "@/lib/lovable-api";
 import { useSession } from "@/lib/supabase-auth";
 import { space, useThemeColors } from "@/lib/theme";
+import { type LoadError, loadError as whyLoadFailed } from "@/lib/useLoad";
 import { cn } from "@/lib/utils";
 
 type Answer = GetClimateOutput["history"][number];
-type LoadError = "offline" | "unavailable";
 
 const COMMENT_LIMIT = 500;
 
@@ -56,10 +56,10 @@ function Climate() {
 
   const load = useCallback(async () => {
     try {
-      setClimate(await getClimate());
+      setClimate(answer(await getClimate()));
       setLoadError(null);
     } catch (cause) {
-      setLoadError(cause instanceof BackendUnavailableError ? "unavailable" : "offline");
+      setLoadError(whyLoadFailed(cause));
     }
   }, []);
 
@@ -237,7 +237,9 @@ function Climate() {
             <Text className="font-ubuntu text-[17px] leading-[24px] text-foreground">
               {loadError === "unavailable"
                 ? "O Clima de Turma não está disponível nesta visualização."
-                : "Não foi possível carregar o Clima de Turma. Confira sua conexão."}
+                : loadError === "server"
+                  ? "Não foi possível carregar o Clima de Turma. A plataforma não respondeu como esperado; tente de novo em instantes."
+                  : "Não foi possível carregar o Clima de Turma. Confira sua conexão."}
             </Text>
             <Pressable
               accessibilityRole="button"

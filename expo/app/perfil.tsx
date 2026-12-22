@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Avatar } from "@/components/app/Avatar";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
+import { answer } from "@/lib/answer";
 import { getMe, type GetMeOutput } from "@/lib/api.gen";
 import { type Appearance, setAppearance, useAppearance } from "@/lib/appearance";
 import { readable } from "@/lib/layout";
@@ -38,7 +39,7 @@ export default function ProfileScreen() {
     let active = true;
     getMe()
       .then((next) => {
-        if (active) setMe(next);
+        if (active) setMe(answer(next));
       })
       .catch(() => undefined); // the e-mail and the actions below still work without the profile
     return () => {

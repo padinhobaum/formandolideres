@@ -25,7 +25,9 @@ export function LoadFailed({ error, what, onRetry }: { error: LoadError; what: s
       <Text className="font-ubuntu text-[17px] leading-[24px] text-foreground">
         {error === "unavailable"
           ? `Não é possível mostrar ${what} nesta visualização.`
-          : `Não foi possível carregar ${what}. Confira sua conexão.`}
+          : error === "server"
+            ? `Não foi possível carregar ${what}. A plataforma não respondeu como esperado; tente de novo em instantes.`
+            : `Não foi possível carregar ${what}. Confira sua conexão.`}
       </Text>
       <Pressable
         accessibilityRole="button"

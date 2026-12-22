@@ -1,10 +1,18 @@
 import { useFocusEffect } from "expo-router";
 import { useCallback, useRef, useState } from "react";
 
+import { answer, UnexpectedAnswerError } from "./answer";
 import { BackendUnavailableError } from "./lovable-api";
 import { isSampleData } from "./sample-data";
 
-export type LoadError = "offline" | "unavailable";
+/** "server": the website answered, but not with the data asked for. */
+export type LoadError = "offline" | "unavailable" | "server";
+
+/** Names why a read failed, for the message the screen shows. */
+export function loadError(cause: unknown): LoadError {
+  if (cause instanceof BackendUnavailableError) return "unavailable";
+  return cause instanceof UnexpectedAnswerError ? "server" : "offline";
+}
 
 /**
  * Reads a screen's data when it comes into view and again on pull-to-refresh. What was last read stays on screen
@@ -23,10 +31,10 @@ export function useLoad<T>(fetcher: () => Promise<T>, sample?: () => T) {
   const load = useCallback(async () => {
     try {
       const made = isSampleData() ? latestSample.current : undefined;
-      setData(made ? made() : await latest.current());
+      setData(made ? made() : answer(await latest.current()));
       setError(null);
     } catch (cause) {
-      setError(cause instanceof BackendUnavailableError ? "unavailable" : "offline");
+      setError(loadError(cause));
     }
   }, []);
 
