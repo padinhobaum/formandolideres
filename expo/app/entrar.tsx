@@ -19,7 +19,7 @@ import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
 import { supabase } from "@/integrations/supabase/client";
 import { readable } from "@/lib/layout";
-import { links } from "@/lib/links";
+import { links, openSitePage } from "@/lib/links";
 import { signIn, useSession } from "@/lib/supabase-auth";
 import { space, useThemeColors } from "@/lib/theme";
 
@@ -80,6 +80,12 @@ export default function SignInScreen() {
       setError("Não foi possível enviar o link de nova senha. Tente de novo em instantes.");
     } finally {
       setResetting(false);
+    }
+  }
+
+  async function openPage(page: "privacyUrl" | "termsUrl") {
+    if (!(await openSitePage(page))) {
+      toast.show({ message: "Não foi possível abrir a página. Tente de novo em instantes." });
     }
   }
 
@@ -168,6 +174,30 @@ export default function SignInScreen() {
               {resetting ? "Enviando link" : "Esqueci minha senha"}
             </Text>
           </Pressable>
+
+          <View className="mt-stack items-center">
+            <Text className="text-center font-ubuntu text-[13px] leading-[18px] text-muted-foreground">
+              Ao entrar, você concorda com os termos e com o tratamento dos seus dados.
+            </Text>
+            <View className="flex-row flex-wrap items-center justify-center gap-x-inset">
+              <Pressable
+                accessibilityRole="link"
+                onPress={() => void openPage("privacyUrl")}
+                className="min-h-[44px] justify-center active:opacity-60"
+              >
+                <Text className="font-ubuntu-medium text-[14px] text-primary underline">
+                  Política de privacidade
+                </Text>
+              </Pressable>
+              <Pressable
+                accessibilityRole="link"
+                onPress={() => void openPage("termsUrl")}
+                className="min-h-[44px] justify-center active:opacity-60"
+              >
+                <Text className="font-ubuntu-medium text-[14px] text-primary underline">Termos de uso</Text>
+              </Pressable>
+            </View>
+          </View>
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
