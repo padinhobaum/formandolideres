@@ -15,6 +15,13 @@
       "when": 1797822675697,
       "tag": "0001_content_reports_user_blocks_policy_performance",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797940847414,
+      "tag": "0002_tighten_open_read_policies",
+      "breakpoints": true
     }
   ]
 }
