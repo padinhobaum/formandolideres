@@ -64,6 +64,8 @@ export default function MoreScreen() {
     <TabScene name="mais">
       <ScrollView
         style={{ backgroundColor: colors.background }}
+        // Set here, not left to the tab bar: iPhone then keeps the page clear of the status bar and the tab bar from the first frame.
+        contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={{ paddingHorizontal: space.margin, ...pad }}
       >
         <View style={readable}>

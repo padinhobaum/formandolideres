@@ -33,6 +33,8 @@ export default function MuralScreen() {
     <TabScene name="mural">
       <FlatList
         style={{ backgroundColor: colors.background }}
+        // Set here, not left to the tab bar: iPhone then keeps the page clear of the status bar and the tab bar from the first frame.
+        contentInsetAdjustmentBehavior="automatic"
         data={notices}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (

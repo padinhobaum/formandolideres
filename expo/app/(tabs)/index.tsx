@@ -109,6 +109,8 @@ export default function HomeScreen() {
         {focused ? <StatusBar style="light" /> : null}
         <ScrollView
           style={{ backgroundColor: colors.background }}
+          // Set here, not left to the tab bar: iPhone then keeps the page clear of the status bar and the tab bar from the first frame.
+          contentInsetAdjustmentBehavior="automatic"
           contentContainerStyle={{ paddingBottom: pad.paddingBottom }}
           scrollEventThrottle={32}
           onScroll={(event) => {

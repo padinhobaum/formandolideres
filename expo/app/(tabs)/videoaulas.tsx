@@ -42,6 +42,8 @@ export default function VideoLessonsScreen() {
     <TabScene name="videoaulas">
       <SectionList
         style={{ backgroundColor: colors.background }}
+        // Set here, not left to the tab bar: iPhone then keeps the page clear of the status bar and the tab bar from the first frame.
+        contentInsetAdjustmentBehavior="automatic"
         sections={sections}
         keyExtractor={(item) => item.id}
         stickySectionHeadersEnabled={false}
