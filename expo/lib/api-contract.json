@@ -2701,7 +2701,7 @@
     "src/routes/api/public/forum.ts": "sha256:f4e645b8d9d1fa6b385ee796c069b8fd02d0fa05bb9b6ad7aae891a9f3b917fe",
     "src/routes/api/public/home.ts": "sha256:6a7d853cb41ffff6720214903a49f8625bddebee3395fb77355819640959807d",
     "src/routes/api/public/lider-ai.ts": "sha256:a1727f51ee604f33e9148e1167c6ad3b445a429e6a743f9ba160e181ae93c81a",
-    "src/routes/api/public/links.ts": "sha256:8611d141788577772c080a60fa392719c325d36c807ad04243240c4559c10526",
+    "src/routes/api/public/links.ts": "sha256:b92fa8999b4cb89d87d71590a4dc0b5b00413d116bfae0e9b701558c6676df44",
     "src/routes/api/public/live.ts": "sha256:5c91cedac850dfb4e8ddf678be56edf4c59e6fb4a2900c0d05defa4c9d56c6b9",
     "src/routes/api/public/materials.ts": "sha256:ba5baa54caa1048d6d5776770ab0cbb5abb93d496b490ff338919f18ca97badc",
     "src/routes/api/public/me.ts": "sha256:804cb1c4eadb7b87c2207abe58c7a2c8e8c8d1d74f42aef464bb912b7d0380aa",
