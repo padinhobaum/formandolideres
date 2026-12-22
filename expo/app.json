@@ -7,11 +7,7 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "scheme": "pbeae6aeeb98b4430b735ac6f3144871e",
-    "platforms": [
-      "ios",
-      "android",
-      "web"
-    ],
+    "platforms": ["ios", "android", "web"],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -32,7 +28,10 @@
       "expo-secure-store"
     ],
     "android": {
-      "package": "app.formandolideres.x9t5qb"
+      "package": "app.formandolideres.x9t5qb",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png"
+      }
     }
   }
 }
