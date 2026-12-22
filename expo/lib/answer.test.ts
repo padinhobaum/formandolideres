@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 
-import { answer, UnexpectedAnswerError } from "./answer";
+import { answer, carriesData, UnexpectedAnswerError } from "./answer";
 
 test("data passes through unchanged", () => {
   const me = { fullName: "Marina Albuquerque" };
@@ -15,4 +15,10 @@ test("a web page in place of data is refused", () => {
 test("an empty answer is refused", () => {
   expect(() => answer(null)).toThrow(UnexpectedAnswerError);
   expect(() => answer(undefined)).toThrow(UnexpectedAnswerError);
+});
+
+test("only a JSON answer counts as data", () => {
+  expect(carriesData("application/json; charset=utf-8")).toBe(true);
+  expect(carriesData("text/html; charset=utf-8")).toBe(false);
+  expect(carriesData(null)).toBe(false);
 });

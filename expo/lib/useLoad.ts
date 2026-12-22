@@ -2,7 +2,7 @@ import { useFocusEffect } from "expo-router";
 import { useCallback, useRef, useState } from "react";
 
 import { answer, UnexpectedAnswerError } from "./answer";
-import { BackendUnavailableError } from "./lovable-api";
+import { ApiError, BackendUnavailableError } from "./lovable-api";
 import { isSampleData } from "./sample-data";
 
 /** "server": the website answered, but not with the data asked for. */
@@ -11,7 +11,7 @@ export type LoadError = "offline" | "unavailable" | "server";
 /** Names why a read failed, for the message the screen shows. */
 export function loadError(cause: unknown): LoadError {
   if (cause instanceof BackendUnavailableError) return "unavailable";
-  return cause instanceof UnexpectedAnswerError ? "server" : "offline";
+  return cause instanceof UnexpectedAnswerError || cause instanceof ApiError ? "server" : "offline";
 }
 
 /**

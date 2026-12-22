@@ -1,6 +1,8 @@
 // Gesture handler must load before navigation modules (Expo Router requirement).
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
+// Before any screen asks the website for data.
+import "../lib/api-guard";
 import { Ubuntu_400Regular, Ubuntu_500Medium, Ubuntu_700Bold, useFonts } from "@expo-google-fonts/ubuntu";
 import Constants from "expo-constants";
 import { Stack, ThemeProvider } from "expo-router";
