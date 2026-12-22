@@ -19,6 +19,7 @@ import { LovableSimulatorGuard } from "../components/lovable-simulator-guard";
 import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
+import { restoreAppearance } from "../lib/appearance";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
 import { navigationThemes, useAppColorScheme, useThemeColors } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
@@ -67,6 +68,11 @@ export default function RootLayout() {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
     if (Platform.OS !== "web") return;
     colorScheme.set(userInterfaceStyle === "automatic" ? "system" : userInterfaceStyle);
+  }, []);
+
+  useLayoutEffect(() => {
+    // Declared after the seed above, so the appearance picked in the profile wins over it.
+    void restoreAppearance();
   }, []);
 
   useLayoutEffect(() => {

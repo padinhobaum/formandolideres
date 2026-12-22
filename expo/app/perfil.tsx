@@ -10,17 +10,26 @@ import { Avatar } from "@/components/app/Avatar";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
 import { getMe, type GetMeOutput } from "@/lib/api.gen";
+import { type Appearance, setAppearance, useAppearance } from "@/lib/appearance";
 import { readable } from "@/lib/layout";
 import { openSitePage } from "@/lib/links";
 import { signOut, useSession } from "@/lib/supabase-auth";
 import { symbolProps } from "@/lib/symbols";
 import { space, useThemeColors } from "@/lib/theme";
+import { cn } from "@/lib/utils";
+
+const APPEARANCES: { value: Appearance; label: string }[] = [
+  { value: "system", label: "Automático" },
+  { value: "light", label: "Claro" },
+  { value: "dark", label: "Escuro" },
+];
 
 export default function ProfileScreen() {
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
   const router = useRouter();
   const toast = useToast();
+  const appearance = useAppearance();
   const { session, loading } = useSession();
   const [me, setMe] = useState<GetMeOutput | null>(null);
   const [leaving, setLeaving] = useState(false);
@@ -85,6 +94,37 @@ export default function ProfileScreen() {
           <Row icon="shield" label="Política de privacidade" onPress={() => void openPage("privacyUrl")} />
           <Divider />
           <Row icon="doc.text" label="Termos de uso" onPress={() => void openPage("termsUrl")} />
+        </View>
+
+        <View className="mt-group rounded-card bg-card p-inset">
+          <Text className="font-ubuntu-medium text-[17px] text-foreground">Aparência</Text>
+          <View accessibilityRole="radiogroup" className="mt-item flex-row gap-inline rounded-control bg-secondary p-inline">
+            {APPEARANCES.map((option) => {
+              const selected = option.value === appearance;
+              return (
+                <Pressable
+                  key={option.value}
+                  accessibilityRole="radio"
+                  aria-checked={selected}
+                  accessibilityLabel={option.label}
+                  onPress={() => setAppearance(option.value)}
+                  className={cn(
+                    "min-h-[44px] flex-1 items-center justify-center rounded-control px-inline active:opacity-70",
+                    selected && "bg-primary",
+                  )}
+                >
+                  <Text
+                    className={cn(
+                      "font-ubuntu-medium text-[15px]",
+                      selected ? "text-primary-foreground" : "text-foreground",
+                    )}
+                  >
+                    {option.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
         </View>
 
         <View className="mt-group overflow-hidden rounded-card bg-card">
