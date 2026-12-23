@@ -13,6 +13,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { ClimateResults } from "@/components/app/ClimateResults";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
 import {
@@ -103,6 +104,9 @@ function Climate() {
 
   const selectedMood = selected === null ? null : moodFor(selected);
 
+  // The coordination does not answer: it reads what every class answered.
+  if (climate?.blocked === "admin") return <ClimateResults />;
+
   const header = (
     <View>
       <View className="px-margin pt-inset" style={{ width: "100%", maxWidth: READABLE_WIDTH, alignSelf: "center" }}>
@@ -136,9 +140,7 @@ function Climate() {
               </View>
             ) : climate.blocked ? (
               <Text className="mt-item font-ubuntu text-[17px] leading-[24px] text-foreground">
-                {climate.blocked === "admin"
-                  ? "O Clima de Turma é respondido pelos Líderes de Sala. As respostas das turmas ficam no painel da coordenação."
-                  : "Sua sala ainda não está definida no perfil. Fale com a coordenação para responder ao Clima de Turma."}
+                Sua sala ainda não está definida no perfil. Fale com a coordenação para responder ao Clima de Turma.
               </Text>
             ) : (
               <View className="mt-item">
@@ -226,11 +228,9 @@ function Climate() {
               </View>
             )}
 
-            {climate.blocked === "admin" ? null : (
-              <Text className="mb-stack mt-group font-ubuntu-medium text-[17px] text-foreground">
-                Semanas anteriores
-              </Text>
-            )}
+            <Text className="mb-stack mt-group font-ubuntu-medium text-[17px] text-foreground">
+              Semanas anteriores
+            </Text>
           </>
         ) : loadError ? (
           <View className="gap-item">
@@ -261,7 +261,7 @@ function Climate() {
     </View>
   );
 
-  const history = climate && climate.blocked !== "admin" ? climate.history : [];
+  const history = climate ? climate.history : [];
 
   return (
     <KeyboardAvoidingView
@@ -276,7 +276,7 @@ function Climate() {
         ItemSeparatorComponent={Separator}
         ListHeaderComponent={header}
         ListEmptyComponent={
-          climate && climate.blocked !== "admin" ? (
+          climate ? (
             <View className="px-margin" style={{ width: "100%", maxWidth: READABLE_WIDTH, alignSelf: "center" }}>
               <Text className="font-ubuntu text-[15px] leading-[21px] text-muted-foreground">
                 Suas respostas de outras semanas aparecem aqui.

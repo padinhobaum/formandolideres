@@ -121,6 +121,7 @@ export default function RootLayout() {
                       <Stack.Screen name="(tabs)" />
                       <Stack.Screen name="entrar" options={{ animation: "none" }} />
                       <Stack.Screen name="clima" options={{ headerShown: true, title: "Clima de Turma" }} />
+                      <Stack.Screen name="clima-relatorio" options={{ headerShown: true, title: "Relatório" }} />
                       <Stack.Screen name="aviso/[id]" options={{ headerShown: true, title: "" }} />
                       <Stack.Screen name="forum" options={{ headerShown: true, title: "Fórum" }} />
                       <Stack.Screen name="topico/[id]" options={{ headerShown: true, title: "Tópico" }} />

@@ -39,3 +39,35 @@ export function initialsOf(name: string): string {
       .toUpperCase() || "FL"
   );
 }
+
+/** The Monday `weeks` weeks away from the Monday `weekStart` (YYYY-MM-DD). */
+export function shiftWeek(weekStart: string, weeks: number): string {
+  const day = new Date(`${weekStart}T00:00:00Z`);
+  if (Number.isNaN(day.getTime())) return weekStart;
+  day.setUTCDate(day.getUTCDate() + weeks * 7);
+  return day.toISOString().slice(0, 10);
+}
+
+/** A class's or the school's average, as people here write it: 4.25 reads "4,3". */
+export function averageLabel(average: number): string {
+  return average.toFixed(1).replace(".", ",");
+}
+
+/** The face that stands for an average, the same cut-offs as the website's report. */
+export function moodForAverage(average: number): Mood {
+  return moodFor(average >= 4.5 ? 5 : average >= 3.5 ? 4 : average >= 2.5 ? 3 : average >= 1.5 ? 2 : 1);
+}
+
+export type Trend = "up" | "down" | "flat";
+
+/** Which way an average moved against the week before; a tenth of a point either way counts as the same. */
+export function trendOf(delta: number): Trend {
+  return delta > 0.1 ? "up" : delta < -0.1 ? "down" : "flat";
+}
+
+/** "+0,5", "−1,2" or "0,0" for a change between two weeks. */
+export function deltaLabel(delta: number): string {
+  const size = averageLabel(Math.abs(delta));
+  if (size === "0,0") return size;
+  return `${delta > 0 ? "+" : "−"}${size}`;
+}

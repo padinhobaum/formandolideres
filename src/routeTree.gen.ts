@@ -36,6 +36,8 @@ import { Route as VideoaulasIdRouteImport } from './routes/videoaulas.$id'
 import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
 import { Route as ApiPublicBlocksRouteImport } from './routes/api/public/blocks'
 import { Route as ApiPublicClimateRouteImport } from './routes/api/public/climate'
+import { Route as ApiPublicClimateResultsRouteImport } from './routes/api/public/climate-results'
+import { Route as ApiPublicClimateSummaryRouteImport } from './routes/api/public/climate-summary'
 import { Route as ApiPublicForumRouteImport } from './routes/api/public/forum'
 import { Route as ApiPublicHomeRouteImport } from './routes/api/public/home'
 import { Route as ApiPublicLiderAiRouteImport } from './routes/api/public/lider-ai'
@@ -196,6 +198,16 @@ const ApiPublicBlocksRoute = ApiPublicBlocksRouteImport.update({
 const ApiPublicClimateRoute = ApiPublicClimateRouteImport.update({
   id: '/api/public/climate',
   path: '/api/public/climate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicClimateResultsRoute = ApiPublicClimateResultsRouteImport.update({
+  id: '/api/public/climate-results',
+  path: '/api/public/climate-results',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicClimateSummaryRoute = ApiPublicClimateSummaryRouteImport.update({
+  id: '/api/public/climate-summary',
+  path: '/api/public/climate-summary',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicForumRoute = ApiPublicForumRouteImport.update({
@@ -361,6 +373,8 @@ export interface FileRoutesByFullPath {
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/blocks': typeof ApiPublicBlocksRouteWithChildren
   '/api/public/climate': typeof ApiPublicClimateRoute
+  '/api/public/climate-results': typeof ApiPublicClimateResultsRoute
+  '/api/public/climate-summary': typeof ApiPublicClimateSummaryRoute
   '/api/public/forum': typeof ApiPublicForumRouteWithChildren
   '/api/public/home': typeof ApiPublicHomeRoute
   '/api/public/lider-ai': typeof ApiPublicLiderAiRoute
@@ -416,6 +430,8 @@ export interface FileRoutesByTo {
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/blocks': typeof ApiPublicBlocksRouteWithChildren
   '/api/public/climate': typeof ApiPublicClimateRoute
+  '/api/public/climate-results': typeof ApiPublicClimateResultsRoute
+  '/api/public/climate-summary': typeof ApiPublicClimateSummaryRoute
   '/api/public/forum': typeof ApiPublicForumRouteWithChildren
   '/api/public/home': typeof ApiPublicHomeRoute
   '/api/public/lider-ai': typeof ApiPublicLiderAiRoute
@@ -472,6 +488,8 @@ export interface FileRoutesById {
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/blocks': typeof ApiPublicBlocksRouteWithChildren
   '/api/public/climate': typeof ApiPublicClimateRoute
+  '/api/public/climate-results': typeof ApiPublicClimateResultsRoute
+  '/api/public/climate-summary': typeof ApiPublicClimateSummaryRoute
   '/api/public/forum': typeof ApiPublicForumRouteWithChildren
   '/api/public/home': typeof ApiPublicHomeRoute
   '/api/public/lider-ai': typeof ApiPublicLiderAiRoute
@@ -529,6 +547,8 @@ export interface FileRouteTypes {
     | '/api/public/account'
     | '/api/public/blocks'
     | '/api/public/climate'
+    | '/api/public/climate-results'
+    | '/api/public/climate-summary'
     | '/api/public/forum'
     | '/api/public/home'
     | '/api/public/lider-ai'
@@ -584,6 +604,8 @@ export interface FileRouteTypes {
     | '/api/public/account'
     | '/api/public/blocks'
     | '/api/public/climate'
+    | '/api/public/climate-results'
+    | '/api/public/climate-summary'
     | '/api/public/forum'
     | '/api/public/home'
     | '/api/public/lider-ai'
@@ -639,6 +661,8 @@ export interface FileRouteTypes {
     | '/api/public/account'
     | '/api/public/blocks'
     | '/api/public/climate'
+    | '/api/public/climate-results'
+    | '/api/public/climate-summary'
     | '/api/public/forum'
     | '/api/public/home'
     | '/api/public/lider-ai'
@@ -695,6 +719,8 @@ export interface RootRouteChildren {
   ApiPublicAccountRoute: typeof ApiPublicAccountRoute
   ApiPublicBlocksRoute: typeof ApiPublicBlocksRouteWithChildren
   ApiPublicClimateRoute: typeof ApiPublicClimateRoute
+  ApiPublicClimateResultsRoute: typeof ApiPublicClimateResultsRoute
+  ApiPublicClimateSummaryRoute: typeof ApiPublicClimateSummaryRoute
   ApiPublicForumRoute: typeof ApiPublicForumRouteWithChildren
   ApiPublicHomeRoute: typeof ApiPublicHomeRoute
   ApiPublicLiderAiRoute: typeof ApiPublicLiderAiRoute
@@ -902,6 +928,20 @@ declare module '@tanstack/react-router' {
       path: '/api/public/climate'
       fullPath: '/api/public/climate'
       preLoaderRoute: typeof ApiPublicClimateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/climate-results': {
+      id: '/api/public/climate-results'
+      path: '/api/public/climate-results'
+      fullPath: '/api/public/climate-results'
+      preLoaderRoute: typeof ApiPublicClimateResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/climate-summary': {
+      id: '/api/public/climate-summary'
+      path: '/api/public/climate-summary'
+      fullPath: '/api/public/climate-summary'
+      preLoaderRoute: typeof ApiPublicClimateSummaryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/forum': {
@@ -1215,6 +1255,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAccountRoute: ApiPublicAccountRoute,
   ApiPublicBlocksRoute: ApiPublicBlocksRouteWithChildren,
   ApiPublicClimateRoute: ApiPublicClimateRoute,
+  ApiPublicClimateResultsRoute: ApiPublicClimateResultsRoute,
+  ApiPublicClimateSummaryRoute: ApiPublicClimateSummaryRoute,
   ApiPublicForumRoute: ApiPublicForumRouteWithChildren,
   ApiPublicHomeRoute: ApiPublicHomeRoute,
   ApiPublicLiderAiRoute: ApiPublicLiderAiRoute,

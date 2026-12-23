@@ -801,6 +801,193 @@
       }
     },
     {
+      "name": "getClimateResults",
+      "method": "GET",
+      "path": "/api/public/climate-results",
+      "file": "src/routes/api/public/climate-results.ts",
+      "summary": "One week of Clima de Turma answers from every class, for the coordination.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "weekStart": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "weekStart": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "currentWeekStart": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "average": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "previousAverage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "distribution": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "score",
+                "count"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "alerts": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "insights": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "classes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "average": {
+                  "type": "number"
+                },
+                "delta": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "responses": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                      },
+                      "author": {
+                        "type": "string"
+                      },
+                      "moodScore": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 5
+                      },
+                      "comment": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "createdAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "author",
+                      "moodScore",
+                      "comment",
+                      "createdAt"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "name",
+                "count",
+                "average",
+                "delta",
+                "responses"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "weekStart",
+          "currentWeekStart",
+          "total",
+          "average",
+          "previousAverage",
+          "distribution",
+          "alerts",
+          "insights",
+          "classes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "getForumTopic",
       "method": "GET",
       "path": "/api/public/forum/$id",
@@ -2612,6 +2799,75 @@
       }
     },
     {
+      "name": "summarizeClimate",
+      "method": "POST",
+      "path": "/api/public/climate-summary",
+      "file": "src/routes/api/public/climate-summary.ts",
+      "summary": "Writes a summary of the comments leaders left in one week of Clima de Turma, for the coordination.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "weekStart": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "summary": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "resumo": {
+                    "type": "string"
+                  },
+                  "temas": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "pontosAtencao": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "acoes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "resumo",
+                  "temas",
+                  "pontosAtencao",
+                  "acoes"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "toggleReplyLike",
       "method": "POST",
       "path": "/api/public/forum-replies/$id/like",
@@ -2764,8 +3020,11 @@
     "src/lib/account-deletion.server.ts": "sha256:48ede28150d37c29f865073508fd8d581fef81ef8573870e2075ef2c9c40c8bf",
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
-    "src/lib/api-schemas/climate.ts": "sha256:d8ac7c91812ed2247450928ce8e6facdcdf737692ed86e761fe07291ca676c89",
+    "src/lib/api-schemas/climate.ts": "sha256:f71badbc73395ccf139071279874b5a0bb20ac42757d0343bd8b2162ccdb5ec8",
     "src/lib/api-schemas/portal.ts": "sha256:736f23503dca6603ac52d1c155513a48e8117e461ee84db8a97477610e44b4b2",
+    "src/lib/climate-report.ts": "sha256:8e4fd475ca6c6e205aa817ddb06f1e17ad967eb3f1153be94804f1ff3cba8c81",
+    "src/lib/climate-results.server.ts": "sha256:c8f4fdf274070c925d58f6fc1bf938089314cc4c0b7119cce856f226bb571b10",
+    "src/lib/climate-summary.server.ts": "sha256:c7024e9cbeb86513716382d515a45419affce21de35685bb66bb71a6e254af3f",
     "src/lib/climate-week.ts": "sha256:9163919034499f38d05b7afa45f8abe8c124f4d57b107ab76a488de6c5bd7a63",
     "src/lib/lider-ai-prompt.ts": "sha256:5e45f7ca2a2b7e917f7d0ce13fa05cdfa3e4f603693b09c6d7e6a04df3eb9048",
     "src/lib/portal.server.ts": "sha256:88df94ec7bc5746349c138ad7e0ceb2c5858e423f3e0f6f2371e0f1823f19f11",
@@ -2776,6 +3035,8 @@
     "src/routes/api/public/account.ts": "sha256:772a2fe89dec4104fc909b713199c1610ac901858e40d72a86eea320c5a47631",
     "src/routes/api/public/blocks.$userId.ts": "sha256:b91ab94909b6fc8817196dd46349b57e55e7b6757a5561ec3695e0061f6de442",
     "src/routes/api/public/blocks.ts": "sha256:25938822324a9ad3d569c0ced4e60f4657fc315e38ffc560dc96e3c30af054ba",
+    "src/routes/api/public/climate-results.ts": "sha256:65b842773a2206c6e841ce6a01fabc0dd501161d462695af5dc162b1dca4df53",
+    "src/routes/api/public/climate-summary.ts": "sha256:ead4d57082063ce82f8542dab75466d97bb012705c69751da7c66e39b2992f0b",
     "src/routes/api/public/climate.ts": "sha256:cbd48e712b25244fbdf2016140a46a824967ae6254b4408e337392108639b61f",
     "src/routes/api/public/forum-replies.$id.like.ts": "sha256:6a0784baaaa0b5af993d7919d407a26eb24c388f80885d7b15f554a2aba03f03",
     "src/routes/api/public/forum-replies.$id.ts": "sha256:3239769064b4830c2d0af394477c143cd24883b5aeb4fa01537b38c8dc706c42",

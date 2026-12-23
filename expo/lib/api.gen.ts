@@ -216,6 +216,40 @@ export function getClimate(): Promise<GetClimateOutput> {
   return api.get<GetClimateOutput>(`/api/public/climate`).then((data) => _knownEnums(data, {"props":{"blocked":{"anyOf":{"string":{"enum":["admin","no_class"]}}}}}) as GetClimateOutput);
 }
 
+export interface GetClimateResultsInput {
+  weekStart?: string;
+}
+export interface GetClimateResultsOutput {
+  weekStart: string;
+  currentWeekStart: string;
+  total: number;
+  average: number | null;
+  previousAverage: number | null;
+  distribution: {
+    score: number;
+    count: number;
+  }[];
+  alerts: number;
+  insights: string[];
+  classes: {
+    name: string;
+    count: number;
+    average: number;
+    delta: number | null;
+    responses: {
+      id: string;
+      author: string;
+      moodScore: number;
+      comment: string | null;
+      createdAt: string;
+    }[];
+  }[];
+}
+/** One week of Clima de Turma answers from every class, for the coordination. */
+export function getClimateResults(input: GetClimateResultsInput = {}): Promise<GetClimateResultsOutput> {
+  return api.get<GetClimateResultsOutput>(`/api/public/climate-results` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
 export interface GetForumTopicInput {
   id: string;
 }
@@ -575,6 +609,22 @@ export interface SubmitClimateOutput {
 }
 export function submitClimate(input: SubmitClimateInput): Promise<SubmitClimateOutput> {
   return api.post<SubmitClimateOutput>(`/api/public/climate`, input);
+}
+
+export interface SummarizeClimateInput {
+  weekStart?: string;
+}
+export interface SummarizeClimateOutput {
+  summary: {
+    resumo: string;
+    temas: string[];
+    pontosAtencao: string[];
+    acoes: string[];
+  } | null;
+}
+/** Writes a summary of the comments leaders left in one week of Clima de Turma, for the coordination. */
+export function summarizeClimate(input: SummarizeClimateInput = {}): Promise<SummarizeClimateOutput> {
+  return api.post<SummarizeClimateOutput>(`/api/public/climate-summary`, input);
 }
 
 export interface ToggleReplyLikeInput {
