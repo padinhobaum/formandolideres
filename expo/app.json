@@ -28,7 +28,7 @@
       "expo-secure-store"
     ],
     "android": {
-      "package": "org.formandolideres.app",
+      "package": "app.formandolideres.x9t5qb",
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon.png"
       },
