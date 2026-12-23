@@ -50,6 +50,13 @@
       "when": 1798055377351,
       "tag": "0006_push_dispatches_ring_site",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798056294126,
+      "tag": "0007_tighten_member_only_reads",
+      "breakpoints": true
     }
   ]
 }
