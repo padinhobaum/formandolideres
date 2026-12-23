@@ -8,6 +8,7 @@ import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
 import { ApiError, deleteAccount } from "@/lib/api.gen";
 import { readable } from "@/lib/layout";
+import { forgetPushDevice } from "@/lib/push";
 import { signOut } from "@/lib/supabase-auth";
 import { space, useThemeColors } from "@/lib/theme";
 
@@ -33,6 +34,7 @@ export default function DeleteAccountScreen() {
     setFailure(null);
     try {
       await deleteAccount({ confirm: "EXCLUIR" });
+      await forgetPushDevice().catch(() => undefined);
       await signOut().catch(() => undefined);
       toast.show({ message: "Sua conta foi excluída." });
       router.replace("/entrar");

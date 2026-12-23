@@ -8,3 +8,4 @@
 - The phone app lives in `expo/` and shares the web app's accounts and data; it reads and writes only through zod-declared operations under `src/routes/api/public/` (generated client `expo/lib/api.gen.ts`), so installed builds keep working when tables change.
 - New AI calls go through `@lovable.dev/ai-gateway` on the server (types in `src/generated/ai-gateway`); the LíderAI prompt and model live in `src/lib/lider-ai-prompt.ts` so the site and the phone app answer alike.
 - Closing an account anonymizes and bans it (`src/lib/account-deletion.server.ts`) instead of deleting the auth user: deleting would cascade away history the coordination keeps.
+- Phone notifications are queued as rows of `push_dispatches` (database triggers for publications, a server function for the coordination) and sent by `src/routes/api/public/push-send.ts` in steps: the Worker caps outside calls per request, and new Edge Functions cannot be created here.

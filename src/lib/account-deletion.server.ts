@@ -39,6 +39,7 @@ export async function closeAccount(userId: string): Promise<void> {
 
   // Rows that only serve the person while they use the platform.
   check("push_subscriptions", (await admin.from("push_subscriptions").delete().eq("user_id", userId)).error);
+  check("push_devices", (await admin.from("push_devices").delete().eq("user_id", userId)).error);
   check("user_presence", (await admin.from("user_presence").delete().eq("user_id", userId)).error);
   check("notification_last_read", (await admin.from("notification_last_read").delete().eq("user_id", userId)).error);
   check("ai_messages", (await admin.from("ai_messages").delete().eq("user_id", userId)).error);

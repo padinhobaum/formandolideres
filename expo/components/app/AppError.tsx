@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Pressable, View } from "react-native";
 
 import { Text } from "@/components/ui/Text";
+import { forgetPushDevice } from "@/lib/push";
 import { signOut } from "@/lib/supabase-auth";
 
 /**
@@ -15,6 +16,7 @@ export function AppError({ retry }: ErrorBoundaryProps) {
   async function leave() {
     if (leaving) return;
     setLeaving(true);
+    await forgetPushDevice().catch(() => undefined);
     await signOut().catch(() => undefined);
     await retry();
   }

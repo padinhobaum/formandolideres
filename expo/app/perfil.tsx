@@ -3,7 +3,7 @@ import { Image } from "expo-image";
 import { Redirect, useRouter } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { useEffect, useState } from "react";
-import { Pressable, ScrollView, View } from "react-native";
+import { Platform, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Avatar } from "@/components/app/Avatar";
@@ -14,6 +14,8 @@ import { getMe, type GetMeOutput } from "@/lib/api.gen";
 import { type Appearance, setAppearance, useAppearance } from "@/lib/appearance";
 import { readable } from "@/lib/layout";
 import { openSitePage } from "@/lib/links";
+import { useNotificationPermission } from "@/lib/os/notifications";
+import { forgetPushDevice, usePushStatus } from "@/lib/push";
 import { signOut, useSession } from "@/lib/supabase-auth";
 import { symbolProps } from "@/lib/symbols";
 import { space, useThemeColors } from "@/lib/theme";
@@ -59,6 +61,7 @@ export default function ProfileScreen() {
   async function leave() {
     if (leaving) return;
     setLeaving(true);
+    await forgetPushDevice().catch(() => undefined);
     await signOut().catch(() => undefined);
     router.replace("/entrar");
   }
@@ -96,6 +99,8 @@ export default function ProfileScreen() {
           <Divider />
           <Row icon="doc.text" label="Termos de uso" onPress={() => void openPage("termsUrl")} />
         </View>
+
+        <NotificationsCard />
 
         <View className="mt-group rounded-card bg-card p-inset">
           <Text className="font-ubuntu-medium text-[17px] text-foreground">Aparência</Text>
@@ -166,6 +171,59 @@ export default function ProfileScreen() {
         </View>
       </View>
     </ScrollView>
+  );
+}
+
+/** Notifications: turn them on here, or see why they are off. */
+function NotificationsCard() {
+  const colors = useThemeColors();
+  const permission = useNotificationPermission();
+  const push = usePushStatus();
+  const web = Platform.OS === "web";
+
+  const view = web
+    ? { detail: "Disponíveis no aplicativo instalado no celular.", action: null }
+    : permission.state === "denied"
+      ? { detail: "Desativadas. Ative nos ajustes do celular para receber avisos, aulas e lembretes.", action: "Abrir ajustes" }
+      : permission.allowed
+        ? push === "unavailable"
+          ? { detail: "Lembretes do Clima de Turma ativos. Os demais avisos chegam após atualizar o aplicativo.", action: "Abrir ajustes" }
+          : { detail: "Ativadas: avisos, artigos, videoaulas, transmissões, Fórum e Clima de Turma.", action: "Abrir ajustes" }
+        : { detail: "Receba avisos, artigos, videoaulas, transmissões, tópicos do Fórum e o lembrete do Clima de Turma.", action: "Ativar" };
+
+  function act() {
+    if (permission.state === "denied" || permission.allowed) void permission.openSettings();
+    else void permission.ask();
+  }
+
+  return (
+    <View className="mt-group rounded-card bg-card p-inset">
+      <View className="flex-row items-center gap-item">
+        <SymbolView {...symbolProps(permission.allowed ? "bell.badge" : "bell")} size={22} tintColor={colors.primary} />
+        <Text className="flex-1 font-ubuntu-medium text-[17px] text-foreground">Notificações</Text>
+      </View>
+      <Text className="mt-stack font-ubuntu text-[15px] leading-[21px] text-muted-foreground">{view.detail}</Text>
+      {view.action ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`${view.action} notificações`}
+          onPress={act}
+          className={cn(
+            "mt-item min-h-[44px] items-center justify-center rounded-control px-inset active:opacity-70",
+            permission.allowed || permission.state === "denied" ? "bg-secondary" : "bg-primary",
+          )}
+        >
+          <Text
+            className={cn(
+              "font-ubuntu-medium text-[15px]",
+              permission.allowed || permission.state === "denied" ? "text-foreground" : "text-primary-foreground",
+            )}
+          >
+            {view.action}
+          </Text>
+        </Pressable>
+      ) : null}
+    </View>
   );
 }
 

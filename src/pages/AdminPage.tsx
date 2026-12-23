@@ -13,19 +13,20 @@ import { toast } from "sonner";
 import {
   Trash2, Plus, ExternalLink, Image as ImageIcon, Pencil, Eye, EyeOff, ChevronDown, ChevronUp, Pin, Video, Radio,
   Megaphone, LayoutDashboard, Users, Link2, Tag, KeyRound, MonitorPlay, ImageIcon as BannerIcon,
-  FileText, Search, ToggleLeft, ToggleRight, Info, CalendarDays, ClipboardList, CheckCircle, Trophy,
+  FileText, Search, ToggleLeft, ToggleRight, Info, CalendarDays, ClipboardList, CheckCircle, Trophy, BellRing,
 } from "lucide-react";
 import RichTextEditor from "@/components/RichTextEditor";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { sendPushNotification } from "@/lib/sendPushNotification";
 import AdminSurveys from "@/components/AdminSurveys";
 import AdminVideoLessons from "@/components/admin/AdminVideoLessons";
+import AdminAppNotifications from "@/components/admin/AdminAppNotifications";
 
 import AdminEdital from "@/components/AdminEdital";
 import AdminClassClimate from "@/components/AdminClassClimate";
 import AdminLeaderRanking from "@/components/AdminLeaderRanking";
 
-type Tab = "notices" | "banners" | "lives" | "materials" | "videos" | "forum-categories" | "links" | "users" | "password" | "events" | "surveys" | "edital" | "climate" | "ranking";
+type Tab = "notices" | "banners" | "lives" | "materials" | "videos" | "forum-categories" | "links" | "users" | "password" | "events" | "surveys" | "edital" | "climate" | "ranking" | "app-notifications";
 
 interface CtaButton {
   text: string;
@@ -38,6 +39,7 @@ const tabGroups = [
     label: "Conteúdo",
     tabs: [
       { key: "notices" as Tab, label: "Publicações", icon: Megaphone, desc: "Publicar avisos e artigos" },
+      { key: "app-notifications" as Tab, label: "Notificações do app", icon: BellRing, desc: "Enviar notificações para o aplicativo" },
       { key: "banners" as Tab, label: "Banners", icon: BannerIcon, desc: "Banners da página inicial" },
       { key: "lives" as Tab, label: "Ao Vivo", icon: Radio, desc: "Transmissões ao vivo" },
       { key: "events" as Tab, label: "Eventos", icon: CalendarDays, desc: "Calendário de eventos" },
@@ -149,6 +151,7 @@ export default function AdminPage() {
             )}
 
             {tab === "notices" && <AdminNotices />}
+            {tab === "app-notifications" && <AdminAppNotifications />}
             {tab === "banners" && <AdminBanners />}
             {tab === "lives" && <AdminLives />}
             {tab === "materials" && <AdminMaterials />}

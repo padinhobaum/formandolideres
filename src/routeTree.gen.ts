@@ -44,6 +44,8 @@ import { Route as ApiPublicLiveRouteImport } from './routes/api/public/live'
 import { Route as ApiPublicMaterialsRouteImport } from './routes/api/public/materials'
 import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
 import { Route as ApiPublicNoticesRouteImport } from './routes/api/public/notices'
+import { Route as ApiPublicPushDevicesRouteImport } from './routes/api/public/push-devices'
+import { Route as ApiPublicPushSendRouteImport } from './routes/api/public/push-send'
 import { Route as ApiPublicReportsRouteImport } from './routes/api/public/reports'
 import { Route as ApiPublicResultsRouteImport } from './routes/api/public/results'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
@@ -236,6 +238,16 @@ const ApiPublicNoticesRoute = ApiPublicNoticesRouteImport.update({
   path: '/api/public/notices',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPushDevicesRoute = ApiPublicPushDevicesRouteImport.update({
+  id: '/api/public/push-devices',
+  path: '/api/public/push-devices',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPushSendRoute = ApiPublicPushSendRouteImport.update({
+  id: '/api/public/push-send',
+  path: '/api/public/push-send',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicReportsRoute = ApiPublicReportsRouteImport.update({
   id: '/api/public/reports',
   path: '/api/public/reports',
@@ -357,6 +369,8 @@ export interface FileRoutesByFullPath {
   '/api/public/materials': typeof ApiPublicMaterialsRoute
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/notices': typeof ApiPublicNoticesRouteWithChildren
+  '/api/public/push-devices': typeof ApiPublicPushDevicesRoute
+  '/api/public/push-send': typeof ApiPublicPushSendRoute
   '/api/public/reports': typeof ApiPublicReportsRouteWithChildren
   '/api/public/results': typeof ApiPublicResultsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
@@ -410,6 +424,8 @@ export interface FileRoutesByTo {
   '/api/public/materials': typeof ApiPublicMaterialsRoute
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/notices': typeof ApiPublicNoticesRouteWithChildren
+  '/api/public/push-devices': typeof ApiPublicPushDevicesRoute
+  '/api/public/push-send': typeof ApiPublicPushSendRoute
   '/api/public/reports': typeof ApiPublicReportsRouteWithChildren
   '/api/public/results': typeof ApiPublicResultsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
@@ -464,6 +480,8 @@ export interface FileRoutesById {
   '/api/public/materials': typeof ApiPublicMaterialsRoute
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/notices': typeof ApiPublicNoticesRouteWithChildren
+  '/api/public/push-devices': typeof ApiPublicPushDevicesRoute
+  '/api/public/push-send': typeof ApiPublicPushSendRoute
   '/api/public/reports': typeof ApiPublicReportsRouteWithChildren
   '/api/public/results': typeof ApiPublicResultsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
@@ -519,6 +537,8 @@ export interface FileRouteTypes {
     | '/api/public/materials'
     | '/api/public/me'
     | '/api/public/notices'
+    | '/api/public/push-devices'
+    | '/api/public/push-send'
     | '/api/public/reports'
     | '/api/public/results'
     | '/api/public/version'
@@ -572,6 +592,8 @@ export interface FileRouteTypes {
     | '/api/public/materials'
     | '/api/public/me'
     | '/api/public/notices'
+    | '/api/public/push-devices'
+    | '/api/public/push-send'
     | '/api/public/reports'
     | '/api/public/results'
     | '/api/public/version'
@@ -625,6 +647,8 @@ export interface FileRouteTypes {
     | '/api/public/materials'
     | '/api/public/me'
     | '/api/public/notices'
+    | '/api/public/push-devices'
+    | '/api/public/push-send'
     | '/api/public/reports'
     | '/api/public/results'
     | '/api/public/version'
@@ -679,6 +703,8 @@ export interface RootRouteChildren {
   ApiPublicMaterialsRoute: typeof ApiPublicMaterialsRoute
   ApiPublicMeRoute: typeof ApiPublicMeRoute
   ApiPublicNoticesRoute: typeof ApiPublicNoticesRouteWithChildren
+  ApiPublicPushDevicesRoute: typeof ApiPublicPushDevicesRoute
+  ApiPublicPushSendRoute: typeof ApiPublicPushSendRoute
   ApiPublicReportsRoute: typeof ApiPublicReportsRouteWithChildren
   ApiPublicResultsRoute: typeof ApiPublicResultsRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
@@ -934,6 +960,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicNoticesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/push-devices': {
+      id: '/api/public/push-devices'
+      path: '/api/public/push-devices'
+      fullPath: '/api/public/push-devices'
+      preLoaderRoute: typeof ApiPublicPushDevicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/push-send': {
+      id: '/api/public/push-send'
+      path: '/api/public/push-send'
+      fullPath: '/api/public/push-send'
+      preLoaderRoute: typeof ApiPublicPushSendRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/reports': {
       id: '/api/public/reports'
       path: '/api/public/reports'
@@ -1183,6 +1223,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicMaterialsRoute: ApiPublicMaterialsRoute,
   ApiPublicMeRoute: ApiPublicMeRoute,
   ApiPublicNoticesRoute: ApiPublicNoticesRouteWithChildren,
+  ApiPublicPushDevicesRoute: ApiPublicPushDevicesRoute,
+  ApiPublicPushSendRoute: ApiPublicPushSendRoute,
   ApiPublicReportsRoute: ApiPublicReportsRouteWithChildren,
   ApiPublicResultsRoute: ApiPublicResultsRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,

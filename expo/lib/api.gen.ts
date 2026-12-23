@@ -512,6 +512,18 @@ export function listVideoPlaylists(): Promise<ListVideoPlaylistsOutput> {
   return api.get<ListVideoPlaylistsOutput>(`/api/public/videos`);
 }
 
+export interface RegisterPushDeviceInput {
+  token: string;
+  platform: "ios" | "android";
+}
+export interface RegisterPushDeviceOutput {
+  ok: true | "__unknown__";
+}
+/** Saves this phone's notification address under the caller's account. */
+export function registerPushDevice(input: RegisterPushDeviceInput): Promise<RegisterPushDeviceOutput> {
+  return api.post<RegisterPushDeviceOutput>(`/api/public/push-devices`, input).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as RegisterPushDeviceOutput);
+}
+
 export interface RelayNoticeInput {
   id: string;
 }
@@ -585,6 +597,17 @@ export interface UnblockUserOutput {
 export function unblockUser(input: UnblockUserInput): Promise<UnblockUserOutput> {
   const { userId, ...rest } = input;
   return api.delete<UnblockUserOutput>(`/api/public/blocks/${encodeURIComponent(String(userId))}` + "?input=" + encodeURIComponent(JSON.stringify(rest))).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as UnblockUserOutput);
+}
+
+export interface UnregisterPushDeviceInput {
+  token: string;
+}
+export interface UnregisterPushDeviceOutput {
+  ok: true | "__unknown__";
+}
+/** Stops notifications to this phone for the caller's account, as on sign-out. */
+export function unregisterPushDevice(input: UnregisterPushDeviceInput): Promise<UnregisterPushDeviceOutput> {
+  return api.delete<UnregisterPushDeviceOutput>(`/api/public/push-devices` + "?input=" + encodeURIComponent(JSON.stringify(input))).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as UnregisterPushDeviceOutput);
 }
 
 export interface VoteForumPollInput {

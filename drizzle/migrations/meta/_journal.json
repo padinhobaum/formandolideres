@@ -36,6 +36,20 @@
       "when": 1797959672215,
       "tag": "0004_push_devices",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798055250144,
+      "tag": "0005_push_dispatches_and_triggers",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798055377351,
+      "tag": "0006_push_dispatches_ring_site",
+      "breakpoints": true
     }
   ]
 }

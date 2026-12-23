@@ -1310,6 +1310,73 @@ export type Database = {
         }
         Relationships: []
       }
+      push_dispatches: {
+        Row: {
+          audience: string
+          body: string
+          created_at: string
+          created_by: string | null
+          cursor: string | null
+          dedupe_key: string | null
+          devices_failed: number
+          devices_sent: number
+          exclude_user_id: string | null
+          id: string
+          kind: string
+          path: string | null
+          ref_id: string | null
+          result: Json | null
+          ring_token: string
+          sent_at: string | null
+          status: string
+          target_user_ids: string[] | null
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          audience?: string
+          body: string
+          created_at?: string
+          created_by?: string | null
+          cursor?: string | null
+          dedupe_key?: string | null
+          devices_failed?: number
+          devices_sent?: number
+          exclude_user_id?: string | null
+          id?: string
+          kind: string
+          path?: string | null
+          ref_id?: string | null
+          result?: Json | null
+          ring_token?: string
+          sent_at?: string | null
+          status?: string
+          target_user_ids?: string[] | null
+          title: string
+        }
+        Update: {
+          audience?: string
+          body?: string
+          created_at?: string
+          created_by?: string | null
+          cursor?: string | null
+          dedupe_key?: string | null
+          devices_failed?: number
+          devices_sent?: number
+          exclude_user_id?: string | null
+          id?: string
+          kind?: string
+          path?: string | null
+          ref_id?: string | null
+          result?: Json | null
+          ring_token?: string
+          sent_at?: string | null
+          status?: string
+          target_user_ids?: string[] | null
+          title?: string
+        }
+        Relationships: []
+      }
       push_subscriptions: {
         Row: {
           auth: string

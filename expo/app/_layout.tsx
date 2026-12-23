@@ -13,6 +13,7 @@ import { Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { LaunchLogo } from "../components/app/LaunchLogo";
+import { PushBridge } from "../components/app/PushBridge";
 import { LovableApiGate } from "../components/lovable-api-gate";
 import { LovablePreviewErrorReporter } from "../components/lovable-preview-error-reporter";
 import { isEmbeddedWeb, LovablePreviewSafeArea } from "../components/lovable-preview-safe-area";
@@ -102,6 +103,7 @@ export default function RootLayout() {
                 <LovablePreviewTextSelection />
                 <ReduceMotionSync />
                 <OSBridge />
+                <PushBridge />
                 <StatusBar style="auto" />
                 <LovableApiGate>
                   <ExpandHost>
