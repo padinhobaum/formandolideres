@@ -31,7 +31,8 @@
       "package": "app.formandolideres.x9t5qb",
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon.png"
-      }
+      },
+      "versionCode": 2
     }
   }
 }
