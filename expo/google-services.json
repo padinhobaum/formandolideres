@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "312677160278",
+    "project_id": "formando-lideres-def39",
+    "storage_bucket": "formando-lideres-def39.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:312677160278:android:a64364ae7b53573902f2f7",
+        "android_client_info": {
+          "package_name": "app.formandolideres.x9t5qb"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDfF0LJQt8qfWS4Tpdug2ugK-YuYTBEatw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

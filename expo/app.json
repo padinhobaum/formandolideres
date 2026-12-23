@@ -37,7 +37,8 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon.png"
       },
-      "versionCode": 4
+      "versionCode": 4,
+      "googleServicesFile": "./google-services.json"
     }
   }
 }

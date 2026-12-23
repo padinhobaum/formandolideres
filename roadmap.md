@@ -10,7 +10,7 @@
 - [ ] Painel administrativo no aplicativo (usuários, avisos, pesquisas, certificados, clima das turmas, ranking) — próxima etapa
 - [ ] Propostas (edital), sino de notificações, ranking de líderes, comentários das videoaulas, fotos e enquetes novas no Fórum, banners em vídeo — próxima etapa
 - [x] Notificações no aplicativo (iPhone e Android): avisos, artigos, videoaulas, ao vivo, Fórum, lembrete semanal do Clima e envio manual pelo Painel do Administrador
-- [ ] Colocar o arquivo google-services.json do Firebase no aplicativo Android (o envio pelo chat não chegou ao projeto)
+- [x] Arquivo google-services.json do Firebase colocado no aplicativo Android
 - [ ] Gerar nova versão para TestFlight e Google Play para as notificações chegarem aos celulares
 - [x] Exclusão de conta dentro do aplicativo — exigida pela App Store; o histórico fica sem identificação (decidido)
 - [ ] Conferir em um iPhone/Android de verdade antes de enviar às lojas
