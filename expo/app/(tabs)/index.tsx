@@ -21,6 +21,7 @@ import Animated, {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Avatar } from "@/components/app/Avatar";
+import { Lider, type LiderEstado } from "@/components/app/Lider";
 import { BannerCarousel } from "@/components/app/BannerCarousel";
 import { TabScene } from "@/components/app/TabScene";
 import { NoticeRow, RowDivider } from "@/components/app/NoticeRow";
@@ -270,13 +271,9 @@ export default function HomeScreen() {
                   <Pressable
                     accessibilityRole="button"
                     onPress={() => router.push("/lider-ai")}
-                    className="mt-group min-h-[56px] flex-row items-center gap-item rounded-card bg-primary/15 px-inset py-item active:opacity-70"
+                    className="mt-group min-h-[72px] flex-row items-center gap-item rounded-card bg-primary/15 px-inset py-item active:opacity-70"
                   >
-                    <SymbolView
-                      {...symbolProps("sparkles")}
-                      size={24}
-                      tintColor={colors.primary}
-                    />
+                    <LiderEmCena />
                     <View className="flex-1">
                       <Text className="font-ubuntu-medium text-[17px] text-primary">
                         Pergunte à LíderAI
@@ -436,4 +433,23 @@ export default function HomeScreen() {
       </View>
     </TabScene>
   );
+}
+
+// The mascot on the LíderAI button never stands still: it goes through its moods in a loop.
+const CENA: { estado: LiderEstado; ms: number }[] = [
+  { estado: "parado", ms: 4200 },
+  { estado: "ouvindo", ms: 1800 },
+  { estado: "pensando", ms: 2600 },
+  { estado: "respondendo", ms: 2400 },
+  { estado: "comemorando", ms: 1600 },
+];
+
+function LiderEmCena() {
+  const [passo, setPasso] = useState(0);
+  const atual = CENA[passo % CENA.length]!;
+  useEffect(() => {
+    const timer = setTimeout(() => setPasso((p) => (p + 1) % CENA.length), atual.ms);
+    return () => clearTimeout(timer);
+  }, [atual]);
+  return <Lider estado={atual.estado} tamanho={56} />;
 }

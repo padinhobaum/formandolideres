@@ -263,3 +263,33 @@
   .md\\:pl-72 { padding-left: 0 !important; }
   .pb-24 { padding-bottom: 0 !important; }
 }
+
+/* Líder mascot (src/components/lider-ai/Lider.tsx): one motion set per data-estado */
+.lider { overflow: visible; }
+.lider-p { transform-box: fill-box; transform-origin: center; }
+.lider-corpo { transform-origin: 540px 1000px; transition: transform 0.22s ease-in-out; animation: lider-respira 3s ease-in-out infinite; }
+.lider-olhos, .lider-laco { transition: transform 0.22s ease-in-out; }
+.lider-olho { transition: transform 0.22s ease-in-out; animation: lider-pisca 4s infinite; }
+.lider-pontos { opacity: 0; transition: opacity 0.22s ease-in-out; }
+.lider[data-estado="ouvindo"] .lider-corpo { animation: none; transform: rotate(-8deg); }
+.lider[data-estado="ouvindo"] .lider-olho { animation: none; transform: scale(1.1); }
+.lider[data-estado="pensando"] .lider-olhos { transform: translate(45px, -75px); }
+.lider[data-estado="pensando"] .lider-pontos { opacity: 1; }
+.lider[data-estado="pensando"] .lider-pontos circle { animation: lider-pulo 1s infinite; }
+.lider[data-estado="pensando"] .lider-pontos circle:nth-child(2) { animation-delay: 0.15s; }
+.lider[data-estado="pensando"] .lider-pontos circle:nth-child(3) { animation-delay: 0.3s; }
+.lider[data-estado="respondendo"] .lider-olhos { animation: lider-fala 0.5s ease-in-out infinite alternate; }
+.lider[data-estado="respondendo"] .lider-laco { animation: lider-laco 0.35s ease-in-out infinite alternate; }
+.lider[data-estado="comemorando"] .lider-corpo { animation: lider-salto 0.8s ease-in-out infinite; }
+.lider[data-estado="comemorando"] .lider-olho { animation: none; transform: scaleY(0.3); }
+.lider[data-estado="comemorando"] .lider-laco { animation: lider-gira 0.8s ease-in-out infinite; }
+@keyframes lider-respira { 50% { transform: scale(1.025, 0.97); } }
+@keyframes lider-pisca { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } }
+@keyframes lider-pulo { 50% { transform: translateY(-30px); } }
+@keyframes lider-fala { to { transform: translateY(-18px); } }
+@keyframes lider-laco { to { transform: scale(1.08, 0.9); } }
+@keyframes lider-salto { 40% { transform: translateY(-90px) scale(0.96, 1.05); } 80% { transform: scale(1.07, 0.92); } }
+@keyframes lider-gira { 40% { transform: rotate(14deg); } 70% { transform: rotate(-14deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .lider * { animation: none !important; transition: none !important; }
+}

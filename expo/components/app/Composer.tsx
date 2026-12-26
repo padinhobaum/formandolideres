@@ -18,6 +18,7 @@ export function Composer({
   replyingTo,
   onCancelReply,
   onSend,
+  onTyping,
 }: {
   placeholder: string;
   limit: number;
@@ -25,6 +26,8 @@ export function Composer({
   onCancelReply?: () => void;
   /** Resolves when the text was sent; throws to keep it in the field. */
   onSend: (text: string) => Promise<void>;
+  /** Told whether the field holds text, each time that changes. */
+  onTyping?: (typing: boolean) => void;
 }) {
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
@@ -40,6 +43,7 @@ export function Composer({
     try {
       await onSend(text.trim());
       setText("");
+      onTyping?.(false);
     } catch {
       setFailed(true);
     } finally {
@@ -74,7 +78,10 @@ export function Composer({
           <TextInput
             accessibilityLabel={placeholder}
             value={text}
-            onChangeText={(next) => setText(next.slice(0, limit))}
+            onChangeText={(next) => {
+              setText(next.slice(0, limit));
+              onTyping?.(next.trim().length > 0);
+            }}
             maxLength={limit}
             multiline
             placeholder={placeholder}

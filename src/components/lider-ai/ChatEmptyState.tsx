@@ -1,5 +1,6 @@
-import { Sparkles, MessageCircle, Users, Lightbulb, Calendar, Target } from "lucide-react";
+import { MessageCircle, Users, Lightbulb, Calendar, Target } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
+import { Lider, type LiderEstado } from "@/components/lider-ai/Lider";
 
 interface SuggestionCard {
   icon: React.ElementType;
@@ -17,19 +18,18 @@ const SUGGESTIONS: SuggestionCard[] = [
 
 interface ChatEmptyStateProps {
   onSelectSuggestion: (text: string) => void;
+  estado?: LiderEstado;
 }
 
-export function ChatEmptyState({ onSelectSuggestion }: ChatEmptyStateProps) {
+export function ChatEmptyState({ onSelectSuggestion, estado = "parado" }: ChatEmptyStateProps) {
   const { profile } = useAuth();
   const firstName = profile?.full_name?.trim().split(" ")[0] || "";
   return (
     <div className="flex flex-col items-center justify-center min-h-full gap-6 md:gap-10 px-4 py-6 md:py-12">
-      {/* Hero icon with glow */}
+      {/* Mascot with glow */}
       <div className="relative animate-in zoom-in duration-500">
-        <div className="absolute inset-0 rounded-full bg-gradient-to-r from-primary/40 via-accent/30 to-primary/40 blur-3xl scale-150 animate-pulse" />
-        <div className="relative w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-xl shadow-primary/20">
-          <Sparkles className="w-7 h-7 md:w-9 md:h-9 text-primary-foreground" />
-        </div>
+        <div className="absolute inset-0 rounded-full bg-gradient-to-r from-primary/40 via-accent/30 to-primary/40 blur-3xl scale-110 animate-pulse" />
+        <Lider estado={estado} tamanho={144} className="relative size-28 md:size-36 drop-shadow-xl" />
       </div>
 
       {/* Heading */}

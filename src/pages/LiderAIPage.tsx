@@ -1,13 +1,14 @@
 import { useState, useRef, useEffect } from "react";
 import AppLayout from "@/components/AppLayout";
 import { Button } from "@/components/ui/button";
-import { Sparkles, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { ChatMessage } from "@/components/lider-ai/ChatMessage";
 import { ChatEmptyState } from "@/components/lider-ai/ChatEmptyState";
 import { ChatInput } from "@/components/lider-ai/ChatInput";
 import { TypingIndicator } from "@/components/lider-ai/TypingIndicator";
+import { Lider, type LiderEstado } from "@/components/lider-ai/Lider";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -87,6 +88,7 @@ export default function LiderAIPage() {
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const [celebrating, setCelebrating] = useState(false);
   const scrollEndRef = useRef<HTMLDivElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
@@ -120,13 +122,23 @@ export default function LiderAIPage() {
     await streamChat({
       messages: allMsgs,
       onDelta: upsert,
-      onDone: () => setLoading(false),
+      onDone: () => {
+        setLoading(false);
+        if (assistantSoFar) setCelebrating(true);
+      },
       onError: (msg) => {
         toast.error(msg);
         setLoading(false);
       },
     });
   };
+
+  // The mascot celebrates a finished answer for two jumps, then rests.
+  useEffect(() => {
+    if (!celebrating) return;
+    const timer = setTimeout(() => setCelebrating(false), 1600);
+    return () => clearTimeout(timer);
+  }, [celebrating]);
 
   const handleReset = () => {
     setMessages([]);
@@ -136,6 +148,15 @@ export default function LiderAIPage() {
 
   const isEmpty = messages.length === 0;
   const lastIsAssistant = messages[messages.length - 1]?.role === "assistant";
+  const estado: LiderEstado = loading
+    ? lastIsAssistant
+      ? "respondendo"
+      : "pensando"
+    : celebrating
+      ? "comemorando"
+      : input.trim()
+        ? "ouvindo"
+        : "parado";
 
   return (
     <AppLayout>
@@ -156,9 +177,7 @@ export default function LiderAIPage() {
           {!isEmpty && (
             <header className="flex items-center justify-between gap-3 px-4 md:px-2 py-3 border-b md:border-b-0 bg-background/95 backdrop-blur md:bg-transparent md:backdrop-blur-none animate-in fade-in slide-in-from-top-2 duration-300 shrink-0">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-md shrink-0">
-                  <Sparkles className="w-4 h-4 text-primary-foreground" />
-                </div>
+                <Lider estado={estado} tamanho={52} className="-my-1.5 drop-shadow-sm" />
                 <div className="min-w-0">
                   <h1 className="font-heading font-bold text-base md:text-lg text-foreground leading-tight truncate">
                     LíderAI
@@ -187,7 +206,7 @@ export default function LiderAIPage() {
             className="flex-1 min-h-0 overflow-y-auto overscroll-contain"
           >
             {isEmpty ? (
-              <ChatEmptyState onSelectSuggestion={send} />
+              <ChatEmptyState onSelectSuggestion={send} estado={estado} />
             ) : (
               <div className="space-y-5 md:space-y-6 px-4 md:px-2 py-4 pb-2">
                 {messages.map((m, i) => (

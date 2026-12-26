@@ -1,7 +1,8 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FlatList, KeyboardAvoidingView, Platform, Pressable, View } from "react-native";
 
 import { Composer } from "@/components/app/Composer";
+import { Lider, type LiderEstado } from "@/components/app/Lider";
 import { RichText } from "@/components/app/RichText";
 import { Text } from "@/components/ui/Text";
 import { ApiError, askLiderAi } from "@/lib/api.gen";
@@ -29,6 +30,18 @@ export default function LiderAiScreen() {
   const [waiting, setWaiting] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const counter = useRef(0);
+  const [typing, setTyping] = useState(false);
+  // After an answer arrives the mascot talks for a moment, celebrates two jumps, then rests.
+  const [afterAnswer, setAfterAnswer] = useState<"respondendo" | "comemorando" | null>(null);
+  useEffect(() => {
+    if (!afterAnswer) return;
+    const timer = setTimeout(
+      () => setAfterAnswer(afterAnswer === "respondendo" ? "comemorando" : null),
+      afterAnswer === "respondendo" ? 1500 : 1600,
+    );
+    return () => clearTimeout(timer);
+  }, [afterAnswer]);
+  const estado: LiderEstado = waiting ? "pensando" : (afterAnswer ?? (typing ? "ouvindo" : "parado"));
 
   async function ask(text: string) {
     if (waiting) throw new Error("busy");
@@ -37,9 +50,11 @@ export default function LiderAiScreen() {
     setMessages(history);
     setWaiting(true);
     setNotice(null);
+    setAfterAnswer(null);
     try {
       const { reply } = await askLiderAi({ messages: history.map(({ role, content }) => ({ role, content })) });
       setMessages([...history, { key: `m${counter.current++}`, role: "assistant", content: reply }]);
+      setAfterAnswer("respondendo");
     } catch (cause) {
       // The question leaves the conversation and stays in the field, so nothing typed is lost.
       setMessages(messages);
@@ -86,6 +101,9 @@ export default function LiderAiScreen() {
         ListHeaderComponent={
           messages.length === 0 ? (
             <View style={readable} className="gap-item">
+              <View className="items-center">
+                <Lider estado={estado} tamanho={148} />
+              </View>
               <Text accessibilityRole="header" className="font-ubuntu-bold text-[28px] leading-[34px] text-foreground">
                 Como posso ajudar na sua liderança hoje?
               </Text>
@@ -109,14 +127,17 @@ export default function LiderAiScreen() {
           ) : undefined
         }
         ListFooterComponent={
-          waiting || notice ? (
-            <View style={readable} className="py-stack">
-              <Text
-                accessibilityLiveRegion="polite"
-                className={`font-ubuntu text-[15px] leading-[21px] ${notice ? "text-destructive" : "text-muted-foreground"}`}
-              >
-                {notice ?? "A LíderAI está escrevendo…"}
-              </Text>
+          messages.length > 0 || notice ? (
+            <View style={readable} className="flex-row items-center gap-stack py-stack">
+              {messages.length > 0 ? <Lider estado={estado} tamanho={64} /> : null}
+              {waiting || notice ? (
+                <Text
+                  accessibilityLiveRegion="polite"
+                  className={`flex-1 font-ubuntu text-[15px] leading-[21px] ${notice ? "text-destructive" : "text-muted-foreground"}`}
+                >
+                  {notice ?? "A LíderAI está pensando…"}
+                </Text>
+              ) : null}
             </View>
           ) : undefined
         }
@@ -124,7 +145,7 @@ export default function LiderAiScreen() {
         keyboardDismissMode="on-drag"
         contentContainerStyle={{ paddingHorizontal: space.margin, paddingTop: space.inset, paddingBottom: space.group }}
       />
-      <Composer placeholder="Pergunte à LíderAI" limit={2000} onSend={ask} />
+      <Composer placeholder="Pergunte à LíderAI" limit={2000} onSend={ask} onTyping={setTyping} />
     </KeyboardAvoidingView>
   );
 }
