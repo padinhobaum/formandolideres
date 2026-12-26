@@ -21,6 +21,7 @@ const BOX = 1200;
 const BOX_X = -60;
 const BOX_Y = -100;
 const VIEW_BOX = `${BOX_X} ${BOX_Y} ${BOX} ${BOX}`;
+const AZUL = "#004d80";
 const VERDE = "#1d8b4b";
 const CORPO =
   "M 866.382812 174.40625 C 1046.636719 354.660156 1046.636719 646.914062 866.382812 827.167969 C 686.125 1007.421875 393.875 1007.421875 213.617188 827.167969 C 33.363281 646.914062 33.363281 354.660156 213.617188 174.40625 C 393.875 -5.851562 686.125 -5.851562 866.382812 174.40625 Z";
@@ -199,17 +200,17 @@ export function Lider({ estado = "parado", tamanho = 120 }: { estado?: LiderEsta
     >
       <Animated.View style={[cheia, { transformOrigin: pivo(PIVOS.corpo) }, corpo]}>
         <Camada tamanho={tamanho}>
-          <Path d={CORPO} fill="#fff" stroke="#e3e6ea" strokeWidth={4} />
+          <Path d={CORPO} fill={AZUL} />
         </Camada>
         <Animated.View style={[cheia, olhos]}>
           <Animated.View style={[cheia, { transformOrigin: pivo(PIVOS.olhoEsquerdo) }, olho]}>
             <Camada tamanho={tamanho}>
-              <Path d={OLHO_ESQUERDO} fill="#000" />
+              <Path d={OLHO_ESQUERDO} fill="#fff" />
             </Camada>
           </Animated.View>
           <Animated.View style={[cheia, { transformOrigin: pivo(PIVOS.olhoDireito) }, olho]}>
             <Camada tamanho={tamanho}>
-              <Path d={OLHO_DIREITO} fill="#000" />
+              <Path d={OLHO_DIREITO} fill="#fff" />
             </Camada>
           </Animated.View>
         </Animated.View>
