@@ -199,7 +199,7 @@ export default function LeaderDashboardPage() {
                     <CardHeader className="pb-2">
                       <div className="flex items-center gap-2 mb-1">
                         <span className="inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground bg-muted/80 rounded-full px-2 py-0.5">
-                          <Sparkles className="w-3 h-3" /> Fornecido pela LíderAI
+                          <Sparkles className="w-3 h-3" /> Fornecido pelo LíderAI
                         </span>
                       </div>
                       <CardTitle className="text-sm font-heading flex items-center gap-2 text-green-700">
@@ -223,7 +223,7 @@ export default function LeaderDashboardPage() {
                     <CardHeader className="pb-2">
                       <div className="flex items-center gap-2 mb-1">
                         <span className="inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground bg-muted/80 rounded-full px-2 py-0.5">
-                          <Sparkles className="w-3 h-3" /> Fornecido pela LíderAI
+                          <Sparkles className="w-3 h-3" /> Fornecido pelo LíderAI
                         </span>
                       </div>
                       <CardTitle className="text-sm font-heading flex items-center gap-2 text-amber-700">

@@ -1,8 +1,9 @@
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, TextInput, View } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { KeyboardScreen } from "@/components/app/KeyboardScreen";
 import { Text } from "@/components/ui/Text";
 import { createForumTopic, listForumTopics, type ListForumTopicsOutput } from "@/lib/api.gen";
 import { success } from "@/lib/haptics";
@@ -55,11 +56,7 @@ export default function NewTopicScreen() {
   }
 
   return (
-    <KeyboardAvoidingView
-      style={{ flex: 1, backgroundColor: colors.background }}
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-      keyboardVerticalOffset={Platform.OS === "ios" ? 96 : 0}
-    >
+    <KeyboardScreen style={{ flex: 1, backgroundColor: colors.background }}>
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         keyboardShouldPersistTaps="handled"
@@ -124,6 +121,6 @@ export default function NewTopicScreen() {
           <Text className="font-ubuntu-medium text-[17px] text-brand-foreground">{sending ? "Publicando" : "Publicar"}</Text>
         </Pressable>
       </View>
-    </KeyboardAvoidingView>
+    </KeyboardScreen>
   );
 }

@@ -40,7 +40,7 @@ export function ChatEmptyState({ onSelectSuggestion, estado = "parado" }: ChatEm
           Como posso te ajudar?
         </h1>
         <p className="text-muted-foreground text-sm md:text-base leading-relaxed px-4">
-          Sou a <span className="font-semibold text-foreground">LíderAI</span>, sua assistente de liderança de sala de aula. Faça uma pergunta ou escolha uma sugestão abaixo.
+          Sou o <span className="font-semibold text-foreground">LíderAI</span>, seu assistente de liderança de sala de aula. Faça uma pergunta ou escolha uma sugestão abaixo.
         </p>
       </div>
 

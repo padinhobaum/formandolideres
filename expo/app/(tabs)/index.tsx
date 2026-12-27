@@ -276,10 +276,10 @@ export default function HomeScreen() {
                     <LiderEmCena />
                     <View className="flex-1">
                       <Text className="font-ubuntu-medium text-[17px] text-primary">
-                        Pergunte à LíderAI
+                        Pergunte ao LíderAI
                       </Text>
                       <Text className="font-ubuntu text-[13px] leading-[18px] text-muted-foreground">
-                        Dicas de liderança para o dia a dia da sala
+                        Seu assistente de liderança
                       </Text>
                     </View>
                     <SymbolView

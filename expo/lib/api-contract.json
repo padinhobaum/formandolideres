@@ -38,6 +38,18 @@
                 "content"
               ]
             }
+          },
+          "conversationId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -50,10 +62,23 @@
         "properties": {
           "reply": {
             "type": "string"
+          },
+          "conversationId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
-          "reply"
+          "reply",
+          "conversationId"
         ],
         "additionalProperties": false
       }
@@ -625,6 +650,41 @@
         },
         "required": [
           "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "deleteLiderAiConversation",
+      "method": "DELETE",
+      "path": "/api/public/lider-ai-conversations/$id",
+      "file": "src/routes/api/public/lider-ai-conversations.$id.ts",
+      "summary": "Deletes one saved LíderAI conversation of the caller and its messages.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "deleted"
         ],
         "additionalProperties": false
       }
@@ -1516,6 +1576,77 @@
       }
     },
     {
+      "name": "getLiderAiConversation",
+      "method": "GET",
+      "path": "/api/public/lider-ai-conversations/$id",
+      "file": "src/routes/api/public/lider-ai-conversations.$id.ts",
+      "summary": "One saved LíderAI conversation of the caller, with its messages in order.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "user",
+                    "assistant"
+                  ]
+                },
+                "content": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "role",
+                "content"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "messages"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "getLinks",
       "method": "GET",
       "path": "/api/public/links",
@@ -2188,6 +2319,52 @@
           "categories",
           "topics",
           "nextBefore"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listLiderAiConversations",
+      "method": "GET",
+      "path": "/api/public/lider-ai-conversations",
+      "file": "src/routes/api/public/lider-ai-conversations.ts",
+      "summary": "The caller's saved LíderAI conversations, most recent first (the latest 100).",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "conversations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "lastMessageAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "lastMessageAt"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "conversations"
         ],
         "additionalProperties": false
       }
@@ -3021,11 +3198,13 @@
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
     "src/lib/api-schemas/climate.ts": "sha256:f71badbc73395ccf139071279874b5a0bb20ac42757d0343bd8b2162ccdb5ec8",
+    "src/lib/api-schemas/lider-ai.ts": "sha256:94ed95e1b735c4ea4f5d389a7c525610ab0f3f1c16791384b7529b10c34f621d",
     "src/lib/api-schemas/portal.ts": "sha256:736f23503dca6603ac52d1c155513a48e8117e461ee84db8a97477610e44b4b2",
     "src/lib/climate-report.ts": "sha256:8e4fd475ca6c6e205aa817ddb06f1e17ad967eb3f1153be94804f1ff3cba8c81",
     "src/lib/climate-results.server.ts": "sha256:c8f4fdf274070c925d58f6fc1bf938089314cc4c0b7119cce856f226bb571b10",
     "src/lib/climate-summary.server.ts": "sha256:c7024e9cbeb86513716382d515a45419affce21de35685bb66bb71a6e254af3f",
     "src/lib/climate-week.ts": "sha256:9163919034499f38d05b7afa45f8abe8c124f4d57b107ab76a488de6c5bd7a63",
+    "src/lib/lider-ai-history.server.ts": "sha256:447ab2a072a0194a11d7c5d37fee5d73b3f976cee7e7ce59be63590cd7f61d08",
     "src/lib/lider-ai-prompt.ts": "sha256:5e45f7ca2a2b7e917f7d0ce13fa05cdfa3e4f603693b09c6d7e6a04df3eb9048",
     "src/lib/portal.server.ts": "sha256:88df94ec7bc5746349c138ad7e0ceb2c5858e423f3e0f6f2371e0f1823f19f11",
     "src/lib/push-send.server.ts": "sha256:175a5db163b01b8fca1dca5f386e1bab38ed91c7544a7f4cc8ab2acb47afc42f",
@@ -3045,7 +3224,9 @@
     "src/routes/api/public/forum.$id.vote.ts": "sha256:b89a5b317d15aecb31f0f88d66cb7373c6952b543b74989b10caf8e9dc0be116",
     "src/routes/api/public/forum.ts": "sha256:f4e645b8d9d1fa6b385ee796c069b8fd02d0fa05bb9b6ad7aae891a9f3b917fe",
     "src/routes/api/public/home.ts": "sha256:6a7d853cb41ffff6720214903a49f8625bddebee3395fb77355819640959807d",
-    "src/routes/api/public/lider-ai.ts": "sha256:a1727f51ee604f33e9148e1167c6ad3b445a429e6a743f9ba160e181ae93c81a",
+    "src/routes/api/public/lider-ai-conversations.$id.ts": "sha256:b89be7980f1b373f7c34c4ca8c6cc978ffc0b5e402c1dce14bb8d27f84ea2461",
+    "src/routes/api/public/lider-ai-conversations.ts": "sha256:4407f86254a98e7d5c7e306b0421084d3bdff44f3f373051ff5b391d987fd063",
+    "src/routes/api/public/lider-ai.ts": "sha256:ad2f4c1b3e0eb37f358d240c67713d68202d56ea677ff17802b2551a8f5490be",
     "src/routes/api/public/links.ts": "sha256:b92fa8999b4cb89d87d71590a4dc0b5b00413d116bfae0e9b701558c6676df44",
     "src/routes/api/public/live.ts": "sha256:5c91cedac850dfb4e8ddf678be56edf4c59e6fb4a2900c0d05defa4c9d56c6b9",
     "src/routes/api/public/materials.ts": "sha256:ba5baa54caa1048d6d5776770ab0cbb5abb93d496b490ff338919f18ca97badc",

@@ -2,13 +2,14 @@ import { Image } from "expo-image";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { useState } from "react";
-import { FlatList, KeyboardAvoidingView, Platform, Pressable, View } from "react-native";
+import { FlatList, Pressable, View } from "react-native";
 
 import { Avatar } from "@/components/app/Avatar";
 import { Composer } from "@/components/app/Composer";
 import { Post, usePostActions } from "@/components/app/Post";
 import { RichText } from "@/components/app/RichText";
 import { EmptyNote, ListSkeleton, LoadFailed } from "@/components/app/States";
+import { KeyboardScreen } from "@/components/app/KeyboardScreen";
 import { Text } from "@/components/ui/Text";
 import {
   createForumReply,
@@ -151,11 +152,7 @@ export default function TopicScreen() {
   );
 
   return (
-    <KeyboardAvoidingView
-      style={{ flex: 1, backgroundColor: colors.background }}
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-      keyboardVerticalOffset={Platform.OS === "ios" ? 96 : 0}
-    >
+    <KeyboardScreen style={{ flex: 1, backgroundColor: colors.background }}>
       <FlatList
         contentInsetAdjustmentBehavior="automatic"
         data={topic ? threaded(topic.replies) : []}
@@ -228,6 +225,6 @@ export default function TopicScreen() {
         />
       ) : null}
       {actions.element}
-    </KeyboardAvoidingView>
+    </KeyboardScreen>
   );
 }

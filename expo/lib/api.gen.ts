@@ -44,9 +44,11 @@ export interface AskLiderAiInput {
     role: "user" | "assistant";
     content: string;
   }[];
+  conversationId?: string | null;
 }
 export interface AskLiderAiOutput {
   reply: string;
+  conversationId: string | null;
 }
 /** Sends the conversation so far to the LíderAI and returns its next answer. */
 export function askLiderAi(input: AskLiderAiInput): Promise<AskLiderAiOutput> {
@@ -181,6 +183,18 @@ export interface DeleteForumTopicOutput {
 export function deleteForumTopic(input: DeleteForumTopicInput): Promise<DeleteForumTopicOutput> {
   const { id, ...rest } = input;
   return api.delete<DeleteForumTopicOutput>(`/api/public/forum/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest))).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as DeleteForumTopicOutput);
+}
+
+export interface DeleteLiderAiConversationInput {
+  id: string;
+}
+export interface DeleteLiderAiConversationOutput {
+  deleted: boolean;
+}
+/** Deletes one saved LíderAI conversation of the caller and its messages. */
+export function deleteLiderAiConversation(input: DeleteLiderAiConversationInput): Promise<DeleteLiderAiConversationOutput> {
+  const { id, ...rest } = input;
+  return api.delete<DeleteLiderAiConversationOutput>(`/api/public/lider-ai-conversations/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
 export interface DeleteNoticeCommentInput {
@@ -340,6 +354,24 @@ export function getHome(): Promise<GetHomeOutput> {
   return api.get<GetHomeOutput>(`/api/public/home`);
 }
 
+export interface GetLiderAiConversationInput {
+  id: string;
+}
+export interface GetLiderAiConversationOutput {
+  id: string;
+  title: string;
+  messages: {
+    id: string;
+    role: "user" | "assistant" | "__unknown__";
+    content: string;
+  }[];
+}
+/** One saved LíderAI conversation of the caller, with its messages in order. */
+export function getLiderAiConversation(input: GetLiderAiConversationInput): Promise<GetLiderAiConversationOutput> {
+  const { id, ...rest } = input;
+  return api.get<GetLiderAiConversationOutput>(`/api/public/lider-ai-conversations/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest))).then((data) => _knownEnums(data, {"props":{"messages":{"items":{"props":{"role":{"enum":["user","assistant"]}}}}}}) as GetLiderAiConversationOutput);
+}
+
 export interface GetLinksOutput {
   resetPasswordUrl: string;
   privacyUrl: string;
@@ -475,6 +507,18 @@ export interface ListForumTopicsOutput {
 }
 export function listForumTopics(input: ListForumTopicsInput = {}): Promise<ListForumTopicsOutput> {
   return api.get<ListForumTopicsOutput>(`/api/public/forum` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface ListLiderAiConversationsOutput {
+  conversations: {
+    id: string;
+    title: string;
+    lastMessageAt: string;
+  }[];
+}
+/** The caller's saved LíderAI conversations, most recent first (the latest 100). */
+export function listLiderAiConversations(): Promise<ListLiderAiConversationsOutput> {
+  return api.get<ListLiderAiConversationsOutput>(`/api/public/lider-ai-conversations`);
 }
 
 export interface ListMaterialsOutput {

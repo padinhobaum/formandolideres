@@ -57,6 +57,13 @@
       "when": 1798056294126,
       "tag": "0007_tighten_member_only_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798335194518,
+      "tag": "0008_lider_ai_history_access",
+      "breakpoints": true
     }
   ]
 }

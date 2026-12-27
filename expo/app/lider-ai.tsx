@@ -1,14 +1,20 @@
-import { useEffect, useRef, useState } from "react";
-import { FlatList, KeyboardAvoidingView, Platform, Pressable, View } from "react-native";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { FlatList, Pressable, View } from "react-native";
 
 import { Composer } from "@/components/app/Composer";
+import { KeyboardScreen } from "@/components/app/KeyboardScreen";
 import { Lider, type LiderEstado } from "@/components/app/Lider";
 import { RichText } from "@/components/app/RichText";
+import { ListSkeleton, LoadFailed } from "@/components/app/States";
+import { HeaderActions } from "@/components/native/HeaderActions";
 import { Text } from "@/components/ui/Text";
-import { ApiError, askLiderAi } from "@/lib/api.gen";
+import { answer } from "@/lib/answer";
+import { ApiError, askLiderAi, getLiderAiConversation } from "@/lib/api.gen";
 import { readable } from "@/lib/layout";
 import { BackendUnavailableError } from "@/lib/lovable-api";
 import { space, useThemeColors } from "@/lib/theme";
+import { loadError, type LoadError } from "@/lib/useLoad";
 
 interface Message {
   key: string;
@@ -25,8 +31,14 @@ const SUGGESTIONS = [
 
 export default function LiderAiScreen() {
   const colors = useThemeColors();
+  const router = useRouter();
+  const { conversa } = useLocalSearchParams<{ conversa?: string }>();
   const list = useRef<FlatList<Message>>(null);
   const [messages, setMessages] = useState<Message[]>([]);
+  // The saved conversation on screen; null until the first answer of a new one is stored.
+  const [conversationId, setConversationId] = useState<string | null>(null);
+  const shown = useRef<string | null>(null);
+  const [opening, setOpening] = useState<"loading" | LoadError | null>(null);
   const [waiting, setWaiting] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const counter = useRef(0);
@@ -43,8 +55,54 @@ export default function LiderAiScreen() {
   }, [afterAnswer]);
   const estado: LiderEstado = waiting ? "pensando" : (afterAnswer ?? (typing ? "ouvindo" : "parado"));
 
+  const open = useCallback(async (id: string) => {
+    shown.current = id;
+    setConversationId(id);
+    setMessages([]);
+    setNotice(null);
+    setAfterAnswer(null);
+    setOpening("loading");
+    try {
+      const saved = answer(await getLiderAiConversation({ id }));
+      if (shown.current !== id) return;
+      setMessages(
+        saved.messages.map((message) => ({
+          key: message.id,
+          role: message.role === "user" ? "user" : "assistant",
+          content: message.content,
+        })),
+      );
+      setOpening(null);
+    } catch (cause) {
+      if (shown.current !== id) return;
+      if (cause instanceof ApiError && cause.status === 404) {
+        shown.current = null;
+        setConversationId(null);
+        setOpening(null);
+        setNotice("Essa conversa não está mais no histórico.");
+      } else {
+        setOpening(loadError(cause));
+      }
+    }
+  }, []);
+
+  // The history screen comes back here with the conversation to show.
+  useEffect(() => {
+    if (typeof conversa === "string" && conversa && conversa !== shown.current) void open(conversa);
+  }, [conversa, open]);
+
+  function startOver() {
+    shown.current = null;
+    setConversationId(null);
+    setMessages([]);
+    setNotice(null);
+    setAfterAnswer(null);
+    setOpening(null);
+    router.setParams({ conversa: "" });
+  }
+
   async function ask(text: string) {
-    if (waiting) throw new Error("busy");
+    if (waiting || opening) throw new Error("busy");
     const question: Message = { key: `m${counter.current++}`, role: "user", content: text };
     const history = [...messages, question];
     setMessages(history);
@@ -52,18 +110,32 @@ export default function LiderAiScreen() {
     setNotice(null);
     setAfterAnswer(null);
     try {
-      const { reply } = await askLiderAi({ messages: history.map(({ role, content }) => ({ role, content })) });
+      const { reply, conversationId: savedId } = await askLiderAi({
+        messages: history.map(({ role, content }) => ({ role, content })),
+        conversationId,
+      });
+      if (savedId) {
+        shown.current = savedId;
+        setConversationId(savedId);
+      }
       setMessages([...history, { key: `m${counter.current++}`, role: "assistant", content: reply }]);
       setAfterAnswer("respondendo");
     } catch (cause) {
       // The question leaves the conversation and stays in the field, so nothing typed is lost.
       setMessages(messages);
+      if (cause instanceof ApiError && cause.status === 404) {
+        // The conversation was deleted from the history meanwhile: the next send opens a new one.
+        shown.current = null;
+        setConversationId(null);
+      }
       setNotice(
         cause instanceof BackendUnavailableError
-          ? "A LíderAI não está disponível nesta visualização."
-          : cause instanceof ApiError && cause.status === 429
-            ? "Muitas perguntas em pouco tempo. Espere alguns segundos e envie de novo."
-            : "A LíderAI não respondeu agora. Sua pergunta continua no campo: envie de novo.",
+          ? "O LíderAI não está disponível nesta visualização."
+          : cause instanceof ApiError && cause.status === 404
+            ? "Essa conversa foi apagada do histórico. Envie de novo para começar outra."
+            : cause instanceof ApiError && cause.status === 429
+              ? "Muitas perguntas em pouco tempo. Espere alguns segundos e envie de novo."
+              : "O LíderAI não respondeu agora. Sua pergunta continua no campo: envie de novo.",
       );
       throw cause;
     } finally {
@@ -72,11 +144,13 @@ export default function LiderAiScreen() {
   }
 
   return (
-    <KeyboardAvoidingView
-      style={{ flex: 1, backgroundColor: colors.background }}
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-      keyboardVerticalOffset={Platform.OS === "ios" ? 96 : 0}
-    >
+    <KeyboardScreen style={{ flex: 1, backgroundColor: colors.background }}>
+      <HeaderActions
+        actions={[
+          { icon: "clock.arrow.circlepath", android: "history", label: "Histórico", onPress: () => router.push("/lider-ai-historico") },
+          { icon: "square.and.pencil", label: "Nova conversa", onPress: startOver },
+        ]}
+      />
       <FlatList
         ref={list}
         contentInsetAdjustmentBehavior="automatic"
@@ -99,7 +173,15 @@ export default function LiderAiScreen() {
           </View>
         )}
         ListHeaderComponent={
-          messages.length === 0 ? (
+          opening ? (
+            <View style={readable}>
+              {opening === "loading" ? (
+                <ListSkeleton rows={3} label="Carregando a conversa" />
+              ) : (
+                <LoadFailed error={opening} what="a conversa" onRetry={() => (conversationId ? void open(conversationId) : startOver())} />
+              )}
+            </View>
+          ) : messages.length === 0 ? (
             <View style={readable} className="gap-item">
               <View className="items-center">
                 <Lider estado={estado} tamanho={148} />
@@ -108,7 +190,7 @@ export default function LiderAiScreen() {
                 Como posso ajudar na sua liderança hoje?
               </Text>
               <Text className="mb-stack font-ubuntu text-[15px] leading-[21px] text-muted-foreground">
-                A LíderAI responde dúvidas sobre liderança de sala. A conversa não fica guardada ao sair desta tela.
+                O LíderAI responde dúvidas sobre liderança de sala. Suas conversas ficam guardadas no histórico, no botão do relógio acima.
               </Text>
               {SUGGESTIONS.map((suggestion) => (
                 <Pressable
@@ -135,7 +217,7 @@ export default function LiderAiScreen() {
                   accessibilityLiveRegion="polite"
                   className={`flex-1 font-ubuntu text-[15px] leading-[21px] ${notice ? "text-destructive" : "text-muted-foreground"}`}
                 >
-                  {notice ?? "A LíderAI está pensando…"}
+                  {notice ?? "O LíderAI está pensando…"}
                 </Text>
               ) : null}
             </View>
@@ -145,7 +227,7 @@ export default function LiderAiScreen() {
         keyboardDismissMode="on-drag"
         contentContainerStyle={{ paddingHorizontal: space.margin, paddingTop: space.inset, paddingBottom: space.group }}
       />
-      <Composer placeholder="Pergunte à LíderAI" limit={2000} onSend={ask} onTyping={setTyping} />
-    </KeyboardAvoidingView>
+      <Composer placeholder="Pergunte ao LíderAI" limit={2000} onSend={ask} onTyping={setTyping} />
+    </KeyboardScreen>
   );
 }

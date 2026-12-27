@@ -207,7 +207,7 @@ export default function SurveyPdfReport() {
       const insightsHtml = `
         <div style="margin-top:24px;border:1px solid #e2e8f0;border-radius:12px;padding:20px;background:#fafafa;">
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
-            <span style="background:#003d7a;color:#fff;font-size:9px;font-weight:700;padding:3px 8px;border-radius:10px;letter-spacing:0.5px;">Fornecido pela LíderAI</span>
+            <span style="background:#003d7a;color:#fff;font-size:9px;font-weight:700;padding:3px 8px;border-radius:10px;letter-spacing:0.5px;">Fornecido pelo LíderAI</span>
             <h3 style="font-size:14px;font-weight:700;color:#003d7a;margin:0;">Insights para Gestores</h3>
           </div>
           <ul style="margin:0;padding-left:18px;">

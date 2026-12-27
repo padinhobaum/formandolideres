@@ -4,6 +4,7 @@ import { ActivityIndicator, Pressable, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Text } from "@/components/ui/Text";
+import { useKeyboardOpen } from "@/lib/keyboard";
 import { readable } from "@/lib/layout";
 import { symbolProps } from "@/lib/symbols";
 import { space, useThemeColors } from "@/lib/theme";
@@ -31,6 +32,8 @@ export function Composer({
 }) {
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
+  // Resting on the keyboard there is no home indicator to clear.
+  const keyboardOpen = useKeyboardOpen();
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -52,7 +55,7 @@ export function Composer({
   }
 
   return (
-    <View className="bg-card px-margin pt-stack" style={{ paddingBottom: Math.max(insets.bottom, space.stack) }}>
+    <View className="bg-card px-margin pt-stack" style={{ paddingBottom: keyboardOpen ? space.stack : Math.max(insets.bottom, space.stack) }}>
       <View style={readable}>
         {replyingTo ? (
           <View className="mb-inline flex-row items-center">

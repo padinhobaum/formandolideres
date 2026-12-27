@@ -1,4 +1,8 @@
 import { useState, useRef, useEffect } from "react";
+import { getRouteApi } from "@tanstack/react-router";
+import { useAuth } from "@/contexts/AuthContext";
+import { ChatHistory } from "@/components/lider-ai/ChatHistory";
+import { conversationTitle } from "@/lib/lider-ai-history";
 import AppLayout from "@/components/AppLayout";
 import { Button } from "@/components/ui/button";
 import { RotateCcw } from "lucide-react";
@@ -84,7 +88,15 @@ async function streamChat({
   onDone();
 }
 
+const route = getRouteApi("/lider-ai");
+
 export default function LiderAIPage() {
+  const { user } = useAuth();
+  const conversationId = route.useSearch().c ?? null;
+  const navigate = route.useNavigate();
+  // The saved conversation whose messages are on screen; null while a new one has not been stored yet.
+  const shownId = useRef<string | null>(null);
+  const [opening, setOpening] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -99,13 +111,80 @@ export default function LiderAIPage() {
     el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
   }, [messages, loading]);
 
+  // Opens the conversation the address names (from the history, a reload or the back button).
+  useEffect(() => {
+    if (conversationId === shownId.current) return;
+    shownId.current = conversationId;
+    setMessages([]);
+    if (!conversationId) {
+      setOpening(false);
+      return;
+    }
+    const id = conversationId;
+    setOpening(true);
+    void supabase
+      .from("ai_messages")
+      .select("role, content")
+      .eq("conversation_id", conversationId)
+      .order("created_at")
+      .order("id")
+      .limit(1000)
+      .then(({ data, error }) => {
+        // Another conversation was opened meanwhile.
+        if (shownId.current !== id) return;
+        setOpening(false);
+        if (error || data.length === 0) {
+          toast.error("Não foi possível abrir essa conversa");
+          shownId.current = null;
+          void navigate({ to: ".", search: {}, replace: true });
+          return;
+        }
+        setMessages(data.map((row) => ({ role: row.role === "user" ? "user" : "assistant", content: row.content })));
+      });
+  }, [conversationId, navigate]);
+
   const send = async (text: string) => {
-    if (!text.trim() || loading) return;
+    if (!text.trim() || loading || opening) return;
     const userMsg: Msg = { role: "user", content: text.trim() };
     const allMsgs = [...messages, userMsg];
     setMessages(allMsgs);
     setInput("");
     setLoading(true);
+
+    // The history: a new conversation is named after its first question.
+    let savedId = shownId.current;
+    let saveFailed = false;
+    if (user) {
+      if (!savedId) {
+        const { data, error } = await supabase
+          .from("ai_conversations")
+          .insert({ user_id: user.id, title: conversationTitle(userMsg.content) })
+          .select("id")
+          .single();
+        if (error) saveFailed = true;
+        else {
+          savedId = data.id;
+          shownId.current = savedId;
+          void navigate({ to: ".", search: { c: savedId }, replace: true });
+        }
+      }
+      if (savedId) {
+        const { error } = await supabase
+          .from("ai_messages")
+          .insert({ conversation_id: savedId, user_id: user.id, role: "user", content: userMsg.content });
+        if (error) saveFailed = true;
+      }
+    }
+    const saveAnswer = async (content: string) => {
+      if (user && savedId && content) {
+        const { error } = await supabase
+          .from("ai_messages")
+          .insert({ conversation_id: savedId, user_id: user.id, role: "assistant", content });
+        if (error) saveFailed = true;
+        else await supabase.from("ai_conversations").update({ last_message_at: new Date().toISOString() }).eq("id", savedId);
+      }
+      if (saveFailed) toast.error("Esta conversa não foi guardada no histórico");
+    };
 
     let assistantSoFar = "";
     const upsert = (chunk: string) => {
@@ -125,6 +204,7 @@ export default function LiderAIPage() {
       onDone: () => {
         setLoading(false);
         if (assistantSoFar) setCelebrating(true);
+        void saveAnswer(assistantSoFar);
       },
       onError: (msg) => {
         toast.error(msg);
@@ -141,12 +221,24 @@ export default function LiderAIPage() {
   }, [celebrating]);
 
   const handleReset = () => {
+    shownId.current = null;
+    setOpening(false);
     setMessages([]);
     setInput("");
-    toast.success("Conversa reiniciada");
+    void navigate({ to: ".", search: {} });
   };
 
-  const isEmpty = messages.length === 0;
+  const history = (
+    <ChatHistory
+      activeId={conversationId}
+      onSelect={(id) => void navigate({ to: ".", search: { c: id } })}
+      onDeleted={(id) => {
+        if (id === shownId.current) handleReset();
+      }}
+    />
+  );
+
+  const isEmpty = messages.length === 0 && !opening;
   const lastIsAssistant = messages[messages.length - 1]?.role === "assistant";
   const estado: LiderEstado = loading
     ? lastIsAssistant
@@ -183,22 +275,27 @@ export default function LiderAIPage() {
                     LíderAI
                   </h1>
                   <p className="text-[11px] md:text-xs text-muted-foreground leading-tight truncate">
-                    Assistente de liderança
+                    Seu assistente de liderança
                   </p>
                 </div>
               </div>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={handleReset}
-                className="text-muted-foreground hover:text-foreground gap-1.5 shrink-0"
-                aria-label="Nova conversa"
-              >
-                <RotateCcw className="w-4 h-4" />
-                <span className="hidden sm:inline text-xs">Nova conversa</span>
-              </Button>
+              <div className="flex items-center gap-1 shrink-0">
+                {history}
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleReset}
+                  disabled={loading}
+                  className="text-muted-foreground hover:text-foreground gap-1.5 shrink-0"
+                  aria-label="Nova conversa"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                  <span className="hidden sm:inline text-xs">Nova conversa</span>
+                </Button>
+              </div>
             </header>
           )}
+          {isEmpty && <div className="flex justify-end px-3 md:px-2 pt-2 shrink-0">{history}</div>}
 
           {/* Scrollable chat area */}
           <div
@@ -216,6 +313,12 @@ export default function LiderAIPage() {
                     isStreaming={loading && i === messages.length - 1 && m.role === "assistant"}
                   />
                 ))}
+                {opening && (
+                  <div className="space-y-3" aria-label="Carregando a conversa">
+                    <div className="ml-auto h-10 w-2/3 animate-pulse rounded-2xl bg-muted" />
+                    <div className="h-24 w-5/6 animate-pulse rounded-2xl bg-muted" />
+                  </div>
+                )}
                 {loading && !lastIsAssistant && <TypingIndicator />}
                 <div ref={scrollEndRef} />
               </div>

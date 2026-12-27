@@ -16,7 +16,7 @@ const CONSEQUENCES = [
   "Você não poderá mais entrar no aplicativo nem no portal com esta conta.",
   "Seu nome, sua foto e sua sala são apagados do perfil.",
   "Suas respostas do Clima de Turma, publicações e comentários continuam disponíveis para a coordenação, sem o seu nome.",
-  "Seus pontos, conquistas e conversas com a LíderAI são apagados.",
+  "Seus pontos, conquistas e conversas com o LíderAI são apagados.",
 ];
 
 export default function DeleteAccountScreen() {

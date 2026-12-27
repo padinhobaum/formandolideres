@@ -202,7 +202,7 @@ function DirectionDashboard() {
       <CardHeader className="pb-3">
         <CardTitle className="text-sm font-heading flex items-center gap-2">
           📊 Dashboard da Direção
-          <Badge variant="outline" className="text-[10px]">Fornecido pela LíderAI</Badge>
+          <Badge variant="outline" className="text-[10px]">Fornecido pelo LíderAI</Badge>
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">

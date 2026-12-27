@@ -1,12 +1,13 @@
 import { Image } from "expo-image";
 import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { ActivityIndicator, FlatList, KeyboardAvoidingView, Platform, Pressable, View } from "react-native";
+import { ActivityIndicator, FlatList, Pressable, View } from "react-native";
 
 import { Composer } from "@/components/app/Composer";
 import { Post, usePostActions } from "@/components/app/Post";
 import { RichText } from "@/components/app/RichText";
 import { EmptyNote, ListSkeleton, LoadFailed } from "@/components/app/States";
+import { KeyboardScreen } from "@/components/app/KeyboardScreen";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
 import { createNoticeComment, deleteNoticeComment, getNotice, relayNotice, type GetNoticeOutput } from "@/lib/api.gen";
@@ -120,11 +121,7 @@ export default function NoticeScreen() {
   );
 
   return (
-    <KeyboardAvoidingView
-      style={{ flex: 1, backgroundColor: colors.background }}
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-      keyboardVerticalOffset={Platform.OS === "ios" ? 96 : 0}
-    >
+    <KeyboardScreen style={{ flex: 1, backgroundColor: colors.background }}>
       <FlatList
         contentInsetAdjustmentBehavior="automatic"
         data={notice ? threaded(notice.comments) : []}
@@ -179,6 +176,6 @@ export default function NoticeScreen() {
         />
       ) : null}
       {actions.element}
-    </KeyboardAvoidingView>
+    </KeyboardScreen>
   );
 }

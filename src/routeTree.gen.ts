@@ -41,6 +41,7 @@ import { Route as ApiPublicClimateSummaryRouteImport } from './routes/api/public
 import { Route as ApiPublicForumRouteImport } from './routes/api/public/forum'
 import { Route as ApiPublicHomeRouteImport } from './routes/api/public/home'
 import { Route as ApiPublicLiderAiRouteImport } from './routes/api/public/lider-ai'
+import { Route as ApiPublicLiderAiConversationsRouteImport } from './routes/api/public/lider-ai-conversations'
 import { Route as ApiPublicLinksRouteImport } from './routes/api/public/links'
 import { Route as ApiPublicLiveRouteImport } from './routes/api/public/live'
 import { Route as ApiPublicMaterialsRouteImport } from './routes/api/public/materials'
@@ -55,6 +56,7 @@ import { Route as ApiPublicVideosRouteImport } from './routes/api/public/videos'
 import { Route as ApiPublicBlocksUserIdRouteImport } from './routes/api/public/blocks.$userId'
 import { Route as ApiPublicForumRepliesIdRouteImport } from './routes/api/public/forum-replies.$id'
 import { Route as ApiPublicForumIdRouteImport } from './routes/api/public/forum.$id'
+import { Route as ApiPublicLiderAiConversationsIdRouteImport } from './routes/api/public/lider-ai-conversations.$id'
 import { Route as ApiPublicNoticeCommentsIdRouteImport } from './routes/api/public/notice-comments.$id'
 import { Route as ApiPublicNoticesIdRouteImport } from './routes/api/public/notices.$id'
 import { Route as ApiPublicReportsIdRouteImport } from './routes/api/public/reports.$id'
@@ -225,6 +227,12 @@ const ApiPublicLiderAiRoute = ApiPublicLiderAiRouteImport.update({
   path: '/api/public/lider-ai',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicLiderAiConversationsRoute =
+  ApiPublicLiderAiConversationsRouteImport.update({
+    id: '/api/public/lider-ai-conversations',
+    path: '/api/public/lider-ai-conversations',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicLinksRoute = ApiPublicLinksRouteImport.update({
   id: '/api/public/links',
   path: '/api/public/links',
@@ -295,6 +303,12 @@ const ApiPublicForumIdRoute = ApiPublicForumIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => ApiPublicForumRoute,
 } as any)
+const ApiPublicLiderAiConversationsIdRoute =
+  ApiPublicLiderAiConversationsIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => ApiPublicLiderAiConversationsRoute,
+  } as any)
 const ApiPublicNoticeCommentsIdRoute =
   ApiPublicNoticeCommentsIdRouteImport.update({
     id: '/api/public/notice-comments/$id',
@@ -378,6 +392,7 @@ export interface FileRoutesByFullPath {
   '/api/public/forum': typeof ApiPublicForumRouteWithChildren
   '/api/public/home': typeof ApiPublicHomeRoute
   '/api/public/lider-ai': typeof ApiPublicLiderAiRoute
+  '/api/public/lider-ai-conversations': typeof ApiPublicLiderAiConversationsRouteWithChildren
   '/api/public/links': typeof ApiPublicLinksRoute
   '/api/public/live': typeof ApiPublicLiveRoute
   '/api/public/materials': typeof ApiPublicMaterialsRoute
@@ -392,6 +407,7 @@ export interface FileRoutesByFullPath {
   '/api/public/blocks/$userId': typeof ApiPublicBlocksUserIdRoute
   '/api/public/forum-replies/$id': typeof ApiPublicForumRepliesIdRouteWithChildren
   '/api/public/forum/$id': typeof ApiPublicForumIdRouteWithChildren
+  '/api/public/lider-ai-conversations/$id': typeof ApiPublicLiderAiConversationsIdRoute
   '/api/public/notice-comments/$id': typeof ApiPublicNoticeCommentsIdRoute
   '/api/public/notices/$id': typeof ApiPublicNoticesIdRouteWithChildren
   '/api/public/reports/$id': typeof ApiPublicReportsIdRoute
@@ -435,6 +451,7 @@ export interface FileRoutesByTo {
   '/api/public/forum': typeof ApiPublicForumRouteWithChildren
   '/api/public/home': typeof ApiPublicHomeRoute
   '/api/public/lider-ai': typeof ApiPublicLiderAiRoute
+  '/api/public/lider-ai-conversations': typeof ApiPublicLiderAiConversationsRouteWithChildren
   '/api/public/links': typeof ApiPublicLinksRoute
   '/api/public/live': typeof ApiPublicLiveRoute
   '/api/public/materials': typeof ApiPublicMaterialsRoute
@@ -449,6 +466,7 @@ export interface FileRoutesByTo {
   '/api/public/blocks/$userId': typeof ApiPublicBlocksUserIdRoute
   '/api/public/forum-replies/$id': typeof ApiPublicForumRepliesIdRouteWithChildren
   '/api/public/forum/$id': typeof ApiPublicForumIdRouteWithChildren
+  '/api/public/lider-ai-conversations/$id': typeof ApiPublicLiderAiConversationsIdRoute
   '/api/public/notice-comments/$id': typeof ApiPublicNoticeCommentsIdRoute
   '/api/public/notices/$id': typeof ApiPublicNoticesIdRouteWithChildren
   '/api/public/reports/$id': typeof ApiPublicReportsIdRoute
@@ -493,6 +511,7 @@ export interface FileRoutesById {
   '/api/public/forum': typeof ApiPublicForumRouteWithChildren
   '/api/public/home': typeof ApiPublicHomeRoute
   '/api/public/lider-ai': typeof ApiPublicLiderAiRoute
+  '/api/public/lider-ai-conversations': typeof ApiPublicLiderAiConversationsRouteWithChildren
   '/api/public/links': typeof ApiPublicLinksRoute
   '/api/public/live': typeof ApiPublicLiveRoute
   '/api/public/materials': typeof ApiPublicMaterialsRoute
@@ -507,6 +526,7 @@ export interface FileRoutesById {
   '/api/public/blocks/$userId': typeof ApiPublicBlocksUserIdRoute
   '/api/public/forum-replies/$id': typeof ApiPublicForumRepliesIdRouteWithChildren
   '/api/public/forum/$id': typeof ApiPublicForumIdRouteWithChildren
+  '/api/public/lider-ai-conversations/$id': typeof ApiPublicLiderAiConversationsIdRoute
   '/api/public/notice-comments/$id': typeof ApiPublicNoticeCommentsIdRoute
   '/api/public/notices/$id': typeof ApiPublicNoticesIdRouteWithChildren
   '/api/public/reports/$id': typeof ApiPublicReportsIdRoute
@@ -552,6 +572,7 @@ export interface FileRouteTypes {
     | '/api/public/forum'
     | '/api/public/home'
     | '/api/public/lider-ai'
+    | '/api/public/lider-ai-conversations'
     | '/api/public/links'
     | '/api/public/live'
     | '/api/public/materials'
@@ -566,6 +587,7 @@ export interface FileRouteTypes {
     | '/api/public/blocks/$userId'
     | '/api/public/forum-replies/$id'
     | '/api/public/forum/$id'
+    | '/api/public/lider-ai-conversations/$id'
     | '/api/public/notice-comments/$id'
     | '/api/public/notices/$id'
     | '/api/public/reports/$id'
@@ -609,6 +631,7 @@ export interface FileRouteTypes {
     | '/api/public/forum'
     | '/api/public/home'
     | '/api/public/lider-ai'
+    | '/api/public/lider-ai-conversations'
     | '/api/public/links'
     | '/api/public/live'
     | '/api/public/materials'
@@ -623,6 +646,7 @@ export interface FileRouteTypes {
     | '/api/public/blocks/$userId'
     | '/api/public/forum-replies/$id'
     | '/api/public/forum/$id'
+    | '/api/public/lider-ai-conversations/$id'
     | '/api/public/notice-comments/$id'
     | '/api/public/notices/$id'
     | '/api/public/reports/$id'
@@ -666,6 +690,7 @@ export interface FileRouteTypes {
     | '/api/public/forum'
     | '/api/public/home'
     | '/api/public/lider-ai'
+    | '/api/public/lider-ai-conversations'
     | '/api/public/links'
     | '/api/public/live'
     | '/api/public/materials'
@@ -680,6 +705,7 @@ export interface FileRouteTypes {
     | '/api/public/blocks/$userId'
     | '/api/public/forum-replies/$id'
     | '/api/public/forum/$id'
+    | '/api/public/lider-ai-conversations/$id'
     | '/api/public/notice-comments/$id'
     | '/api/public/notices/$id'
     | '/api/public/reports/$id'
@@ -724,6 +750,7 @@ export interface RootRouteChildren {
   ApiPublicForumRoute: typeof ApiPublicForumRouteWithChildren
   ApiPublicHomeRoute: typeof ApiPublicHomeRoute
   ApiPublicLiderAiRoute: typeof ApiPublicLiderAiRoute
+  ApiPublicLiderAiConversationsRoute: typeof ApiPublicLiderAiConversationsRouteWithChildren
   ApiPublicLinksRoute: typeof ApiPublicLinksRoute
   ApiPublicLiveRoute: typeof ApiPublicLiveRoute
   ApiPublicMaterialsRoute: typeof ApiPublicMaterialsRoute
@@ -965,6 +992,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicLiderAiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/lider-ai-conversations': {
+      id: '/api/public/lider-ai-conversations'
+      path: '/api/public/lider-ai-conversations'
+      fullPath: '/api/public/lider-ai-conversations'
+      preLoaderRoute: typeof ApiPublicLiderAiConversationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/links': {
       id: '/api/public/links'
       path: '/api/public/links'
@@ -1062,6 +1096,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/public/forum/$id'
       preLoaderRoute: typeof ApiPublicForumIdRouteImport
       parentRoute: typeof ApiPublicForumRoute
+    }
+    '/api/public/lider-ai-conversations/$id': {
+      id: '/api/public/lider-ai-conversations/$id'
+      path: '/$id'
+      fullPath: '/api/public/lider-ai-conversations/$id'
+      preLoaderRoute: typeof ApiPublicLiderAiConversationsIdRouteImport
+      parentRoute: typeof ApiPublicLiderAiConversationsRoute
     }
     '/api/public/notice-comments/$id': {
       id: '/api/public/notice-comments/$id'
@@ -1166,6 +1207,20 @@ const ApiPublicForumRouteWithChildren = ApiPublicForumRoute._addFileChildren(
   ApiPublicForumRouteChildren,
 )
 
+interface ApiPublicLiderAiConversationsRouteChildren {
+  ApiPublicLiderAiConversationsIdRoute: typeof ApiPublicLiderAiConversationsIdRoute
+}
+
+const ApiPublicLiderAiConversationsRouteChildren: ApiPublicLiderAiConversationsRouteChildren =
+  {
+    ApiPublicLiderAiConversationsIdRoute: ApiPublicLiderAiConversationsIdRoute,
+  }
+
+const ApiPublicLiderAiConversationsRouteWithChildren =
+  ApiPublicLiderAiConversationsRoute._addFileChildren(
+    ApiPublicLiderAiConversationsRouteChildren,
+  )
+
 interface ApiPublicNoticesIdRouteChildren {
   ApiPublicNoticesIdCommentsRoute: typeof ApiPublicNoticesIdCommentsRoute
   ApiPublicNoticesIdRelayRoute: typeof ApiPublicNoticesIdRelayRoute
@@ -1260,6 +1315,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicForumRoute: ApiPublicForumRouteWithChildren,
   ApiPublicHomeRoute: ApiPublicHomeRoute,
   ApiPublicLiderAiRoute: ApiPublicLiderAiRoute,
+  ApiPublicLiderAiConversationsRoute:
+    ApiPublicLiderAiConversationsRouteWithChildren,
   ApiPublicLinksRoute: ApiPublicLinksRoute,
   ApiPublicLiveRoute: ApiPublicLiveRoute,
   ApiPublicMaterialsRoute: ApiPublicMaterialsRoute,

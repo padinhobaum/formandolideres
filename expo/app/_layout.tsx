@@ -128,6 +128,7 @@ export default function RootLayout() {
                       <Stack.Screen name="novo-topico" options={{ headerShown: true, title: "Novo tópico" }} />
                       <Stack.Screen name="aula/[id]" options={{ headerShown: true, title: "Aula" }} />
                       <Stack.Screen name="lider-ai" options={{ headerShown: true, title: "LíderAI" }} />
+                      <Stack.Screen name="lider-ai-historico" options={{ headerShown: true, title: "Histórico" }} />
                       <Stack.Screen name="materiais" options={{ headerShown: true, title: "Materiais" }} />
                       <Stack.Screen name="ao-vivo" options={{ headerShown: true, title: "Ao Vivo" }} />
                       <Stack.Screen name="resultados" options={{ headerShown: true, title: "Meus resultados" }} />

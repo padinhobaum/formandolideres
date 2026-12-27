@@ -13,7 +13,7 @@
       "web"
     ],
     "ios": {
-      "supportsTablet": false,
+      "supportsTablet": true,
       "requireFullScreen": true,
       "bundleIdentifier": "app.formandolideres.x9t5qb"
     },
