@@ -20,6 +20,7 @@ export function Composer({
   onCancelReply,
   onSend,
   onTyping,
+  floating,
 }: {
   placeholder: string;
   limit: number;
@@ -29,6 +30,8 @@ export function Composer({
   onSend: (text: string) => Promise<void>;
   /** Told whether the field holds text, each time that changes. */
   onTyping?: (typing: boolean) => void;
+  /** The field and its send button share one rounded surface resting on the screen's ground. */
+  floating?: boolean;
 }) {
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
@@ -55,7 +58,7 @@ export function Composer({
   }
 
   return (
-    <View className="bg-card px-margin pt-stack" style={{ paddingBottom: keyboardOpen ? space.stack : Math.max(insets.bottom, space.stack) }}>
+    <View className={`px-margin pt-stack ${floating ? "bg-background" : "bg-card"}`} style={{ paddingBottom: keyboardOpen ? space.stack : Math.max(insets.bottom, space.stack) }}>
       <View style={readable}>
         {replyingTo ? (
           <View className="mb-inline flex-row items-center">
@@ -77,7 +80,7 @@ export function Composer({
             Não foi possível enviar. Seu texto continua aqui: tente de novo.
           </Text>
         ) : null}
-        <View className="flex-row items-end gap-stack">
+        <View className={floating ? "flex-row items-end rounded-[26px] bg-input py-inline pl-inline pr-inline" : "flex-row items-end gap-stack"}>
           <TextInput
             accessibilityLabel={placeholder}
             value={text}
@@ -89,7 +92,7 @@ export function Composer({
             multiline
             placeholder={placeholder}
             placeholderTextColor={colors.mutedForeground}
-            className="max-h-[120px] min-h-[44px] flex-1 rounded-control bg-input px-inset py-[10px] font-ubuntu text-[17px] leading-[22px] text-foreground"
+            className={`max-h-[120px] min-h-[44px] flex-1 px-inset py-[10px] font-ubuntu text-[17px] leading-[22px] text-foreground ${floating ? "" : "rounded-control bg-input"}`}
           />
           <Pressable
             accessibilityRole="button"

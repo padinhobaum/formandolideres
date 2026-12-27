@@ -183,7 +183,8 @@ const RISE = 16;
 const STAGGER = 45;
 const STAGGERED = 6;
 
-function rise(delay: number): EntryExitAnimationFunction {
+/** A short rise for something the person just made or waited on. */
+export function rise(delay = 0): EntryExitAnimationFunction {
   return () => {
     "worklet";
     return {

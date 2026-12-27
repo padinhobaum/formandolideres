@@ -1,11 +1,13 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FlatList, Pressable, View } from "react-native";
+import Animated, { FadeIn } from "react-native-reanimated";
 
 import { Composer } from "@/components/app/Composer";
 import { KeyboardScreen } from "@/components/app/KeyboardScreen";
 import { Lider, type LiderEstado } from "@/components/app/Lider";
 import { RichText } from "@/components/app/RichText";
+import { TypedAnswer } from "@/components/app/TypedAnswer";
 import { ListSkeleton, LoadFailed } from "@/components/app/States";
 import { HeaderActions } from "@/components/native/HeaderActions";
 import { Text } from "@/components/ui/Text";
@@ -13,6 +15,7 @@ import { answer } from "@/lib/answer";
 import { ApiError, askLiderAi, getLiderAiConversation } from "@/lib/api.gen";
 import { readable } from "@/lib/layout";
 import { BackendUnavailableError } from "@/lib/lovable-api";
+import { rise, useReduceMotion } from "@/lib/motion";
 import { space, useThemeColors } from "@/lib/theme";
 import { loadError, type LoadError } from "@/lib/useLoad";
 
@@ -20,6 +23,8 @@ interface Message {
   key: string;
   role: "user" | "assistant";
   content: string;
+  /** Sent or answered on this visit, so it arrives with motion; a reopened conversation is already there. */
+  fresh?: boolean;
 }
 
 const SUGGESTIONS = [
@@ -43,16 +48,17 @@ export default function LiderAiScreen() {
   const [notice, setNotice] = useState<string | null>(null);
   const counter = useRef(0);
   const [typing, setTyping] = useState(false);
-  // After an answer arrives the mascot talks for a moment, celebrates two jumps, then rests.
+  const reduceMotion = useReduceMotion();
+  // The answer being written out on screen, by its key.
+  const [writing, setWriting] = useState<string | null>(null);
+  // The mascot talks while the answer is written, celebrates two jumps, then rests.
   const [afterAnswer, setAfterAnswer] = useState<"respondendo" | "comemorando" | null>(null);
   useEffect(() => {
-    if (!afterAnswer) return;
-    const timer = setTimeout(
-      () => setAfterAnswer(afterAnswer === "respondendo" ? "comemorando" : null),
-      afterAnswer === "respondendo" ? 1500 : 1600,
-    );
+    if (afterAnswer !== "comemorando") return;
+    const timer = setTimeout(() => setAfterAnswer(null), 1600);
     return () => clearTimeout(timer);
   }, [afterAnswer]);
+  const arriving = reduceMotion ? FadeIn.duration(160) : rise();
   const estado: LiderEstado = waiting ? "pensando" : (afterAnswer ?? (typing ? "ouvindo" : "parado"));
 
   const open = useCallback(async (id: string) => {
@@ -61,6 +67,7 @@ export default function LiderAiScreen() {
     setMessages([]);
     setNotice(null);
     setAfterAnswer(null);
+    setWriting(null);
     setOpening("loading");
     try {
       const saved = answer(await getLiderAiConversation({ id }));
@@ -97,18 +104,20 @@ export default function LiderAiScreen() {
     setMessages([]);
     setNotice(null);
     setAfterAnswer(null);
+    setWriting(null);
     setOpening(null);
     router.setParams({ conversa: "" });
   }
 
   async function ask(text: string) {
     if (waiting || opening) throw new Error("busy");
-    const question: Message = { key: `m${counter.current++}`, role: "user", content: text };
+    const question: Message = { key: `m${counter.current++}`, role: "user", content: text, fresh: true };
     const history = [...messages, question];
     setMessages(history);
     setWaiting(true);
     setNotice(null);
     setAfterAnswer(null);
+    setWriting(null);
     try {
       const { reply, conversationId: savedId } = await askLiderAi({
         messages: history.map(({ role, content }) => ({ role, content })),
@@ -118,7 +127,9 @@ export default function LiderAiScreen() {
         shown.current = savedId;
         setConversationId(savedId);
       }
-      setMessages([...history, { key: `m${counter.current++}`, role: "assistant", content: reply }]);
+      const key = `m${counter.current++}`;
+      setMessages([...history, { key, role: "assistant", content: reply, fresh: true }]);
+      setWriting(key);
       setAfterAnswer("respondendo");
     } catch (cause) {
       // The question leaves the conversation and stays in the field, so nothing typed is lost.
@@ -156,21 +167,30 @@ export default function LiderAiScreen() {
         contentInsetAdjustmentBehavior="automatic"
         data={messages}
         keyExtractor={(item) => item.key}
-        onContentSizeChange={() => list.current?.scrollToEnd({ animated: true })}
+        // While an answer is written the list follows it line by line, without a scroll animation fighting each line.
+        onContentSizeChange={() => list.current?.scrollToEnd({ animated: !writing })}
         renderItem={({ item }) => (
-          <View style={readable} className={`py-stack ${item.role === "user" ? "items-end" : "items-start"}`}>
+          <Animated.View entering={item.fresh ? arriving : undefined} style={readable}>
+            <View className={item.role === "user" ? "items-end pb-item pt-inset" : "pb-stack"}>
             {item.role === "user" ? (
-              <View className="max-w-[85%] rounded-card bg-brand px-inset py-item">
+              <View className="max-w-[85%] rounded-[22px] bg-brand px-inset py-[10px]">
                 <Text selectable className="font-ubuntu text-[17px] leading-[24px] text-brand-foreground">
                   {item.content}
                 </Text>
               </View>
+            ) : item.key === writing ? (
+              <TypedAnswer
+                content={item.content}
+                onDone={() => {
+                  setWriting(null);
+                  setAfterAnswer("comemorando");
+                }}
+              />
             ) : (
-              <View className="max-w-[92%] rounded-card bg-card px-inset py-item">
-                <RichText content={item.content} />
-              </View>
+              <RichText content={item.content} />
             )}
-          </View>
+            </View>
+          </Animated.View>
         )}
         ListHeaderComponent={
           opening ? (
@@ -183,14 +203,14 @@ export default function LiderAiScreen() {
             </View>
           ) : messages.length === 0 ? (
             <View style={readable} className="gap-item">
-              <View className="items-center">
-                <Lider estado={estado} tamanho={148} />
+              <View className="items-center pt-group">
+                <Lider estado={estado} tamanho={132} />
               </View>
-              <Text accessibilityRole="header" className="font-ubuntu-bold text-[28px] leading-[34px] text-foreground">
+              <Text accessibilityRole="header" className="text-center font-ubuntu-bold text-[28px] leading-[34px] text-foreground">
                 Como posso ajudar na sua liderança hoje?
               </Text>
-              <Text className="mb-stack font-ubuntu text-[15px] leading-[21px] text-muted-foreground">
-                O LíderAI responde dúvidas sobre liderança de sala. Suas conversas ficam guardadas no histórico, no botão do relógio acima.
+              <Text className="mb-group text-center font-ubuntu text-[15px] leading-[21px] text-muted-foreground">
+                Pergunte o que quiser ou comece por uma destas ideias.
               </Text>
               {SUGGESTIONS.map((suggestion) => (
                 <Pressable
@@ -200,7 +220,7 @@ export default function LiderAiScreen() {
                   onPress={() => {
                     ask(suggestion).catch(() => undefined);
                   }}
-                  className="min-h-[52px] justify-center rounded-card bg-card px-inset py-item active:bg-secondary"
+                  className="min-h-[52px] justify-center rounded-[22px] bg-card px-inset py-item active:bg-secondary"
                 >
                   <Text className="font-ubuntu text-[17px] leading-[22px] text-foreground">{suggestion}</Text>
                 </Pressable>
@@ -211,13 +231,13 @@ export default function LiderAiScreen() {
         ListFooterComponent={
           messages.length > 0 || notice ? (
             <View style={readable} className="flex-row items-center gap-stack py-stack">
-              {messages.length > 0 ? <Lider estado={estado} tamanho={64} /> : null}
+              {messages.length > 0 ? <Lider estado={writing ? "respondendo" : estado} tamanho={48} /> : null}
               {waiting || notice ? (
                 <Text
                   accessibilityLiveRegion="polite"
                   className={`flex-1 font-ubuntu text-[15px] leading-[21px] ${notice ? "text-destructive" : "text-muted-foreground"}`}
                 >
-                  {notice ?? "O LíderAI está pensando…"}
+                  {notice ?? "Pensando…"}
                 </Text>
               ) : null}
             </View>
@@ -227,7 +247,7 @@ export default function LiderAiScreen() {
         keyboardDismissMode="on-drag"
         contentContainerStyle={{ paddingHorizontal: space.margin, paddingTop: space.inset, paddingBottom: space.group }}
       />
-      <Composer placeholder="Pergunte ao LíderAI" limit={2000} onSend={ask} onTyping={setTyping} />
+      <Composer placeholder="Pergunte ao LíderAI" limit={2000} onSend={ask} onTyping={setTyping} floating />
     </KeyboardScreen>
   );
 }
